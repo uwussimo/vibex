@@ -20086,30 +20086,30 @@
         }
       }
     },
-    "Same as Mac" : {
+    "Same as Mac (%@)" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Как на Mac"
+            "value" : "Как на Mac (%@)"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mac’dagidek"
+            "value" : "Mac’dagidek (%@)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Igual que el Mac"
+            "value" : "Igual que el Mac (%@)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "与 Mac 相同"
+            "value" : "与 Mac 相同（%@）"
           }
         }
       }

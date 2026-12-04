@@ -16,7 +16,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     /// Each language in its own name, so whoever needs it can find it.
     var title: String {
         switch self {
-        case .system: String(localized: "Same as Mac")
+        case .system: String(localized: "Same as Mac (\(AppLanguage.mac.title))")
         case .english: "English"
         case .russian: "Русский"
         case .uzbek: "Oʻzbekcha"
@@ -41,6 +41,21 @@ enum AppLanguage: String, CaseIterable, Identifiable {
                 UserDefaults.standard.set([newValue.rawValue], forKey: key)
             }
         }
+    }
+
+    /// What "Same as Mac" resolves to: the first of the Mac's languages Vibex has, otherwise English.
+    /// Reads the Mac-wide list, so Vibex's own choice doesn't colour it.
+    static var mac: AppLanguage {
+        let preferences = UserDefaults.standard.persistentDomain(forName: UserDefaults.globalDomain)?[key] as? [String]
+            ?? Locale.preferredLanguages
+        return resolve(preferences)
+    }
+
+    /// The language Vibex shows for a list of preferred languages, as macOS picks it.
+    static func resolve(_ preferences: [String]) -> AppLanguage {
+        let ours = allCases.filter { $0 != .system }.map(\.rawValue)
+        let code = Bundle.preferredLocalizations(from: ours, forPreferences: preferences).first ?? "en"
+        return allCases.first { $0 != .system && $0.rawValue == code } ?? .english
     }
 
     /// The language this launch is actually showing.

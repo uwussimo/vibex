@@ -397,9 +397,7 @@ private struct GeneralPage: View {
 extension GeneralPage {
     /// The language this choice resolves to: "Same as Mac" is whichever of ours the Mac prefers.
     private var chosen: AppLanguage {
-        guard language == .system else { return language }
-        let code = Bundle.preferredLocalizations(from: Bundle.main.localizations, forPreferences: Locale.preferredLanguages).first ?? "en"
-        return AppLanguage.allCases.first { $0 != .system && $0.rawValue == code } ?? .english
+        language == .system ? AppLanguage.mac : language
     }
 
     private var needsRelaunch: Bool { chosen != AppLanguage.showing }
