@@ -36,6 +36,7 @@ title bar.
 - **Settings** (⌘,): Get Started checks every permission and tool and sets up everything it can with one button, so a fresh download is ready in a minute. Also Light, Dark or System appearance, open at login, terminal font size, whether new projects start Claude Code, slim simulators, and the MCP config.
 - **Keep Awake**: keep the Mac up for 15 minutes to 8 hours, until a time, indefinitely, or only while Claude Code is working in any Vibex terminal. From Settings or the menu bar, where a cup shows while it's on. Optionally let the display sleep, or keep going with the lid closed (asks for your password, and is undone when Keep Awake stops or Vibex quits).
 - **Light and Dark**: every surface, and the terminal, follows the appearance live.
+- **Languages**: English, Russian, Uzbek, Spanish and Simplified Chinese. Follows your Mac (English when its language isn't one of these), or pick one in Settings › General.
 
 <p align="center">
   <img src="docs/og.png" alt="The old way vs. the Vibex way: instead of five apps and a lot of Command-Tab, one window that Claude can see and drive. It runs your app, taps the simulator, shows every diff, tracks usage, installs skills and reads the console. $0, 50 MCP tools, MIT licensed.">
