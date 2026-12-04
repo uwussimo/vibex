@@ -1,1 +1,0 @@
-import{t as e}from"./index.es-JBr2bEWP.js";import{t}from"./jsx-runtime-DvyzxtsQ.js";var n=t(),r=(t,r)=>(0,n.jsx)(e,{theme:`auto`,...r});export{r as default};

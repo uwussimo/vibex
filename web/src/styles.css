@@ -576,7 +576,7 @@ html[data-theme="dark"] .marquee img { filter: grayscale(1) invert(1); }
 }
 
 /* Metal headline and the live hero */
-.title-metal { display: block; line-height: 60px; margin-top: -4px; }
+.title-metal { display: block; line-height: 60px; margin-top: -4px; letter-spacing: 0; } /* metal-fx draws its canvas with no letter-spacing; the text layer must match or Chrome shows both, offset */
 .title-metal canvas { display: inline-block; vertical-align: top; }
 .hero-play { display: contents; }
 .term { position: relative; }
