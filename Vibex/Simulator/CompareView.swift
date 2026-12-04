@@ -32,9 +32,9 @@ struct CompareView: View {
 
     private var toolbar: some View {
         HStack(spacing: 10) {
-            picker(title: "Before", selection: $beforeID, current: before)
+            picker(title: String(localized: "Before"), selection: $beforeID, current: before)
             IconView(.arrowUpRight, size: 13).rotationEffect(.degrees(45)).foregroundStyle(Theme.faint)
-            picker(title: "After", selection: $afterID, current: after)
+            picker(title: String(localized: "After"), selection: $afterID, current: after)
             Spacer()
             Picker("Layout", selection: $sideBySide) {
                 Text("Slider").tag(false)
@@ -43,7 +43,7 @@ struct CompareView: View {
             .pickerStyle(.segmented)
             .labelsHidden()
             .fixedSize()
-            ToolbarIconButton(icon: .copy, help: "Copy both, side by side", isEnabled: before != nil && after != nil, action: copyPair)
+            ToolbarIconButton(icon: .copy, help: String(localized: "Copy both, side by side"), isEnabled: before != nil && after != nil, action: copyPair)
         }
         .padding(.horizontal, 12)
         .frame(height: 44)
@@ -58,7 +58,7 @@ struct CompareView: View {
         } label: {
             HStack(spacing: 6) {
                 Text(title).foregroundStyle(Theme.faint)
-                Text(current.map(Self.describe) ?? "None").foregroundStyle(Theme.text).lineLimit(1)
+                Text(current.map(Self.describe) ?? String(localized: "None")).foregroundStyle(Theme.text).lineLimit(1)
                 IconView(.chevronDown, size: 11).foregroundStyle(Theme.muted)
             }
             .font(.vibex(size: 12, weight: .medium))
@@ -95,8 +95,8 @@ struct CompareView: View {
                     .overlay(IconView(.columns, size: 14).foregroundStyle(Theme.background))
                     .shadow(color: .black.opacity(0.4), radius: 6, y: 2)
                     .offset(x: frame.width * split - 15, y: frame.height / 2 - 15)
-                label("Before", alignment: .topLeading).opacity(split > 0.15 ? 1 : 0)
-                label("After", alignment: .topTrailing).frame(width: frame.width, alignment: .trailing).opacity(split < 0.85 ? 1 : 0)
+                label(String(localized: "Before"), alignment: .topLeading).opacity(split > 0.15 ? 1 : 0)
+                label(String(localized: "After"), alignment: .topTrailing).frame(width: frame.width, alignment: .trailing).opacity(split < 0.85 ? 1 : 0)
             }
             .frame(width: frame.width, height: frame.height)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -121,8 +121,8 @@ struct CompareView: View {
 
     private func sideBySideView(_ left: NSImage, _ right: NSImage) -> some View {
         HStack(spacing: 20) {
-            column("Before", left, before)
-            column("After", right, after)
+            column(String(localized: "Before"), left, before)
+            column(String(localized: "After"), right, after)
         }
     }
 

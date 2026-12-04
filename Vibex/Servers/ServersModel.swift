@@ -126,7 +126,7 @@ final class ServersModel {
             // Hostnames and usernames aren't secrets, but they're nobody else's business.
             try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
         } catch {
-            problem = "Couldn't save your servers: \(error.localizedDescription)"
+            problem = String(localized: "Couldn't save your servers: \(error.localizedDescription)")
         }
     }
 

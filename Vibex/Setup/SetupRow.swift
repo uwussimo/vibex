@@ -81,7 +81,7 @@ struct SetupRow: View {
     }
 
     private var detail: String {
-        if isCovered { return "Covered by Full Disk Access." }
+        if isCovered { return String(localized: "Covered by Full Disk Access.") }
         switch status {
         case let .working(activity): return activity
         case let .failed(message): return message
@@ -90,14 +90,14 @@ struct SetupRow: View {
     }
 
     private var actionTitle: String {
-        if isFailure { return "Try Again" }
+        if isFailure { return String(localized: "Try Again") }
         switch id {
-        case .fullDiskAccess: return "Open Settings"
-        case .folders: return "Allow"
-        case .notifications: return Defaults.notificationsRequested ? "Open Settings" : "Allow"
-        case .xcode: return FileManager.default.fileExists(atPath: Toolchain.developerDir) ? "Download iOS" : "Get Xcode"
-        case .claude, .vibexSkill, .commandLine: return "Install"
-        case .approvalHooks: return "Turn On"
+        case .fullDiskAccess: return String(localized: "Open Settings")
+        case .folders: return String(localized: "Allow")
+        case .notifications: return Defaults.notificationsRequested ? String(localized: "Open Settings") : String(localized: "Allow")
+        case .xcode: return FileManager.default.fileExists(atPath: Toolchain.developerDir) ? String(localized: "Download iOS") : String(localized: "Get Xcode")
+        case .claude, .vibexSkill, .commandLine: return String(localized: "Install")
+        case .approvalHooks: return String(localized: "Turn On")
         }
     }
 
@@ -113,29 +113,29 @@ struct SetupRow: View {
     private var content: (icon: Icon, tint: Color, title: String, detail: String, optional: Bool) {
         switch id {
         case .fullDiskAccess:
-            (.unlock, .blue, "Full Disk Access",
-             "Recommended. Lets terminal commands reach every project. Turn on Vibex, then come back.", false)
+            (.unlock, .blue, String(localized: "Full Disk Access"),
+             String(localized: "Recommended. Lets terminal commands reach every project. Turn on Vibex, then come back."), false)
         case .folders:
-            (.folder, .cyan, "Desktop, Documents and Downloads",
-             "Without Full Disk Access, macOS asks once for each folder.", false)
+            (.folder, .cyan, String(localized: "Desktop, Documents and Downloads"),
+             String(localized: "Without Full Disk Access, macOS asks once for each folder."), false)
         case .notifications:
-            (.bell, .red, "Notifications",
-             "Claude Code can tell you when a long task finishes.", true)
+            (.bell, .red, String(localized: "Notifications"),
+             String(localized: "Claude Code can tell you when a long task finishes."), true)
         case .xcode:
-            (.codeBrowser, .indigo, "Xcode and an iOS simulator",
-             "The simulator pane and iOS builds use Xcode 26 and an iOS runtime.", false)
+            (.codeBrowser, .indigo, String(localized: "Xcode and an iOS simulator"),
+             String(localized: "The simulator pane and iOS builds use Xcode 26 and an iOS runtime."), false)
         case .claude:
-            (.sparkles, .orange, "Claude Code",
-             "Vibex registers its MCP tools with Claude Code so it can drive the simulator and browser.", false)
+            (.sparkles, .orange, String(localized: "Claude Code"),
+             String(localized: "Vibex registers its MCP tools with Claude Code so it can drive the simulator and browser."), false)
         case .vibexSkill:
-            (.book, .purple, "Vibex skill for Claude Code",
-             "Teaches Claude Code in every project how to use Vibex's simulator, browser and terminal tools.", false)
+            (.book, .purple, String(localized: "Vibex skill for Claude Code"),
+             String(localized: "Teaches Claude Code in every project how to use Vibex's simulator, browser and terminal tools."), false)
         case .approvalHooks:
-            (.bellRinging, .orange, "Approval alerts",
-             "Claude Code tells Vibex when a session needs your approval, so the tab, the menu bar and a notification show it.", true)
+            (.bellRinging, .orange, String(localized: "Approval alerts"),
+             String(localized: "Claude Code tells Vibex when a session needs your approval, so the tab, the menu bar and a notification show it."), true)
         case .commandLine:
-            (.terminal, .gray, "vibex command",
-             "Run “vibex .” in any terminal to open that folder here.", true)
+            (.terminal, .gray, String(localized: "vibex command"),
+             String(localized: "Run “vibex .” in any terminal to open that folder here."), true)
         }
     }
 }

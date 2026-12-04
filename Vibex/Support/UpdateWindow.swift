@@ -14,7 +14,7 @@ final class UpdateWindowController: NSWindowController {
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
-        window.title = "Software Update"
+        window.title = String(localized: "Software Update")
         window.backgroundColor = Theme.NS.background
         super.init(window: window)
         window.contentView = NSHostingView(rootView: UpdateView(updater: updater) { [weak window] in window?.close() })
@@ -76,19 +76,19 @@ struct UpdateView: View {
 
     private var title: String {
         switch updater.state {
-        case .idle, .checking: "Checking for updates…"
-        case .upToDate: "Vibex is up to date"
-        case let .available(version): "Vibex \(version) is ready"
-        case let .installing(version): "Updating to \(version)…"
-        case .failed: "The update didn't finish"
+        case .idle, .checking: String(localized: "Checking for updates…")
+        case .upToDate: String(localized: "Vibex is up to date")
+        case let .available(version): String(localized: "Vibex \(version) is ready")
+        case let .installing(version): String(localized: "Updating to \(version)…")
+        case .failed: String(localized: "The update didn't finish")
         }
     }
 
     private var subtitle: String? {
         switch updater.state {
         case .idle, .checking, .installing: nil
-        case .upToDate: "You have the latest version, \(updater.currentVersion). Here's what's in it."
-        case .available: "You have \(updater.currentVersion)."
+        case .upToDate: String(localized: "You have the latest version, \(updater.currentVersion). Here's what's in it.")
+        case .available: String(localized: "You have \(updater.currentVersion).")
         case let .failed(reason): reason
         }
     }
@@ -246,8 +246,8 @@ struct TitlebarStatusView: View {
 
     private var label: String? {
         switch updater.state {
-        case let .available(version): "Update to \(version)"
-        case .installing: "Updating…"
+        case let .available(version): String(localized: "Update to \(version)")
+        case .installing: String(localized: "Updating…")
         default: nil
         }
     }

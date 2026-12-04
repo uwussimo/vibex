@@ -107,8 +107,8 @@ struct ServerEditorView: View {
 
     private func choosePrivateKey() {
         let panel = NSOpenPanel()
-        panel.title = "Choose an SSH Private Key"
-        panel.prompt = "Choose"
+        panel.title = String(localized: "Choose an SSH Private Key")
+        panel.prompt = String(localized: "Choose")
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
         panel.allowsMultipleSelection = false

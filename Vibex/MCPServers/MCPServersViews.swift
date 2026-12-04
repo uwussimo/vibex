@@ -13,7 +13,7 @@ struct MCPServersSidebar: View {
                 Text("MCP Servers").font(.vibex(size: 12, weight: .semibold)).foregroundStyle(Theme.muted)
                 Spacer()
                 if model.isCheckingHealth { ProgressView().controlSize(.mini).help("Checking which servers connect…") }
-                ToolbarIconButton(icon: .refresh, help: "Refresh and check connections", action: model.refresh)
+                ToolbarIconButton(icon: .refresh, help: String(localized: "Refresh and check connections"), action: model.refresh)
             }
             .padding(.leading, 14)
             .padding(.trailing, 8)
@@ -48,10 +48,10 @@ struct MCPServersSidebar: View {
                         .padding(10)
                         .card(fill: Theme.card, radius: 10)
                     }
-                    section("Every project", servers: model.installed.filter { $0.scope == .user })
-                    section("This project", servers: model.installed.filter { $0.scope != .user })
+                    section(String(localized: "Every project"), servers: model.installed.filter { $0.scope == .user })
+                    section(String(localized: "This project"), servers: model.installed.filter { $0.scope != .user })
                     if !model.external.isEmpty {
-                        section("From plugins and claude.ai", servers: model.external)
+                        section(String(localized: "From plugins and claude.ai"), servers: model.external)
                     }
                 }
                 .padding(12)
@@ -65,10 +65,10 @@ struct MCPServersSidebar: View {
     private var attentionNote: String? {
         let states = Set((model.installed + model.external).compactMap { model.health[$0.name] })
         if states.contains(.waitingForApproval), states.contains(.needsSignIn) {
-            return "Some servers need you to sign in or approve them. Open Claude Code here and type /mcp."
+            return String(localized: "Some servers need you to sign in or approve them. Open Claude Code here and type /mcp.")
         }
-        if states.contains(.needsSignIn) { return "Some servers need you to sign in. Open Claude Code here and type /mcp." }
-        if states.contains(.waitingForApproval) { return "This project's .mcp.json has servers Claude Code hasn't approved yet. Open Claude Code here to approve them." }
+        if states.contains(.needsSignIn) { return String(localized: "Some servers need you to sign in. Open Claude Code here and type /mcp.") }
+        if states.contains(.waitingForApproval) { return String(localized: "This project's .mcp.json has servers Claude Code hasn't approved yet. Open Claude Code here to approve them.") }
         return nil
     }
 
@@ -117,20 +117,20 @@ private struct InstalledServerRow: View {
             }
             Spacer(minLength: 2)
             if isHovering, !server.isVibex, server.origin == nil {
-                RowIconButton(icon: .trash, help: "Remove from Claude Code", action: remove)
+                RowIconButton(icon: .trash, help: String(localized: "Remove from Claude Code"), action: remove)
             }
         }
         .padding(.horizontal, 8)
         .frame(height: 44)
         .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Theme.wash(isHovering ? 0.05 : 0)))
         .onHover { isHovering = $0 }
-        .help(server.isVibex ? "Vibex's own server; it registers itself" : helpText)
+        .help(server.isVibex ? String(localized: "Vibex's own server; it registers itself") : helpText)
     }
 
     private var helpText: String {
         switch health {
-        case .needsSignIn: "\(server.detail)\nOpen Claude Code and type /mcp to sign in."
-        case .waitingForApproval: "\(server.detail)\nOpen Claude Code to approve it."
+        case .needsSignIn: String(localized: "\(server.detail)\nOpen Claude Code and type /mcp to sign in.")
+        case .waitingForApproval: String(localized: "\(server.detail)\nOpen Claude Code to approve it.")
         default: server.detail
         }
     }
@@ -138,9 +138,9 @@ private struct InstalledServerRow: View {
     /// Only said when something is wrong; a working server shows its command or URL.
     private var status: String? {
         switch health {
-        case .needsSignIn: "Needs sign-in"
-        case .waitingForApproval: "Waiting for approval"
-        case .failed: "Couldn't connect"
+        case .needsSignIn: String(localized: "Needs sign-in")
+        case .waitingForApproval: String(localized: "Waiting for approval")
+        case .failed: String(localized: "Couldn't connect")
         case .connected, nil: nil
         }
     }
@@ -229,7 +229,7 @@ struct MCPMarketplaceView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
                     if model.query.count < 2 {
-                        heading("Featured")
+                        heading(String(localized: "Featured"))
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 260), spacing: 10)], spacing: 10) {
                             ForEach(model.featured) { spec in ServerCard(spec: spec, model: model) }
                         }
@@ -244,7 +244,7 @@ struct MCPMarketplaceView: View {
                         Text("No servers match “\(model.query)”.").font(.vibex(size: 12.5)).foregroundStyle(Theme.muted)
                             .frame(maxWidth: .infinity).padding(.top, 50)
                     } else {
-                        heading("From the MCP registry")
+                        heading(String(localized: "From the MCP registry"))
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 260), spacing: 10)], spacing: 10) {
                             ForEach(model.results) { spec in ServerCard(spec: spec, model: model) }
                         }
@@ -283,7 +283,7 @@ private struct ServerCard: View {
                 ServerLogo(name: spec.name, domain: ServerDomain.root(for: spec), size: 34)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(spec.title).font(.vibex(size: 13.5, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
-                    Text(spec.kindLabel + (spec.inputs.contains(where: \.isRequired) ? " · needs a key" : ""))
+                    Text(spec.kindLabel + (spec.inputs.contains(where: \.isRequired) ? String(localized: " · needs a key") : ""))
                         .font(.vibex(size: 11)).foregroundStyle(Theme.faint).lineLimit(1)
                 }
                 Spacer(minLength: 4)

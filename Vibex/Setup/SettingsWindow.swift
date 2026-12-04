@@ -33,12 +33,12 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
 
         var title: String {
             switch self {
-            case .getStarted: "Get Started"
-            case .general: "General"
-            case .terminal: "Terminal"
-            case .devices: "Devices"
-            case .keepAwake: "Keep Awake"
-            case .claude: "Claude Code & MCP"
+            case .getStarted: String(localized: "Get Started")
+            case .general: String(localized: "General")
+            case .terminal: String(localized: "Terminal")
+            case .devices: String(localized: "Devices")
+            case .keepAwake: String(localized: "Keep Awake")
+            case .claude: String(localized: "Claude Code & MCP")
             }
         }
 
@@ -67,7 +67,7 @@ final class SettingsWindowController: NSWindowController, NSWindowDelegate {
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.isReleasedWhenClosed = false
-        window.title = "Vibex Settings"
+        window.title = String(localized: "Vibex Settings")
         window.backgroundColor = Theme.NS.background
         super.init(window: window)
         window.delegate = self
@@ -283,10 +283,10 @@ private struct GetStartedPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             progress
-            SettingsGroup(title: "Permissions") {
+            SettingsGroup(title: String(localized: "Permissions")) {
                 ForEach([SetupItem.ID.fullDiskAccess, .folders, .notifications], id: \.self) { SetupRow(id: $0, model: model) }
             }
-            SettingsGroup(title: "Tools", footer: "Optional items can wait. Everything here can be changed later.") {
+            SettingsGroup(title: String(localized: "Tools"), footer: String(localized: "Optional items can wait. Everything here can be changed later.")) {
                 ForEach([SetupItem.ID.xcode, .claude, .vibexSkill, .approvalHooks, .commandLine], id: \.self) { SetupRow(id: $0, model: model) }
             }
         }
@@ -296,7 +296,7 @@ private struct GetStartedPage: View {
     private var progress: some View {
         HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-                Text(model.isComplete ? "You're all set." : "\(model.readyCount) of \(model.totalCount) ready")
+                Text(model.isComplete ? String(localized: "You're all set.") : String(localized: "\(model.readyCount) of \(model.totalCount) ready"))
                     .font(.vibex(size: 15, weight: .semibold))
                     .contentTransition(.numericText())
                 GeometryReader { proxy in
@@ -336,13 +336,31 @@ private struct GetStartedPage: View {
 // MARK: - General
 
 private struct GeneralPage: View {
+    @State private var language = AppLanguage.current
     @State private var appearance = AppearanceChoice.current
     @State private var opensAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginMessage: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            SettingsGroup(title: "Appearance") {
+            SettingsGroup(title: String(localized: "Language"), footer: languageFooter) {
+                SettingsRow(title: String(localized: "Vibex's language"), caption: String(localized: "Menus, Settings and every pane. Claude Code answers in whatever language you write to it.")) {
+                    Picker("", selection: $language) {
+                        ForEach(AppLanguage.allCases) { Text($0.title).tag($0) }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
+                    .onChange(of: language) { _, choice in AppLanguage.current = choice }
+                }
+                if needsRelaunch {
+                    SettingsRow(title: String(localized: "Relaunch to switch"), caption: String(localized: "Anything running in a terminal stops. Projects, terminal folders and browser tabs come back.")) {
+                        Button("Relaunch Now") { AppLanguage.relaunch() }
+                            .buttonStyle(.primary)
+                    }
+                }
+            }
+            SettingsGroup(title: String(localized: "Appearance")) {
                 HStack(spacing: 14) {
                     ForEach(AppearanceChoice.allCases) { choice in
                         AppearanceCard(choice: choice, isSelected: appearance == choice) {
@@ -353,8 +371,8 @@ private struct GeneralPage: View {
                 }
                 .padding(16)
             }
-            SettingsGroup(title: "Startup", footer: loginMessage) {
-                SettingsRow(title: "Open Vibex at login", caption: "It starts in the menu bar, ready for vibex . and Keep Awake.") {
+            SettingsGroup(title: String(localized: "Startup"), footer: loginMessage) {
+                SettingsRow(title: String(localized: "Open Vibex at login"), caption: String(localized: "It starts in the menu bar, ready for vibex . and Keep Awake.")) {
                     Toggle("", isOn: $opensAtLogin).labelsHidden().toggleStyle(.switch)
                         .onChange(of: opensAtLogin) { _, on in
                             do {
@@ -367,12 +385,29 @@ private struct GeneralPage: View {
                         }
                 }
             }
-            SettingsGroup(title: "Updates") {
-                SettingsRow(title: "Vibex checks for updates on its own", caption: "You choose when to install one.") {
+            SettingsGroup(title: String(localized: "Updates")) {
+                SettingsRow(title: String(localized: "Vibex checks for updates on its own"), caption: String(localized: "You choose when to install one.")) {
                     Button("Check Now") { NSApp.sendAction(#selector(AppDelegate.checkForUpdates(_:)), to: nil, from: nil) }
                 }
             }
         }
+    }
+}
+
+extension GeneralPage {
+    /// The language this choice resolves to: "Same as Mac" is whichever of ours the Mac prefers.
+    private var chosen: AppLanguage {
+        guard language == .system else { return language }
+        let code = Bundle.preferredLocalizations(from: Bundle.main.localizations, forPreferences: Locale.preferredLanguages).first ?? "en"
+        return AppLanguage.allCases.first { $0 != .system && $0.rawValue == code } ?? .english
+    }
+
+    private var needsRelaunch: Bool { chosen != AppLanguage.showing }
+
+    private var languageFooter: String {
+        needsRelaunch
+            ? String(localized: "Vibex switches to \(chosen.title) when it opens again.")
+            : String(localized: "Also in System Settings › General › Language & Region › Applications.")
     }
 }
 
@@ -450,8 +485,8 @@ private struct TerminalPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            SettingsGroup(title: "Text") {
-                SettingsRow(title: "Font size", caption: "Google Sans Code at \(Int(fontSize)) pt.") {
+            SettingsGroup(title: String(localized: "Text")) {
+                SettingsRow(title: String(localized: "Font size"), caption: String(localized: "Google Sans Code at \(Int(fontSize)) pt.")) {
                     Stepper(value: $fontSize, in: 10...20, step: 1) {
                         Text("\(Int(fontSize))").font(.vibexCode(size: 13)).monospacedDigit().frame(width: 24)
                     }
@@ -464,16 +499,16 @@ private struct TerminalPage: View {
                     .padding(.vertical, 12)
                     .background(Theme.code)
             }
-            SettingsGroup(title: "New projects", footer: "In Claude Code, run /theme and choose Auto so its colours follow Light and Dark with Vibex.") {
-                SettingsRow(title: "Start Claude Code in the first terminal", caption: "A folder opened for the first time starts with claude running, or a shell when Claude Code isn't installed.") {
+            SettingsGroup(title: String(localized: "New projects"), footer: String(localized: "In Claude Code, run /theme and choose Auto so its colours follow Light and Dark with Vibex.")) {
+                SettingsRow(title: String(localized: "Start Claude Code in the first terminal"), caption: String(localized: "A folder opened for the first time starts with claude running, or a shell when Claude Code isn't installed.")) {
                     Toggle("", isOn: $startWithClaude).labelsHidden().toggleStyle(.switch)
                         .onChange(of: startWithClaude) { _, on in AppSettings.startProjectsWithClaude = on }
                 }
             }
-            SettingsGroup(title: "Shortcuts") {
-                SettingsRow(title: "New terminal tab") { ShortcutLabel("⌘T") }
-                SettingsRow(title: "Another tab like this one", caption: "Double-click a tab, or the Terminal button in the activity bar.") { ShortcutLabel("Double-click") }
-                SettingsRow(title: "Show the terminal") { ShortcutLabel("⌘1") }
+            SettingsGroup(title: String(localized: "Shortcuts")) {
+                SettingsRow(title: String(localized: "New terminal tab")) { ShortcutLabel(String(localized: "⌘T")) }
+                SettingsRow(title: String(localized: "Another tab like this one"), caption: String(localized: "Double-click a tab, or the Terminal button in the activity bar.")) { ShortcutLabel(String(localized: "Double-click")) }
+                SettingsRow(title: String(localized: "Show the terminal")) { ShortcutLabel("⌘1") }
             }
         }
     }
@@ -500,10 +535,10 @@ private struct DevicesPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            SettingsGroup(title: "iOS Simulator") {
-                SettingsRow(title: "Boot simulators slim", caption: Simslim.isInstalled
-                    ? "simslim turns off background services, so each simulator uses far less memory."
-                    : "Needs simslim, which ships inside Vibex releases.") {
+            SettingsGroup(title: String(localized: "iOS Simulator")) {
+                SettingsRow(title: String(localized: "Boot simulators slim"), caption: Simslim.isInstalled
+                    ? String(localized: "simslim turns off background services, so each simulator uses far less memory.")
+                    : String(localized: "Needs simslim, which ships inside Vibex releases.")) {
                     Toggle("", isOn: $slim).labelsHidden().toggleStyle(.switch)
                         .disabled(!Simslim.isInstalled)
                         .onChange(of: slim) { _, on in Defaults.slimPreferred = on }
@@ -520,12 +555,12 @@ private struct ClaudePage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            SettingsGroup(title: "Connection", footer: "Claude Code and Codex reach the simulator, the browser and the terminals through this server. Vibex registers it with both when it starts.") {
-                SettingsRow(title: "Vibex MCP server", caption: "http://127.0.0.1:\(Defaults.mcpPort)/mcp") {
+            SettingsGroup(title: String(localized: "Connection"), footer: String(localized: "Claude Code and Codex reach the simulator, the browser and the terminals through this server. Vibex registers it with both when it starts.")) {
+                SettingsRow(title: String(localized: "Vibex MCP server"), caption: "http://127.0.0.1:\(Defaults.mcpPort)/mcp") {
                     Button("Copy Config") { NSApp.sendAction(#selector(AppDelegate.copyMCPConfig(_:)), to: nil, from: nil) }
                 }
             }
-            SettingsGroup(title: "Claude Code") {
+            SettingsGroup(title: String(localized: "Claude Code")) {
                 ForEach([SetupItem.ID.claude, .vibexSkill, .approvalHooks, .commandLine], id: \.self) { SetupRow(id: $0, model: setup) }
             }
         }

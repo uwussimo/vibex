@@ -41,7 +41,7 @@ final class BrowserTab: NSObject {
 
     nonisolated(unsafe) private static var nextNumber = 1
 
-    private(set) var title = "New Tab"
+    private(set) var title = String(localized: "New Tab")
     private(set) var url: URL?
     private(set) var isLoading = false
     private(set) var canGoBack = false
@@ -147,8 +147,8 @@ final class BrowserTab: NSObject {
     }
 
     var hostTitle: String {
-        guard let url, !NewTabPage.isNewTab(url) else { return "New Tab" }
-        return url.host()?.replacingOccurrences(of: "www.", with: "") ?? "New Tab"
+        guard let url, !NewTabPage.isNewTab(url) else { return String(localized: "New Tab") }
+        return url.host()?.replacingOccurrences(of: "www.", with: "") ?? String(localized: "New Tab")
     }
 
     /// "https://www.acme.com/orders/42?tab=items" → "acme.com/orders/42?tab=items", so the address bar

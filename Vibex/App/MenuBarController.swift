@@ -22,7 +22,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         menu.autoenablesItems = false
         statusItem.menu = menu
         statusItem.button?.image = Self.icon(dot: nil)
-        statusItem.button?.toolTip = "Vibex"
+        statusItem.button?.toolTip = String(localized: "Vibex")
         observeRuns()
         observeKeepAwake()
     }
@@ -45,7 +45,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
                         item.menu = menu
                         keepAwakeItem = item
                     }
-                    item.button?.toolTip = "Keep Awake: \(summary)"
+                    item.button?.toolTip = String(localized: "Keep Awake: \(summary)")
                 } else if let item = keepAwakeItem {
                     NSStatusBar.system.removeStatusItem(item)
                     keepAwakeItem = nil
@@ -63,7 +63,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
             }
             for await (running, waiting) in changes {
                 self?.statusItem.button?.image = Self.icon(dot: waiting ? Theme.NS.orange : (running ? Theme.NS.green : nil))
-                self?.statusItem.button?.toolTip = waiting ? "Vibex: Claude is waiting for you" : "Vibex"
+                self?.statusItem.button?.toolTip = waiting ? String(localized: "Vibex: Claude is waiting for you") : String(localized: "Vibex")
             }
         }
     }
@@ -116,7 +116,7 @@ final class MenuBarController: NSObject, NSMenuDelegate {
 
         let waiting = AttentionCenter.shared.all
         if !waiting.isEmpty {
-            menu.addItem(header("Waiting for You"))
+            menu.addItem(header(String(localized: "Waiting for You")))
             for item in waiting {
                 let project = windows.windows.first { $0.session.windowID == item.windowID }?.project.name ?? "Claude"
                 let row = action("\(project): \(item.message)", #selector(jumpToWaiting(_:)), icon: item.kind == .permission ? .key : .message)
@@ -126,16 +126,16 @@ final class MenuBarController: NSObject, NSMenuDelegate {
             }
             menu.addItem(.separator())
         }
-        menu.addItem(header("Projects"))
+        menu.addItem(header(String(localized: "Projects")))
         if windows.windows.isEmpty {
-            menu.addItem(disabled("No open projects"))
+            menu.addItem(disabled(String(localized: "No open projects")))
         }
         for window in windows.windows {
             menu.addItem(projectItem(window))
         }
         let recents = ProjectStore.shared.recents.filter { recent in !windows.windows.contains { $0.project == recent } }.prefix(6)
         if !recents.isEmpty {
-            let item = NSMenuItem(title: "Open Recent", action: nil, keyEquivalent: "")
+            let item = NSMenuItem(title: String(localized: "Open Recent"), action: nil, keyEquivalent: "")
             let submenu = NSMenu()
             for project in recents {
                 let recent = action(project.name, #selector(openRecent(_:)), icon: .folder)
@@ -147,21 +147,21 @@ final class MenuBarController: NSObject, NSMenuDelegate {
             item.submenu = submenu
             menu.addItem(item)
         }
-        menu.addItem(action("Open Folder…", #selector(openFolder(_:)), icon: .folderPlus))
-        let agents = action("AI Usage", #selector(showAgents(_:)), icon: .barChart)
-        agents.toolTip = "Claude and Codex usage, in the frontmost project window"
+        menu.addItem(action(String(localized: "Open Folder…"), #selector(openFolder(_:)), icon: .folderPlus))
+        let agents = action(String(localized: "Usage"), #selector(showAgents(_:)), icon: .barChart)
+        agents.toolTip = String(localized: "Claude and Codex usage, in the frontmost project window")
         agents.isEnabled = targetWindow != nil
         menu.addItem(agents)
 
         if !bootedDevices.isEmpty {
             menu.addItem(.separator())
-            menu.addItem(header("Simulators"))
+            menu.addItem(header(String(localized: "Simulators")))
             for device in bootedDevices {
-                let item = NSMenuItem(title: "\(device.name)", action: nil, keyEquivalent: "")
+                let item = NSMenuItem(title: device.name, action: nil, keyEquivalent: "")
                 item.image = .icon(.phone)
                 item.badge = NSMenuItemBadge(string: device.isBooted ? device.runtime : device.state)
                 let submenu = NSMenu()
-                let shutdown = action("Shut Down", #selector(shutdownSimulator(_:)), icon: .power)
+                let shutdown = action(String(localized: "Shut Down"), #selector(shutdownSimulator(_:)), icon: .power)
                 shutdown.representedObject = device.udid
                 submenu.addItem(shutdown)
                 item.submenu = submenu
@@ -171,11 +171,11 @@ final class MenuBarController: NSObject, NSMenuDelegate {
 
         menu.addItem(.separator())
         if let version = updater.availableVersion {
-            menu.addItem(action("Update to \(version)…", #selector(AppDelegate.showUpdate(_:)), icon: .download, target: NSApp.delegate))
+            menu.addItem(action(String(localized: "Update to \(version)…"), #selector(AppDelegate.showUpdate(_:)), icon: .download, target: NSApp.delegate))
         } else {
-            menu.addItem(action("Check for Updates…", #selector(AppDelegate.checkForUpdates(_:)), icon: .download, target: NSApp.delegate))
+            menu.addItem(action(String(localized: "Check for Updates…"), #selector(AppDelegate.checkForUpdates(_:)), icon: .download, target: NSApp.delegate))
         }
-        let awake = NSMenuItem(title: "Keep Awake", action: nil, keyEquivalent: "")
+        let awake = NSMenuItem(title: String(localized: "Keep Awake"), action: nil, keyEquivalent: "")
         awake.image = NSImage(named: keepAwake.isActive ? "ph.coffee.fill" : "ph.coffee").map { image in
             image.size = NSSize(width: 16, height: 16)
             image.isTemplate = true
@@ -187,24 +187,24 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         fillKeepAwake(submenu)
         awake.submenu = submenu
         menu.addItem(awake)
-        menu.addItem(action("Settings…", #selector(AppDelegate.showSettings(_:)), icon: .settings, target: NSApp.delegate, key: ","))
+        menu.addItem(action(String(localized: "Settings…"), #selector(AppDelegate.showSettings(_:)), icon: .settings, target: NSApp.delegate, key: ","))
         if CommandLineTool.installedPath == nil {
-            menu.addItem(action("Install 'vibex' Command", #selector(AppDelegate.installCommandLineTool(_:)), icon: .terminal, target: NSApp.delegate))
+            menu.addItem(action(String(localized: "Install 'vibex' Command"), #selector(AppDelegate.installCommandLineTool(_:)), icon: .terminal, target: NSApp.delegate))
         }
-        menu.addItem(action("Copy MCP Config", #selector(AppDelegate.copyMCPConfig(_:)), icon: .copy, target: NSApp.delegate))
+        menu.addItem(action(String(localized: "Copy MCP Config"), #selector(AppDelegate.copyMCPConfig(_:)), icon: .copy, target: NSApp.delegate))
         menu.addItem(.separator())
-        menu.addItem(action("Quit Vibex", #selector(NSApplication.terminate(_:)), icon: nil, target: NSApp, key: "q"))
+        menu.addItem(action(String(localized: "Quit Vibex"), #selector(NSApplication.terminate(_:)), icon: nil, target: NSApp, key: "q"))
     }
 
     private func statusRow() -> NSMenuItem {
         let title: String
         let color: NSColor
         if !mcp.isRunning {
-            (title, color) = ("MCP server stopped", .systemRed)
+            (title, color) = (String(localized: "MCP server stopped"), .systemRed)
         } else if mcp.isClientActive {
-            (title, color) = ("MCP on :\(mcp.port), Claude Code connected", .systemGreen)
+            (title, color) = (String(localized: "MCP on :\(mcp.port), Claude Code connected"), .systemGreen)
         } else {
-            (title, color) = ("MCP on :\(mcp.port)", .systemGray)
+            (title, color) = (String(localized: "MCP on :\(mcp.port)"), .systemGray)
         }
         let item = disabled(title)
         item.image = NSImage(systemSymbolName: "circle.fill", accessibilityDescription: nil)?
@@ -220,16 +220,16 @@ final class MenuBarController: NSObject, NSMenuDelegate {
         if runner.phase != .idle { item.badge = NSMenuItemBadge(string: runner.phase.label) }
 
         let submenu = NSMenu()
-        let show = action("Show Window", #selector(showProject(_:)), icon: .browser)
+        let show = action(String(localized: "Show Window"), #selector(showProject(_:)), icon: .browser)
         show.representedObject = window.project.path
         submenu.addItem(show)
         // Claude starts runs over MCP; stopping one from here is the only control left outside the window.
         if runner.phase.isActive {
-            let stop = action("Stop \(runner.config?.summary ?? "Run")", #selector(stopProject(_:)), icon: .stop)
+            let stop = action(runner.config.map { String(localized: "Stop \($0.summary)") } ?? String(localized: "Stop"), #selector(stopProject(_:)), icon: .stop)
             stop.representedObject = window.project.path
             submenu.addItem(stop)
         }
-        let reveal = action("Show in Finder", #selector(revealProject(_:)), icon: .folder)
+        let reveal = action(String(localized: "Show in Finder"), #selector(revealProject(_:)), icon: .folder)
         reveal.representedObject = window.project.path
         submenu.addItem(reveal)
         item.submenu = submenu
@@ -241,28 +241,28 @@ final class MenuBarController: NSObject, NSMenuDelegate {
     /// The lengths (checked when running), Stop, and the Claude option. "Until…" and the rest live in
     /// Settings, which a menu can't hold well.
     private func fillKeepAwake(_ menu: NSMenu) {
-        menu.addItem(disabled(keepAwake.isActive ? "Awake: \(keepAwake.summary)" : "Keep your Mac awake for"))
+        menu.addItem(disabled(keepAwake.isActive ? String(localized: "Awake: \(keepAwake.summary)") : String(localized: "Keep your Mac awake for")))
         for length in KeepAwake.presets {
-            let item = action(length == .indefinitely ? "Until I turn it off" : Self.longLabel(length), #selector(toggleKeepAwake(_:)), icon: nil)
+            let item = action(length == .indefinitely ? String(localized: "Until I turn it off") : Self.longLabel(length), #selector(toggleKeepAwake(_:)), icon: nil)
             item.representedObject = length.id
             item.state = keepAwake.length == length ? .on : .off
             menu.addItem(item)
         }
-        menu.addItem(action("Until a Time…", #selector(AppDelegate.showKeepAwakeSettings(_:)), icon: nil, target: NSApp.delegate))
+        menu.addItem(action(String(localized: "Until a Time…"), #selector(AppDelegate.showKeepAwakeSettings(_:)), icon: nil, target: NSApp.delegate))
         if keepAwake.length != nil {
             menu.addItem(.separator())
-            menu.addItem(action("Stop", #selector(stopKeepAwake(_:)), icon: nil))
+            menu.addItem(action(String(localized: "Stop"), #selector(stopKeepAwake(_:)), icon: nil))
         }
         menu.addItem(.separator())
-        let claude = action("While Claude Code Works", #selector(toggleWhileClaude(_:)), icon: nil)
+        let claude = action(String(localized: "While Claude Code Works"), #selector(toggleWhileClaude(_:)), icon: nil)
         claude.state = keepAwake.whileClaudeWorks ? .on : .off
         menu.addItem(claude)
-        menu.addItem(action("Keep Awake Settings…", #selector(AppDelegate.showKeepAwakeSettings(_:)), icon: nil, target: NSApp.delegate))
+        menu.addItem(action(String(localized: "Keep Awake Settings…"), #selector(AppDelegate.showKeepAwakeSettings(_:)), icon: nil, target: NSApp.delegate))
     }
 
     private static func longLabel(_ length: KeepAwake.Length) -> String {
         guard case let .minutes(m) = length else { return length.label }
-        return m < 60 ? "\(m) minutes" : (m == 60 ? "1 hour" : "\(m / 60) hours")
+        return m < 60 ? String(localized: "\(m) minutes") : (m == 60 ? String(localized: "1 hour") : String(localized: "\(m / 60) hours"))
     }
 
     @objc private func toggleKeepAwake(_ sender: NSMenuItem) {

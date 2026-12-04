@@ -77,7 +77,7 @@ private struct ClaudeConversation: View {
                 }
                 if model.isBusy, model.permissions.isEmpty {
                     ClaudeWorkingLine(
-                        label: model.status == "compacting" ? "Compacting the conversation…" : workingLabel,
+                        label: model.status == "compacting" ? String(localized: "Compacting the conversation…") : workingLabel,
                         started: model.turnStarted
                     )
                 }
@@ -130,8 +130,8 @@ private struct ClaudeConversation: View {
 
     private var workingLabel: String {
         if let label = activity?.working(model.pendingTool) { return label }
-        if let path = model.pendingTool?.input["file_path"] { return "Writing \((path as NSString).lastPathComponent)…" }
-        return "Claude is working…"
+        if let path = model.pendingTool?.input["file_path"] { return String(localized: "Writing \((path as NSString).lastPathComponent)…") }
+        return String(localized: "Claude is working…")
     }
 
     /// The approval card already says what this call is.
@@ -208,7 +208,7 @@ private struct ClaudeItemRow: View, Equatable {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 6, style: .continuous).fill((isError ? Theme.red : Theme.muted).opacity(0.1)))
         case let .done(seconds):
-            Text(seconds > 0 ? "Finished in \(Self.duration(seconds))" : "Finished")
+            Text(seconds > 0 ? String(localized: "Finished in \(Self.duration(seconds))") : String(localized: "Finished"))
                 .font(.vibex(size: 11))
                 .foregroundStyle(Theme.faint)
         }
@@ -323,13 +323,13 @@ struct ClaudeChatWelcome {
     var activity: ClaudeActivityStyle?
 
     static let standard = ClaudeChatWelcome(
-        title: "What should we build?",
-        detail: "Claude can see the simulator and browser next to this tab, and check its own work.",
-        placeholder: "Ask Claude to build, fix or explain…  / for commands, @ for files",
+        title: String(localized: "What should we build?"),
+        detail: String(localized: "Claude can see the simulator and browser next to this tab, and check its own work."),
+        placeholder: String(localized: "Ask Claude to build, fix or explain…  / for commands, @ for files"),
         starters: [
-            ("Build and run this app, then check it works", .play),
-            ("Explain how this project is put together", .book),
-            ("Find a bug and fix it", .search),
+            (String(localized: "Build and run this app, then check it works"), .play),
+            (String(localized: "Explain how this project is put together"), .book),
+            (String(localized: "Find a bug and fix it"), .search),
         ]
     )
 }
@@ -757,7 +757,7 @@ private struct ClaudeComposer: View {
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = true
         panel.directoryURL = URL(fileURLWithPath: model.folder)
-        panel.prompt = "Attach"
+        panel.prompt = String(localized: "Attach")
         panel.begin { response in
             guard response == .OK else { return }
             model.attachments += panel.urls.map(ClaudeAttachment.init(url:))
@@ -894,18 +894,28 @@ nonisolated struct ClaudeToolSummary: Equatable {
         let file = tool.input["file_path"] ?? tool.input["notebook_path"]
         let fileName = file.map { ($0 as NSString).lastPathComponent } ?? ""
         switch name {
-        case "Read": self.init(icon: .file, title: "Read \(fileName)", path: file)
-        case "Write": self.init(icon: .fileCode, title: "Write \(fileName)", path: file)
-        case "Edit", "MultiEdit", "NotebookEdit": self.init(icon: .fileCode, title: "Edit \(fileName)", path: file)
-        case "Bash": self.init(icon: .terminal, title: tool.input["command"] ?? "Ran a command", isCode: true)
-        case "Grep": self.init(icon: .search, title: "Search for \(tool.input["pattern"] ?? "text")")
-        case "Glob": self.init(icon: .search, title: "Find files matching \(tool.input["pattern"] ?? "a pattern")")
-        case "WebFetch": self.init(icon: .globe, title: "Read \(tool.input["url"] ?? "a page")")
-        case "WebSearch": self.init(icon: .globe, title: "Search the web for \(tool.input["query"] ?? "something")")
-        case "Task", "Agent": self.init(icon: .users, title: tool.input["description"] ?? "Ran a subagent")
-        case "TodoWrite": self.init(icon: .checkCircle, title: "Update the plan")
-        case "Skill": self.init(icon: .skills, title: "Use the \(tool.input["skill"] ?? "") skill")
-        case "ToolSearch": self.init(icon: .search, title: "Look up tools")
+        case "Read": self.init(icon: .file, title: String(localized: "Read \(fileName)"), path: file)
+        case "Write": self.init(icon: .fileCode, title: String(localized: "Write \(fileName)"), path: file)
+        case "Edit", "MultiEdit", "NotebookEdit": self.init(icon: .fileCode, title: String(localized: "Edit \(fileName)"), path: file)
+        case "Bash": self.init(icon: .terminal, title: tool.input["command"] ?? String(localized: "Ran a command"), isCode: true)
+        case "Grep":
+            let pattern = tool.input["pattern"]
+            self.init(icon: .search, title: pattern.map { String(localized: "Search for \($0)") } ?? String(localized: "Search for text"))
+        case "Glob":
+            let pattern = tool.input["pattern"]
+            self.init(icon: .search, title: pattern.map { String(localized: "Find files matching \($0)") } ?? String(localized: "Find files"))
+        case "WebFetch":
+            let url = tool.input["url"]
+            self.init(icon: .globe, title: url.map { String(localized: "Read \($0)") } ?? String(localized: "Read a page"))
+        case "WebSearch":
+            let query = tool.input["query"]
+            self.init(icon: .globe, title: query.map { String(localized: "Search the web for \($0)") } ?? String(localized: "Search the web"))
+        case "Task", "Agent": self.init(icon: .users, title: tool.input["description"] ?? String(localized: "Ran a subagent"))
+        case "TodoWrite": self.init(icon: .checkCircle, title: String(localized: "Update the plan"))
+        case "Skill":
+            let skill = tool.input["skill"] ?? ""
+            self.init(icon: .skills, title: String(localized: "Use the \(skill) skill"))
+        case "ToolSearch": self.init(icon: .search, title: String(localized: "Look up tools"))
         default:
             guard name.hasPrefix("mcp__") else {
                 self.init(icon: .zap, title: name)
@@ -1049,7 +1059,7 @@ private struct ClaudePermissionCard: View {
     private var approval: some View {
         let summary = ClaudeToolSummary(request.tool)
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Claude wants to \(Self.verb(request.tool.name))")
+            Text(Self.request(request.tool.name))
                 .font(.vibex(size: 12, weight: .medium))
                 .foregroundStyle(Theme.muted)
             Text(request.tool.input["command"] ?? relativePath ?? summary.title)
@@ -1104,13 +1114,14 @@ private struct ClaudePermissionCard: View {
         }
     }
 
-    private static func verb(_ tool: String) -> String {
+    /// Whole sentences, so each language can put the verb where it belongs.
+    private static func request(_ tool: String) -> String {
         switch tool {
-        case "Bash": "run"
-        case "Write": "create"
-        case "Edit", "MultiEdit", "NotebookEdit": "edit"
-        case "WebFetch", "WebSearch": "go online"
-        default: "use a tool"
+        case "Bash": String(localized: "Claude wants to run")
+        case "Write": String(localized: "Claude wants to create")
+        case "Edit", "MultiEdit", "NotebookEdit": String(localized: "Claude wants to edit")
+        case "WebFetch", "WebSearch": String(localized: "Claude wants to go online")
+        default: String(localized: "Claude wants to use a tool")
         }
     }
 }

@@ -79,10 +79,10 @@ struct CredentialPromptBar: View {
 
     private var headline: String {
         if challenge.storedCredentialWithheld {
-            return "Vibex locked before this prompt arrived."
+            return String(localized: "Vibex locked before this prompt arrived.")
         }
         if challenge.wasAutomaticCredentialRejected {
-            return "The saved \(challenge.kind.promptTitle.lowercased()) was rejected."
+            return String(localized: "The saved \(challenge.kind.promptTitle.lowercased()) was rejected.")
         }
         return "\(challenge.kind.promptTitle) required."
     }
@@ -117,7 +117,7 @@ struct CredentialPromptBar: View {
         // is told about the Keychain separately — the reverse order silently drops the password
         // they just typed and leaves the SSH prompt hanging.
         guard session.submitCredential(data) else {
-            errorMessage = "The SSH session ended before the credential could be sent."
+            errorMessage = String(localized: "The SSH session ended before the credential could be sent.")
             return
         }
 

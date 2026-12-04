@@ -159,7 +159,7 @@ nonisolated final class LineParser {
             key: Self.hash(id),
             date: date,
             model: model,
-            project: cwd.isEmpty ? "Other" : (cwd as NSString).lastPathComponent,
+            project: cwd.isEmpty ? String(localized: "Other") : (cwd as NSString).lastPathComponent,
             usage: tokens
         )
     }

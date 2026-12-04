@@ -53,9 +53,9 @@ final class AttentionCenter {
             switch request.tool.name {
             case "AskUserQuestion":
                 let questions = input["questions"].flatMap { try? JSONSerialization.jsonObject(with: Data($0.utf8)) } as? [[String: Any]]
-                self.init(name: .notification, message: questions?.first?["question"] as? String ?? "Claude has a question for you")
+                self.init(name: .notification, message: questions?.first?["question"] as? String ?? String(localized: "Claude has a question for you"))
             case "ExitPlanMode":
-                self.init(name: .notification, message: "Claude's plan is ready for you to review")
+                self.init(name: .notification, message: String(localized: "Claude's plan is ready for you to review"))
             default:
                 self.init(name: .permissionRequest, tool: request.tool.name, toolDetail: input["command"] ?? input["file_path"] ?? input["url"] ?? input["pattern"])
             }
@@ -72,11 +72,11 @@ final class AttentionCenter {
         var waitingMessage: (Item.Kind, String)? {
             switch name {
             case .permissionRequest:
-                let tool = tool.map(Self.friendlyTool) ?? "a tool"
                 let detail = toolDetail.map { ": " + Self.oneLine($0, limit: 80) } ?? ""
-                return (.permission, "Allow \(tool)\(detail)?")
+                guard let tool else { return (.permission, String(localized: "Allow a tool\(detail)?")) }
+                return (.permission, String(localized: "Allow \(Self.friendlyTool(tool))\(detail)?"))
             case .notification:
-                return (.question, Self.oneLine(message ?? "Claude is waiting for you", limit: 110))
+                return (.question, Self.oneLine(message ?? String(localized: "Claude is waiting for you"), limit: 110))
             case .userPromptSubmit, .postToolUse, .stop, .sessionEnd:
                 return nil
             }
@@ -162,7 +162,7 @@ final class AttentionCenter {
         guard !isVisible, !notified.contains(item.tabID) else { return }
         notified.insert(item.tabID)
         let content = UNMutableNotificationContent()
-        content.title = item.kind == .permission ? "Claude needs your approval" : "Claude is waiting for you"
+        content.title = item.kind == .permission ? String(localized: "Claude needs your approval") : String(localized: "Claude is waiting for you")
         content.subtitle = window.project.name
         content.body = item.message
         content.sound = .default

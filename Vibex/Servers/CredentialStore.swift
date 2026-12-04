@@ -32,13 +32,13 @@ enum CredentialStoreError: LocalizedError {
                     """
             }
             if status == errSecInteractionNotAllowed {
-                return "Keychain is locked or unavailable. Unlock your Mac, then try again."
+                return String(localized: "Keychain is locked or unavailable. Unlock your Mac, then try again.")
             }
             if status == errSecUserCanceled {
-                return "Keychain access was canceled. Your SSH credential was not saved."
+                return String(localized: "Keychain access was canceled. Your SSH credential was not saved.")
             }
-            let message = SecCopyErrorMessageString(status, nil) as String? ?? "Unknown Keychain error"
-            return "Keychain error: \(message) (\(status))"
+            let message = SecCopyErrorMessageString(status, nil) as String? ?? String(localized: "Unknown Keychain error")
+            return String(localized: "Keychain error: \(message) (\(status))")
         }
     }
 }

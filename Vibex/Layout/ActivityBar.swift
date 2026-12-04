@@ -20,10 +20,10 @@ struct ActivityBar: View {
         VStack(spacing: 2) {
             ActivityButton(
                 icon: .terminal,
-                label: "Terminal",
+                label: String(localized: "Terminal"),
                 help: waiting > 0
-                    ? "Claude is waiting in \(waiting) tab\(waiting == 1 ? "" : "s") (⌘1)"
-                    : (panes.terminal ? "Terminal (⌘1). Double-click for a new tab (⌘T)" : "Open Terminal (⌘1)"),
+                    ? String(localized: "Claude is waiting in \(waiting) tabs (⌘1)")
+                    : (panes.terminal ? String(localized: "Terminal (⌘1). Double-click for a new tab (⌘T)") : String(localized: "Open Terminal (⌘1)")),
                 isSelected: panes.terminal,
                 attention: waiting,
                 action: actions.showTerminal,
@@ -31,24 +31,24 @@ struct ActivityBar: View {
             )
             ActivityButton(
                 icon: .phone,
-                label: "Simulator",
-                help: simulator.bootedDevice.map { "Simulator: \($0.name) (⌘2)" } ?? "Simulator (⌘2)",
+                label: String(localized: "Simulator"),
+                help: simulator.bootedDevice.map { String(localized: "Simulator: \($0.name) (⌘2)") } ?? String(localized: "Simulator (⌘2)"),
                 isSelected: isEditorShowing(.simulator),
                 dot: simulator.bootedDevice != nil ? Theme.green : nil,
                 action: actions.showSimulator
             )
             ActivityButton(
                 icon: .globe,
-                label: "Browser",
-                help: "Browser (⌘3)",
+                label: String(localized: "Browser"),
+                help: String(localized: "Browser (⌘3)"),
                 isSelected: isBrowserShowing,
                 action: actions.showBrowser
             )
             chunkGap
             ActivityButton(
                 icon: .feather,
-                label: "Design",
-                help: "Vibex Design: Claude draws apps and sites on a canvas (⌘4)",
+                label: String(localized: "Design"),
+                help: String(localized: "Vibex Design: Claude draws apps and sites on a canvas (⌘4)"),
                 isSelected: isEditorShowing(.design),
                 attention: tabs.designNeedsAttention ? 1 : 0,
                 action: actions.showDesign
@@ -56,7 +56,7 @@ struct ActivityBar: View {
             ActivityButton(
                 icon: .beaker,
                 label: "QA",
-                help: "QA: Claude tests the app on several simulators at once (⌘5)",
+                help: String(localized: "QA: Claude tests the app on several simulators at once (⌘5)"),
                 isSelected: isEditorShowing(.qa),
                 attention: tabs.qaNeedsAttention ? 1 : 0,
                 action: actions.showQA
@@ -64,15 +64,15 @@ struct ActivityBar: View {
             groupDivider
             ActivityButton(
                 icon: .files,
-                label: "Files",
-                help: "Explorer (⇧⌘E)",
+                label: String(localized: "Files"),
+                help: String(localized: "Explorer (⇧⌘E)"),
                 isSelected: sidebar.isShowing(.explorer),
                 action: actions.toggleExplorer
             )
             ActivityButton(
                 icon: .branch,
-                label: "Git",
-                help: "Source Control (⌃⇧G)",
+                label: String(localized: "Git"),
+                help: String(localized: "Source Control (⌃⇧G)"),
                 isSelected: sidebar.isShowing(.sourceControl),
                 badge: sourceControl.status.changeCount,
                 action: actions.toggleSourceControl
@@ -80,34 +80,34 @@ struct ActivityBar: View {
             chunkGap
             ActivityButton(
                 icon: .skills,
-                label: "Skills",
-                help: "Skills (⌃⇧K)",
+                label: String(localized: "Skills"),
+                help: String(localized: "Skills (⌃⇧K)"),
                 isSelected: sidebar.isShowing(.skills),
                 action: actions.toggleSkills
             )
             ActivityButton(
                 icon: .server,
                 label: "MCP",
-                help: "MCP Servers: tools for Claude Code (⌃⇧M)",
+                help: String(localized: "MCP Servers: tools for Claude Code (⌃⇧M)"),
                 isSelected: sidebar.isShowing(.mcp),
                 action: actions.toggleMCP
             )
             ActivityButton(
                 icon: .hardDrive,
-                label: "Servers",
-                help: "Servers: your saved SSH connections (⌃⇧S)",
+                label: String(localized: "Servers"),
+                help: String(localized: "Servers: your saved SSH connections (⌃⇧S)"),
                 isSelected: sidebar.isShowing(.servers),
                 action: actions.toggleServers
             )
             Spacer()
             ActivityButton(
                 icon: .barChart,
-                label: "Usage",
-                help: "AI Usage: Claude and Codex (⌃⇧A)",
+                label: String(localized: "Usage"),
+                help: String(localized: "Usage: Claude and Codex (⌃⇧A)"),
                 isSelected: isEditorShowing(.agents),
                 action: actions.showAgents
             )
-            ActivityButton(icon: .settings, label: "Settings", help: "Settings (⌘,)", isSelected: false, action: actions.showSetup)
+            ActivityButton(icon: .settings, label: String(localized: "Settings"), help: String(localized: "Settings (⌘,)"), isSelected: false, action: actions.showSetup)
                 .padding(.bottom, 10)
         }
         .padding(.top, 8)

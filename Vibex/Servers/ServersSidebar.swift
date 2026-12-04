@@ -28,7 +28,7 @@ struct ServersSidebar: View {
                 Text("Servers").font(.vibex(size: 12, weight: .semibold)).foregroundStyle(Theme.muted)
                 Spacer()
                 lockButton
-                ToolbarIconButton(icon: .plus, help: "Add Server") { editing = .new }
+                ToolbarIconButton(icon: .plus, help: String(localized: "Add Server")) { editing = .new }
             }
             .padding(.leading, 14)
             .padding(.trailing, 8)
@@ -57,7 +57,7 @@ struct ServersSidebar: View {
                 ServerEditorView(profile: server) { draft in model.save(draft, editing: server) }
             }
         }
-        .alert("Delete \(deleting?.name ?? "this server")?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
+        .alert(deleting.map { String(localized: "Delete \($0.name)?") } ?? String(localized: "Delete this server?"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
             Button("Delete", role: .destructive) {
                 if let deleting { model.delete(deleting) }
             }
@@ -167,7 +167,7 @@ private struct ServerRow: View {
                 }
                 Spacer(minLength: 2)
                 if isHovering {
-                    RowIconButton(icon: .settings, help: "Edit", action: edit)
+                    RowIconButton(icon: .settings, help: String(localized: "Edit"), action: edit)
                 } else if hasSecret {
                     IconView(.key, size: 12).foregroundStyle(Theme.faint).help("Password saved in the Keychain")
                 }
@@ -179,7 +179,7 @@ private struct ServerRow: View {
         }
         .buttonStyle(PressFeedbackButtonStyle())
         .onHover { isHovering = $0 }
-        .help(server.notes.isEmpty ? "\(server.endpointDescription). Double-click for another tab." : server.notes)
+        .help(server.notes.isEmpty ? String(localized: "\(server.endpointDescription). Double-click for another tab.") : server.notes)
         .contextMenu {
             Button("Open") { click(1) }
             Button("Open in New Tab", action: connect)

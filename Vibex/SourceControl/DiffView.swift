@@ -85,9 +85,9 @@ struct DiffView: View {
             .fixedSize()
             .help("Side by side needs at least \(Int(Self.splitMinimumWidth)) points; narrower diffs show inline.")
             }
-            ToolbarIconButton(icon: .chevronUp, help: "Previous Change (⌥⌘↑)", isEnabled: neighbor(-1)) { model.selectAdjacent(-1) }
-            ToolbarIconButton(icon: .chevronDown, help: "Next Change (⌥⌘↓)", isEnabled: neighbor(1)) { model.selectAdjacent(1) }
-            ToolbarIconButton(icon: .file, help: "Open File") {
+            ToolbarIconButton(icon: .chevronUp, help: String(localized: "Previous Change (⌥⌘↑)"), isEnabled: neighbor(-1)) { model.selectAdjacent(-1) }
+            ToolbarIconButton(icon: .chevronDown, help: String(localized: "Next Change (⌥⌘↓)"), isEnabled: neighbor(1)) { model.selectAdjacent(1) }
+            ToolbarIconButton(icon: .file, help: String(localized: "Open File")) {
                 NSWorkspace.shared.open(model.folder.appendingPathComponent(change.path))
             }
             stageButton(change)
@@ -101,9 +101,9 @@ struct DiffView: View {
     /// The diff's one main action. It moves on to the next file in the same group afterwards.
     private func stageButton(_ change: GitChange) -> some View {
         let title = switch change.area {
-        case .unstaged: "Stage"
-        case .staged: "Unstage"
-        case .conflicted: "Mark Resolved"
+        case .unstaged: String(localized: "Stage")
+        case .staged: String(localized: "Unstage")
+        case .conflicted: String(localized: "Mark Resolved")
         }
         return Button { model.toggleStageAndAdvance(change) } label: {
             Text(title).font(.vibex(size: 12.5, weight: .medium))
@@ -127,16 +127,16 @@ struct DiffView: View {
     private func content(_ change: GitChange) -> some View {
         if let diff = model.diff {
             if diff.isBinary {
-                message(.package, "Binary file", "Vibex can't show changes inside binary files.")
+                message(.package, String(localized: "Binary file"), String(localized: "Vibex can't show changes inside binary files."))
             } else if diff.isEmpty {
-                message(.info, "No text changes", change.kind == .renamed ? "The file was renamed without edits." : "Only the file mode or whitespace changed.")
+                message(.info, String(localized: "No text changes"), change.kind == .renamed ? String(localized: "The file was renamed without edits.") : String(localized: "Only the file mode or whitespace changed."))
             } else {
                 GeometryReader { geometry in
                 let style = geometry.size.width < Self.splitMinimumWidth ? .unified : model.diffStyle
                 ScrollView([.vertical]) {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         if diff.isTruncated {
-                            banner("This diff is very large; only the beginning is shown.")
+                            banner(String(localized: "This diff is very large; only the beginning is shown."))
                         }
                         ForEach(visibleHunks(diff)) { hunk in
                             HunkHeader(hunk: hunk)
@@ -220,7 +220,7 @@ private struct HunkHeader: View {
         HStack(spacing: 8) {
             IconView(.dots, size: 11.5)
                 .foregroundStyle(.tertiary)
-            Text(hunk.context.isEmpty ? "Line \(hunk.lines.first?.newNumber ?? hunk.lines.first?.oldNumber ?? 1)" : hunk.context)
+            Text(hunk.context.isEmpty ? String(localized: "Line \(hunk.lines.first?.newNumber ?? hunk.lines.first?.oldNumber ?? 1)") : hunk.context)
                 .font(.vibexCode(size: 11.5))
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
@@ -372,7 +372,7 @@ private struct CodeText: View {
             }
         }
         if line.missingNewline {
-            var marker = AttributedString("  no newline at end of file")
+            var marker = AttributedString(String(localized: "  no newline at end of file"))
             marker.foregroundColor = .secondary
             string += marker
         }

@@ -47,13 +47,13 @@ enum CoreSimulatorError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case let .frameworkMissing(name): "Could not load \(name). Vibex needs Xcode with an iOS simulator runtime (found: \(Toolchain.developerDir))."
+        case let .frameworkMissing(name): String(localized: "Could not load \(name). Vibex needs Xcode with an iOS simulator runtime (found: \(Toolchain.developerDir)).")
         case let .classMissing(name): "CoreSimulator class \(name) not found"
         case let .symbolMissing(name): "SimulatorKit symbol \(name) not found"
         case .serviceContextUnavailable: "CoreSimulator service unavailable"
         case let .deviceNotFound(udid): "Simulator \(udid) not found"
-        case .noMainDisplay: "The simulator has no main display yet"
-        case .hidClientFailed: "Could not open the simulator's input channel"
+        case .noMainDisplay: String(localized: "The simulator has no main display yet")
+        case .hidClientFailed: String(localized: "Could not open the simulator's input channel")
         }
     }
 }

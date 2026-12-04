@@ -13,8 +13,8 @@ enum DeviceAuthIntent: Equatable, Sendable {
     /// Completes "Vibex is trying to ___." — lowercase verb phrase, no trailing period.
     var localizedReason: String {
         switch self {
-        case .connect(let server): "use the saved credential for \(server)"
-        case .unlockVault: "unlock your saved SSH credentials"
+        case .connect(let server): String(localized: "use the saved credential for \(server)")
+        case .unlockVault: String(localized: "unlock your saved SSH credentials")
         }
     }
 
@@ -42,9 +42,9 @@ struct DeviceAuthAvailability: Equatable, Sendable {
 
     var headline: String {
         switch method {
-        case .biometric: "\(biometryName ?? "Biometrics") or your Mac login password"
-        case .password: "Your Mac login password"
-        case .none: "Unavailable"
+        case .biometric: String(localized: "\(biometryName ?? String(localized: "Biometrics")) or your Mac login password")
+        case .password: String(localized: "Your Mac login password")
+        case .none: String(localized: "Unavailable")
         }
     }
 
@@ -95,7 +95,7 @@ nonisolated extension DeviceAuthError {
             let nsError = error as NSError?
             self = .unknown(
                 code: nsError?.code ?? -1,
-                message: nsError?.localizedDescription ?? "Authentication failed."
+                message: nsError?.localizedDescription ?? String(localized: "Authentication failed.")
             )
             return
         }
@@ -130,28 +130,28 @@ nonisolated extension DeviceAuthError {
         case .cancelledByUser:
             nil
         case .cancelledBySystem:
-            "Authentication was interrupted. Try connecting again."
+            String(localized: "Authentication was interrupted. Try connecting again.")
         case .fallbackRequested:
-            "Enter your Mac login password to continue."
+            String(localized: "Enter your Mac login password to continue.")
         case .authenticationFailed:
-            "That didn't match. Try again, or type this server's password by hand."
+            String(localized: "That didn't match. Try again, or type this server's password by hand.")
         case .lockedOut:
-            "Touch ID is locked. Vibex will ask for your Mac login password instead."
+            String(localized: "Touch ID is locked. Vibex will ask for your Mac login password instead.")
         case .biometryUnavailable(.notPaired), .biometryUnavailable(.disconnected):
-            "Your Touch ID keyboard isn't connected. Vibex will ask for your Mac login password instead."
+            String(localized: "Your Touch ID keyboard isn't connected. Vibex will ask for your Mac login password instead.")
         case .biometryUnavailable(.notEnrolled):
-            "No fingerprints are enrolled. Vibex will ask for your Mac login password instead."
+            String(localized: "No fingerprints are enrolled. Vibex will ask for your Mac login password instead.")
         case .biometryUnavailable(.notAvailable):
-            "Touch ID isn't available on this Mac. Vibex will ask for your Mac login password instead."
+            String(localized: "Touch ID isn't available on this Mac. Vibex will ask for your Mac login password instead.")
         case .noDeviceOwnerAuthentication:
             """
             This Mac has no login password, so Vibex can't confirm it's you. \
             Set a login password in System Settings › Users & Groups, or type each server's password by hand.
             """
         case .notInteractive:
-            "Vibex couldn't show the authentication prompt."
+            String(localized: "Vibex couldn't show the authentication prompt.")
         case .unknown(let code, _):
-            "macOS couldn't confirm it's you (error \(code))."
+            String(localized: "macOS couldn't confirm it's you (error \(code)).")
         }
     }
 
@@ -207,7 +207,7 @@ final class DeviceAuthenticator: DeviceAuthenticating {
         guard availability.canAuthenticate else { throw .noDeviceOwnerAuthentication }
 
         let context = LAContext()
-        context.localizedCancelTitle = "Cancel"
+        context.localizedCancelTitle = String(localized: "Cancel")
         // `localizedFallbackTitle` stays nil: with `.deviceOwnerAuthentication` the system
         // presents and handles the login-password fallback inside its own panel. Setting it to
         // "" would hide the very path this requirement depends on.
@@ -323,7 +323,7 @@ private extension LABiometryType {
         case .touchID: "Touch ID"
         case .opticID: "Optic ID"
         case .faceID: "Face ID"
-        default: "Biometrics"
+        default: String(localized: "Biometrics")
         }
     }
 }

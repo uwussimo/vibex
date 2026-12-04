@@ -32,13 +32,13 @@ final class DesignModel {
     @ObservationIgnored var redoStack: [DesignUndoStep] = []
 
     static let welcome = ClaudeChatWelcome(
-        title: "Design it before you build it",
-        detail: "Describe an app or a site. Claude draws it on the canvas, screen by screen, in a format it can build from later.",
-        placeholder: "Describe what to design…",
+        title: String(localized: "Design it before you build it"),
+        detail: String(localized: "Describe an app or a site. Claude draws it on the canvas, screen by screen, in a format it can build from later."),
+        placeholder: String(localized: "Describe what to design…"),
         starters: [
-            ("Design this project's iOS app", .phone),
-            ("Design a landing page for it", .globe),
-            ("Propose a better design for it", .search),
+            (String(localized: "Design this project's iOS app"), .phone),
+            (String(localized: "Design a landing page for it"), .globe),
+            (String(localized: "Propose a better design for it"), .search),
         ],
         showsTerminal: false,
         showsRecent: false,
@@ -214,23 +214,23 @@ nonisolated enum DesignActivity {
 
     /// What Claude is doing now. A brand-new call doesn't have its file yet, so it reads as drawing.
     static func working(_ tool: ClaudeToolUse?) -> String? {
-        guard let tool else { return "Thinking…" }
-        if tool.input["file_path"] == nil, tool.name == "Write" || tool.name == "Edit" { return "Drawing…" }
+        guard let tool else { return String(localized: "Thinking…") }
+        if tool.input["file_path"] == nil, tool.name == "Write" || tool.name == "Edit" { return String(localized: "Drawing…") }
         switch kind(tool) {
-        case .kit: return "Building the UI kit…"
-        case let .screen(name, isNew): return isNew ? "Drawing \(name)…" : "Updating \(name)…"
-        case .check: return "Checking how it looks…"
-        case .read: return "Reading the project…"
-        case .other: return "Working…"
+        case .kit: return String(localized: "Building the UI kit…")
+        case let .screen(name, isNew): return isNew ? String(localized: "Drawing \(name)…") : String(localized: "Updating \(name)…")
+        case .check: return String(localized: "Checking how it looks…")
+        case .read: return String(localized: "Reading the project…")
+        case .other: return String(localized: "Working…")
         }
     }
 
     static func step(_ tool: ClaudeToolUse) -> String {
         switch kind(tool) {
-        case .kit: "Built the UI kit"
-        case let .screen(name, isNew): isNew ? "Drew \(name)" : "Updated \(name)"
-        case .check: "Checked how it looks"
-        case .read: "Read the project"
+        case .kit: String(localized: "Built the UI kit")
+        case let .screen(name, isNew): isNew ? String(localized: "Drew \(name)") : String(localized: "Updated \(name)")
+        case .check: String(localized: "Checked how it looks")
+        case .read: String(localized: "Read the project")
         case let .other(title): title
         }
     }
@@ -246,18 +246,21 @@ nonisolated enum DesignActivity {
                 updated.append(name)
             }
         }
-        func phrase(_ verb: String, _ names: [String]) -> String? {
-            switch names.count {
-            case 0: nil
-            case 1: "\(verb) \(names[0])"
-            default: "\(verb) \(names.count) screens"
-            }
+        let drew: String? = switch drawn.count {
+        case 0: nil
+        case 1: String(localized: "Drew \(drawn[0])")
+        default: String(localized: "Drew \(drawn.count) screens")
         }
-        let parts = [phrase("Drew", drawn), phrase(drawn.isEmpty ? "Updated" : "updated", updated)].compactMap(\.self)
+        let changed: String? = switch updated.count {
+        case 0: nil
+        case 1: String(localized: "Updated \(updated[0])")
+        default: String(localized: "Updated \(updated.count) screens")
+        }
+        let parts = [drew, changed].compactMap(\.self)
         if !parts.isEmpty { return parts.joined(separator: ", ") }
-        if tools.contains(where: { kind($0) == .kit }) { return "Built the UI kit" }
-        if tools.contains(where: { kind($0) == .check }) { return "Checked how it looks" }
-        return "Read the project"
+        if tools.contains(where: { kind($0) == .kit }) { return String(localized: "Built the UI kit") }
+        if tools.contains(where: { kind($0) == .check }) { return String(localized: "Checked how it looks") }
+        return String(localized: "Read the project")
     }
 }
 
@@ -344,16 +347,16 @@ struct DesignTabView: View {
             }
             if model.hasDesign {
                 let count = model.document.screens.count, kit = model.document.kit.count
-                Text("\(count) screen\(count == 1 ? "" : "s")\(kit > 0 ? " · \(kit) component\(kit == 1 ? "" : "s")" : "")").font(.vibex(size: 12)).foregroundStyle(Theme.faint)
+                Text([String(localized: "\(count) screens"), kit > 0 ? String(localized: "\(kit) components") : nil].compactMap(\.self).joined(separator: " · ")).font(.vibex(size: 12)).foregroundStyle(Theme.faint)
             }
             if model.chat.isBusy, model.hasDesign {
                 ProgressView().controlSize(.mini)
-                Text(DesignActivity.working(model.chat.pendingTool) ?? "Designing…").font(.vibex(size: 12)).foregroundStyle(Theme.muted).lineLimit(1)
+                Text(DesignActivity.working(model.chat.pendingTool) ?? String(localized: "Designing…")).font(.vibex(size: 12)).foregroundStyle(Theme.muted).lineLimit(1)
             }
             Spacer()
             if model.hasDesign {
-                ToolbarIconButton(icon: .layers, help: "Layers", isActive: model.showsLayers) { model.showsLayers.toggle() }
-                ToolbarIconButton(icon: .palette, help: "Style: colors, type and corners", isActive: model.showsStyle) { model.showsStyle.toggle() }
+                ToolbarIconButton(icon: .layers, help: String(localized: "Layers"), isActive: model.showsLayers) { model.showsLayers.toggle() }
+                ToolbarIconButton(icon: .palette, help: String(localized: "Style: colors, type and corners"), isActive: model.showsStyle) { model.showsStyle.toggle() }
                 Menu {
                     Button("Undo Edit") { model.undo() }.disabled(model.undoStack.isEmpty)
                     Button("Redo Edit") { model.redo() }.disabled(model.redoStack.isEmpty)
@@ -387,17 +390,17 @@ struct DesignTabView: View {
 
     private func confirmStartOver() {
         let alert = NSAlert()
-        alert.messageText = "Start over?"
-        alert.informativeText = "The \(DesignDocument.folderName) folder moves to the Trash."
+        alert.messageText = String(localized: "Start over?")
+        alert.informativeText = String(localized: "The \(DesignDocument.folderName) folder moves to the Trash.")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "Move to Trash").hasDestructiveAction = true
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: String(localized: "Move to Trash")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel"))
         if alert.runModal() == .alertFirstButtonReturn { model.startOver() }
     }
 
     private var zoomControls: some View {
         HStack(spacing: 0) {
-            zoomButton(.minus, help: "Zoom Out") { model.canvas.zoomFromCenter(by: 0.8) }
+            zoomButton(.minus, help: String(localized: "Zoom Out")) { model.canvas.zoomFromCenter(by: 0.8) }
             Button { model.canvas.fit() } label: {
                 Text("\(Int((model.canvas.zoom * 100).rounded()))%")
                     .font(.vibex(size: 11.5, weight: .medium))
@@ -408,7 +411,7 @@ struct DesignTabView: View {
             }
             .buttonStyle(.plain)
             .help("Fit All Screens")
-            zoomButton(.plus, help: "Zoom In") { model.canvas.zoomFromCenter(by: 1.25) }
+            zoomButton(.plus, help: String(localized: "Zoom In")) { model.canvas.zoomFromCenter(by: 1.25) }
         }
         .padding(.horizontal, 2)
         .card(fill: Theme.card, radius: 10)

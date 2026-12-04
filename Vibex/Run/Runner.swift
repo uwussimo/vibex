@@ -34,15 +34,15 @@ final class Runner {
 
         var label: String {
             switch self {
-            case .idle: "Run"
+            case .idle: String(localized: "Run")
             case let .preparing(what): what
-            case .building: "Building…"
-            case .launching: "Launching…"
-            case let .serving(url): url.host().map { "\($0):\(url.port ?? 80)" } ?? "Serving"
-            case .running: "Running"
+            case .building: String(localized: "Building…")
+            case .launching: String(localized: "Launching…")
+            case let .serving(url): url.host().map { "\($0):\(url.port ?? 80)" } ?? String(localized: "Serving")
+            case .running: String(localized: "Running")
             case let .succeeded(what): what
             case let .failed(why): why
-            case .stopped: "Stopped"
+            case .stopped: String(localized: "Stopped")
             }
         }
     }
@@ -88,7 +88,7 @@ final class Runner {
     func run() {
         stop(quietly: true)
         guard let config = resolveConfig() else {
-            fail("Nothing to run", detail: "Vibex couldn't tell how to run this project. Add a \(RunConfig.fileName) to its root, or run it in the terminal.")
+            fail(String(localized: "Nothing to run"), detail: String(localized: "Vibex couldn't tell how to run this project. Add a \(RunConfig.fileName) to its root, or run it in the terminal."))
             return
         }
         self.config = config
@@ -119,11 +119,11 @@ final class Runner {
         let model = window.workspace.simulatorPane.model
         await model.refresh()
         guard let device = model.selectedDevice else {
-            fail("No simulator", detail: "Pick a device in the simulator header first.")
+            fail(String(localized: "No simulator"), detail: String(localized: "Pick a device in the simulator header first."))
             return
         }
         if !device.isBooted {
-            phase = .preparing("Booting \(device.name)…")
+            phase = .preparing(String(localized: "Booting \(device.name)…"))
             // Boot alongside the build; launching waits for it below.
             Task { await model.bootSelected() }
         }
@@ -147,11 +147,11 @@ final class Runner {
         startTab(steps.joined(separator: " && ")) { [weak self] code in
             guard let self else { return }
             guard code == 0 else {
-                fail("Build failed", detail: "xcodebuild exited with \(code ?? -1). See the Run tab.")
+                fail(String(localized: "Build failed"), detail: String(localized: "xcodebuild exited with \(code ?? -1). See the Run tab."))
                 return
             }
             guard let app = Self.newestApp(in: products, scheme: config.scheme) else {
-                fail("No app built", detail: "Could not find a .app in \(products.path).")
+                fail(String(localized: "No app built"), detail: String(localized: "Could not find a .app in \(products.path)."))
                 return
             }
             if let launch {
@@ -159,7 +159,7 @@ final class Runner {
                 Task { await launch(app) }
             } else {
                 NSWorkspace.shared.openApplication(at: app, configuration: NSWorkspace.OpenConfiguration())
-                succeed("Opened \(app.deletingPathExtension().lastPathComponent)")
+                succeed(String(localized: "Opened \(app.deletingPathExtension().lastPathComponent)"))
             }
         }
     }
@@ -173,27 +173,27 @@ final class Runner {
             try? await Task.sleep(for: .seconds(1))
         }
         guard let bundleID = Bundle(url: app)?.bundleIdentifier else {
-            fail("No bundle id", detail: "\(app.lastPathComponent) has no CFBundleIdentifier.")
+            fail(String(localized: "No bundle id"), detail: String(localized: "\(app.lastPathComponent) has no CFBundleIdentifier."))
             return
         }
         do {
             try await simctl.install(udid, appPath: app.path)
             _ = try await simctl.launch(udid, bundleID: bundleID, arguments: [])
             lastLaunch = Launch(app: app, bundleID: bundleID)
-            succeed("Launched \(app.deletingPathExtension().lastPathComponent)")
+            succeed(String(localized: "Launched \(app.deletingPathExtension().lastPathComponent)"))
             // An "after" for Compare once the first screen has had a moment to settle.
             Task { [weak self] in
                 try? await Task.sleep(for: .seconds(3))
-                await self?.window.workspace.simulatorPane.captureSnapshot(label: "After run")
+                await self?.window.workspace.simulatorPane.captureSnapshot(label: String(localized: "After run"))
             }
         } catch {
-            fail("Launch failed", detail: error.localizedDescription)
+            fail(String(localized: "Launch failed"), detail: error.localizedDescription)
         }
     }
 
     private func runWeb(_ config: RunConfig) {
         guard let command = config.command else {
-            fail("No command", detail: "Set \"command\" in \(RunConfig.fileName).")
+            fail(String(localized: "No command"), detail: String(localized: "Set \"command\" in \(RunConfig.fileName)."))
             return
         }
         let url = config.url.flatMap(URL.init(string:)) ?? URL(string: "http://localhost:3000")!
@@ -202,7 +202,7 @@ final class Runner {
             guard let self else { return }
             pollTask?.cancel()
             if case .stopped = phase { return }
-            code == 0 ? succeed("Server exited") : fail("Server exited", detail: "\(command) exited with \(code ?? -1).")
+            code == 0 ? succeed(String(localized: "Server exited")) : fail(String(localized: "Server exited"), detail: String(localized: "\(command) exited with \(code ?? -1)."))
         }
         pollTask = Task { [weak self] in
             for _ in 0..<240 {
@@ -218,14 +218,14 @@ final class Runner {
 
     private func runCommand(_ config: RunConfig) {
         guard let command = config.command else {
-            fail("No command", detail: "Set \"command\" in \(RunConfig.fileName).")
+            fail(String(localized: "No command"), detail: String(localized: "Set \"command\" in \(RunConfig.fileName)."))
             return
         }
         phase = .running
         startTab(command) { [weak self] code in
             guard let self else { return }
             if case .stopped = phase { return }
-            code == 0 ? succeed("Finished") : fail("Exited \(code ?? -1)", detail: "\(command) exited with \(code ?? -1).")
+            code == 0 ? succeed(String(localized: "Finished")) : fail(String(localized: "Exited \(code ?? -1)"), detail: String(localized: "\(command) exited with \(code ?? -1)."))
         }
     }
 
@@ -238,7 +238,7 @@ final class Runner {
         } else {
             previewTabID = browser.openTab(url: url).id
         }
-        window.toast.show(title: "Preview ready", message: url.absoluteString)
+        window.toast.show(title: String(localized: "Preview ready"), message: url.absoluteString)
     }
 
     // MARK: - Helpers
@@ -246,7 +246,7 @@ final class Runner {
     private func startTab(_ command: String, onExit: @escaping (Int32?) -> Void) {
         try? FileManager.default.removeItem(at: logURL)
         tabID = terminal.runProcessTab(
-            title: "Run",
+            title: String(localized: "Run"),
             command: command,
             directory: project.path,
             logURL: logURL,

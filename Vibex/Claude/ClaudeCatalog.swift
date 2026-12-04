@@ -145,15 +145,15 @@ nonisolated struct ClaudeSessionSummary: Equatable, Sendable, Identifiable {
 nonisolated enum ClaudeCompleter {
     /// What Vibex does itself, because a terminal-less Claude Code can't.
     static let localCommands = [
-        ClaudeCommand(name: "plan", summary: "Plan mode: Claude proposes before changing anything", argumentHint: "[task]"),
-        ClaudeCommand(name: "auto", summary: "Auto mode: Claude only stops for risky actions", argumentHint: "[task]"),
-        ClaudeCommand(name: "ask", summary: "Ask mode: Claude asks before edits and commands"),
-        ClaudeCommand(name: "accept-edits", summary: "Accept edits: file changes go ahead, commands ask"),
-        ClaudeCommand(name: "new", summary: "Start a new chat"),
-        ClaudeCommand(name: "resume", summary: "Pick up an earlier conversation", argumentHint: "<conversation>"),
-        ClaudeCommand(name: "skills", summary: "Open the Skills panel"),
-        ClaudeCommand(name: "mcp", summary: "Open the MCP Servers panel"),
-        ClaudeCommand(name: "help", summary: "How commands work here"),
+        ClaudeCommand(name: "plan", summary: String(localized: "Plan mode: Claude proposes before changing anything"), argumentHint: "[task]"),
+        ClaudeCommand(name: "auto", summary: String(localized: "Auto mode: Claude only stops for risky actions"), argumentHint: "[task]"),
+        ClaudeCommand(name: "ask", summary: String(localized: "Ask mode: Claude asks before edits and commands")),
+        ClaudeCommand(name: "accept-edits", summary: String(localized: "Accept edits: file changes go ahead, commands ask")),
+        ClaudeCommand(name: "new", summary: String(localized: "Start a new chat")),
+        ClaudeCommand(name: "resume", summary: String(localized: "Pick up an earlier conversation"), argumentHint: "<conversation>"),
+        ClaudeCommand(name: "skills", summary: String(localized: "Open the Skills panel")),
+        ClaudeCommand(name: "mcp", summary: String(localized: "Open the MCP Servers panel")),
+        ClaudeCommand(name: "help", summary: String(localized: "How commands work here")),
     ]
 
     /// Shown first when nothing is typed yet: what people reach for most.

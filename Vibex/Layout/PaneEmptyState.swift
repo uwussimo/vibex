@@ -22,9 +22,9 @@ struct PaneEmptyState: View {
                     .multilineTextAlignment(.center)
             }
             VStack(spacing: 8) {
-                EmptyStateRow(icon: .terminal, title: "New Terminal", shortcut: "⌘1", isPrimary: true, action: actions.terminal)
-                EmptyStateRow(icon: .phone, title: "Simulator", shortcut: "⌘2", action: actions.simulator)
-                EmptyStateRow(icon: .globe, title: "Browser", shortcut: "⌘3", action: actions.browser)
+                EmptyStateRow(icon: .terminal, title: String(localized: "New Terminal"), shortcut: "⌘1", isPrimary: true, action: actions.terminal)
+                EmptyStateRow(icon: .phone, title: String(localized: "Simulator"), shortcut: "⌘2", action: actions.simulator)
+                EmptyStateRow(icon: .globe, title: String(localized: "Browser"), shortcut: "⌘3", action: actions.browser)
             }
             .frame(width: 260)
         }

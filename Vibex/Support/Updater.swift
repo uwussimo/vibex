@@ -194,7 +194,7 @@ final class Updater {
                 Self.relaunch(appPath)
                 return
             }
-            let reason = Self.readProgress(log: log, from: logStart).failure ?? "The installer stopped without saying why."
+            let reason = Self.readProgress(log: log, from: logStart).failure ?? String(localized: "The installer stopped without saying why.")
             self?.state = .failed(reason)
             self?.progress = nil
         }
@@ -248,9 +248,9 @@ nonisolated struct InstallProgress: Equatable, Sendable {
 
         var title: String {
             switch self {
-            case .downloading: "Download"
-            case .verifying: "Verify"
-            case .installing: "Install"
+            case .downloading: String(localized: "Download")
+            case .verifying: String(localized: "Verify")
+            case .installing: String(localized: "Install")
             }
         }
     }

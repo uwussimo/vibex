@@ -48,7 +48,7 @@ nonisolated struct QARun: Codable, Sendable, Equatable, Identifiable {
     /// "3 of 4 passed on 3 devices", for a tool result or a notification.
     var summary: String {
         let devices = Set(results.map(\.device)).count
-        return "\(passed) of \(results.count) passed on \(devices) device\(devices == 1 ? "" : "s")"
+        return String(localized: "\(passed) of \(results.count) passed") + " · " + String(localized: "\(devices) devices")
     }
 }
 
@@ -210,9 +210,9 @@ final class QAExecution {
         for command in commands {
             try Task.checkCancellation()
             if case let .runFlow(file) = command {
-                guard depth < 8 else { throw QAFailure("runFlow goes too deep: does \(file) run itself?") }
+                guard depth < 8 else { throw QAFailure(String(localized: "runFlow goes too deep: does \(file) run itself?")) }
                 let url = flows.appendingPathComponent(file)
-                guard let text = try? String(contentsOf: url, encoding: .utf8) else { throw QAFailure("There's no flow called \(file) in vibex-qa/flows.") }
+                guard let text = try? String(contentsOf: url, encoding: .utf8) else { throw QAFailure(String(localized: "There's no flow called \(file) in vibex-qa/flows.")) }
                 let inner = try QAFlowParser.parse(text, file: file)
                 try await run(inner.commands, appId: inner.appId ?? appId, depth: depth + 1, record: record)
                 continue
@@ -236,7 +236,7 @@ final class QAExecution {
             step.screenshot = saveScreenshot(name: String(format: "%@-%03d.jpg", device.udid.prefix(8).description, stepCount))
             record(step)
             onStep(step)
-            if step.status == .failed { throw QAFailure(step.message ?? "Failed") }
+            if step.status == .failed { throw QAFailure(step.message ?? String(localized: "Failed")) }
         }
     }
 
@@ -258,7 +258,7 @@ final class QAExecution {
             do {
                 _ = try await device.simctl.launch(device.udid, bundleID: bundle, arguments: [])
             } catch {
-                throw QAFailure("\(bundle) didn't launch on \(device.name). Is it installed? Build it with Run first. (\(error.localizedDescription))")
+                throw QAFailure(String(localized: "\(bundle) didn't launch on \(device.name). Is it installed? Build it with Run first. (\(error.localizedDescription))"))
             }
             // A first launch after an install takes a while to come to the front.
             let deadline = Date.now.addingTimeInterval(20)
@@ -277,19 +277,19 @@ final class QAExecution {
             await device.tap(point, kind: kind)
         case let .inputText(text):
             let skipped = await device.type(text)
-            if !skipped.isEmpty { throw QAFailure("The simulator's keyboard can't type “\(skipped)”. Keep test text to US keyboard characters.") }
+            if !skipped.isEmpty { throw QAFailure(String(localized: "The simulator's keyboard can't type “\(skipped)”. Keep test text to US keyboard characters.")) }
         case let .eraseText(count):
             for _ in 0..<count { _ = await device.press("delete") }
         case let .pressKey(key):
-            guard await device.press(Self.keyName(key)) else { throw QAFailure("There's no key called \(key).") }
+            guard await device.press(Self.keyName(key)) else { throw QAFailure(String(localized: "There's no key called \(key).")) }
         case .hideKeyboard:
             _ = await device.press("return")
         case .back:
-            guard let tree = await device.treeIfReady() else { throw QAFailure("No app is in front on \(device.name).") }
+            guard let tree = await device.treeIfReady() else { throw QAFailure(String(localized: "No app is in front on \(device.name).")) }
             // iOS has no back button of its own: use the navigation bar's, top left.
             let back = QAMatcher.matches(QASelector(text: "Back|.*"), in: tree, screen: device.screen)
                 .first { $0.role.contains("Button") && $0.frame.minY < 140 && $0.frame.minX < device.screen.width * 0.3 }
-            guard let back else { throw QAFailure("There's no back button at the top left.") }
+            guard let back else { throw QAFailure(String(localized: "There's no back button at the top left.")) }
             await device.tap(back.center)
         case let .assertVisible(selector):
             _ = try await locate(selector)
@@ -297,7 +297,7 @@ final class QAExecution {
             let deadline = Date.now.addingTimeInterval(Self.findTimeout)
             while true {
                 if let tree = await device.treeIfReady(), QAMatcher.matches(selector, in: tree, screen: device.screen).isEmpty { return }
-                if Date.now > deadline { throw QAFailure("\(selector.summary) is still on screen.") }
+                if Date.now > deadline { throw QAFailure(String(localized: "\(selector.summary) is still on screen.")) }
                 try await Task.sleep(for: .milliseconds(300))
             }
         case .scroll:
@@ -306,7 +306,7 @@ final class QAExecution {
             let deadline = Date.now.addingTimeInterval(timeout)
             while true {
                 if let tree = await device.treeIfReady(), !QAMatcher.matches(selector, in: tree, screen: device.screen).isEmpty { return }
-                if Date.now > deadline { throw QAFailure("Scrolled for \(Int(timeout)) seconds and didn't find \(selector.summary).") }
+                if Date.now > deadline { throw QAFailure(String(localized: "Scrolled for \(Int(timeout)) seconds and didn't find \(selector.summary).")) }
                 // Scrolling down moves the content up.
                 await swipe(Self.opposite(direction), short: true)
                 await device.settle(timeout: 1.5)
@@ -317,7 +317,7 @@ final class QAExecution {
             } else if let direction {
                 await swipe(direction)
             } else {
-                throw QAFailure("A swipe needs a direction, or a start and an end.")
+                throw QAFailure(String(localized: "A swipe needs a direction, or a start and an end."))
             }
         case .waitForAnimationToEnd:
             await device.settle(timeout: 8)
@@ -329,26 +329,26 @@ final class QAExecution {
                     let gone = notVisible.map { QAMatcher.matches($0, in: tree, screen: device.screen).isEmpty } ?? true
                     if seen, gone { return }
                 }
-                if Date.now > deadline { throw QAFailure("Waited \(Int(timeout)) seconds for \(visible?.summary ?? notVisible?.summary ?? "it").") }
+                if Date.now > deadline { throw QAFailure(String(localized: "Waited \(Int(timeout)) seconds for \(visible?.summary ?? notVisible?.summary ?? String(localized: "it")).")) }
                 try await Task.sleep(for: .milliseconds(400))
             }
         case let .takeScreenshot(name):
             let safe = name.replacingOccurrences(of: "/", with: "-")
-            guard saveScreenshot(name: "\(device.udid.prefix(8))-\(safe).jpg", maxWidth: 1200) != nil else { throw QAFailure("Couldn't read the screen.") }
+            guard saveScreenshot(name: "\(device.udid.prefix(8))-\(safe).jpg", maxWidth: 1200) != nil else { throw QAFailure(String(localized: "Couldn't read the screen.")) }
         case let .openLink(url):
             try await device.simctl.openURL(device.udid, url: url)
             try? await Task.sleep(for: .milliseconds(500))
         case .runFlow:
             break
         case let .unsupported(name):
-            throw QAFailure("Vibex QA doesn't run `\(name)` yet. Write the step another way.")
+            throw QAFailure(String(localized: "Vibex QA doesn't run `\(name)` yet. Write the step another way."))
         }
     }
 
     /// Where a selector is on screen, waiting for it to appear. Nil for an optional one that never did.
     private func locate(_ selector: QASelector) async throws -> CGPoint? {
         if let point = selector.point {
-            guard let at = QAMatcher.point(point, screen: device.screen) else { throw QAFailure("\(point) isn't a point. Write \"50%,90%\" or \"120,400\".") }
+            guard let at = QAMatcher.point(point, screen: device.screen) else { throw QAFailure(String(localized: "\(point) isn't a point. Write \"50%,90%\" or \"120,400\".")) }
             return at
         }
         var deadline = Date.now.addingTimeInterval(Self.findTimeout)
@@ -363,8 +363,8 @@ final class QAExecution {
             }
             if Date.now > deadline {
                 if selector.isOptional { return nil }
-                if tree == nil { throw QAFailure("Couldn't read \(device.name)'s screen, so \(selector.summary) couldn't be looked for. The app may have crashed, or the Mac is too busy: close simulators you don't need.") }
-                throw QAFailure("Couldn't find \(selector.summary) on screen.")
+                if tree == nil { throw QAFailure(String(localized: "Couldn't read \(device.name)'s screen, so \(selector.summary) couldn't be looked for. The app may have crashed, or the Mac is too busy: close simulators you don't need.")) }
+                throw QAFailure(String(localized: "Couldn't find \(selector.summary) on screen."))
             }
             try await Task.sleep(for: .milliseconds(300))
         }
@@ -404,7 +404,7 @@ final class QAExecution {
     }
 
     private func required(_ appId: String?) throws -> String {
-        guard let appId, !appId.isEmpty else { throw QAFailure("Which app? Put `appId:` at the top of the flow.") }
+        guard let appId, !appId.isEmpty else { throw QAFailure(String(localized: "Which app? Put `appId:` at the top of the flow.")) }
         return appId
     }
 
@@ -412,7 +412,7 @@ final class QAExecution {
     private func clearState(_ bundle: String) async throws {
         let output = try? Shell.run("/usr/bin/xcrun", ["simctl", "get_app_container", device.udid, bundle, "data"])
         guard let path = output.map({ String(decoding: $0, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines) }), !path.isEmpty else {
-            throw QAFailure("\(bundle) isn't installed on \(device.name).")
+            throw QAFailure(String(localized: "\(bundle) isn't installed on \(device.name)."))
         }
         let folder = URL(fileURLWithPath: path)
         for item in (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? [] {

@@ -38,12 +38,12 @@ nonisolated enum FileContent: Equatable, Sendable {
                 return .text(text)
             }
         }
-        return .missing("Couldn't find this skill's SKILL.md on GitHub.")
+        return .missing(String(localized: "Couldn't find this skill's SKILL.md on GitHub."))
     }
 
     static func read(_ url: URL) -> FileContent {
         guard let attributes = try? FileManager.default.attributesOfItem(atPath: url.path) else {
-            return .missing("This file no longer exists.")
+            return .missing(String(localized: "This file no longer exists."))
         }
         let size = (attributes[.size] as? NSNumber)?.intValue ?? 0
         let ext = url.pathExtension.lowercased()
@@ -51,7 +51,7 @@ nonisolated enum FileContent: Equatable, Sendable {
             return size < 30_000_000 ? ((try? Data(contentsOf: url)).map(FileContent.image) ?? .binary(size)) : .tooLarge(size)
         }
         guard size <= textLimit else { return .tooLarge(size) }
-        guard let data = try? Data(contentsOf: url) else { return .missing("Vibex can't read this file.") }
+        guard let data = try? Data(contentsOf: url) else { return .missing(String(localized: "Vibex can't read this file.")) }
         // A NUL byte early on means binary, like git decides.
         if data.prefix(8000).contains(0) { return .binary(size) }
         guard let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1) else { return .binary(size) }
@@ -108,14 +108,14 @@ struct FileTabView: View {
                 .controlSize(.small)
             }
             if let file = document.file {
-                ToolbarIconButton(icon: .copy, help: "Copy Path") {
+                ToolbarIconButton(icon: .copy, help: String(localized: "Copy Path")) {
                     NSPasteboard.general.clearContents()
                     NSPasteboard.general.setString(file.path, forType: .string)
                 }
-                ToolbarIconButton(icon: .folder, help: "Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([file]) }
-                ToolbarIconButton(icon: .external, help: "Open in Default App") { NSWorkspace.shared.open(file) }
+                ToolbarIconButton(icon: .folder, help: String(localized: "Show in Finder")) { NSWorkspace.shared.activateFileViewerSelecting([file]) }
+                ToolbarIconButton(icon: .external, help: String(localized: "Open in Default App")) { NSWorkspace.shared.open(file) }
             } else if let url = document.remote.first {
-                ToolbarIconButton(icon: .external, help: "Open on GitHub") { NSWorkspace.shared.open(url) }
+                ToolbarIconButton(icon: .external, help: String(localized: "Open on GitHub")) { NSWorkspace.shared.open(url) }
             }
         }
         .padding(.horizontal, 12)
@@ -161,12 +161,12 @@ struct FileTabView: View {
                 }
                 .background(Theme.surface)
             } else {
-                note(.image, "Vibex can't preview this image.")
+                note(.image, String(localized: "Vibex can't preview this image."))
             }
         case let .binary(size):
-            note(.file, "A binary file (\(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file))).", action: true)
+            note(.file, String(localized: "A binary file (\(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)))."), action: true)
         case let .tooLarge(size):
-            note(.file, "Too large to show here (\(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file))).", action: true)
+            note(.file, String(localized: "Too large to show here (\(ByteCountFormatter.string(fromByteCount: Int64(size), countStyle: .file)))."), action: true)
         case let .missing(message):
             note(.alert, message)
         }

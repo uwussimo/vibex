@@ -16,8 +16,8 @@ struct ExplorerSidebar: View {
                     .foregroundStyle(Theme.muted)
                     .lineLimit(1)
                 Spacer()
-                ToolbarIconButton(icon: .chevronUp, help: "Collapse Folders", action: model.collapseAll)
-                ToolbarIconButton(icon: .folder, help: "Show in Finder") { NSWorkspace.shared.open(model.root) }
+                ToolbarIconButton(icon: .chevronUp, help: String(localized: "Collapse Folders"), action: model.collapseAll)
+                ToolbarIconButton(icon: .folder, help: String(localized: "Show in Finder")) { NSWorkspace.shared.open(model.root) }
             }
             .padding(.leading, 14)
             .padding(.trailing, 8)

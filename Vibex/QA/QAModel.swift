@@ -51,13 +51,13 @@ final class QAModel {
     var runsFolder: URL { folder.appendingPathComponent("runs", isDirectory: true) }
 
     static let welcome = ClaudeChatWelcome(
-        title: "Test it like a user would",
-        detail: "Claude writes test flows for your app, runs them on several simulators at once, and explains what broke.",
-        placeholder: "Ask Claude to test something…",
+        title: String(localized: "Test it like a user would"),
+        detail: String(localized: "Claude writes test flows for your app, runs them on several simulators at once, and explains what broke."),
+        placeholder: String(localized: "Ask Claude to test something…"),
         starters: [
-            ("Write tests for this app's main journeys", .beaker),
-            ("Run every test on all devices", .play),
-            ("Explore the app and report bugs", .search),
+            (String(localized: "Write tests for this app's main journeys"), .beaker),
+            (String(localized: "Run every test on all devices"), .play),
+            (String(localized: "Explore the app and report bugs"), .search),
         ],
         showsTerminal: false,
         showsRecent: false
@@ -113,7 +113,7 @@ final class QAModel {
             .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
         let loaded = files.map { url -> QAFlowEntry in
             let file = url.lastPathComponent
-            guard let text = try? String(contentsOf: url, encoding: .utf8) else { return QAFlowEntry(file: file, error: "Couldn't read the file.") }
+            guard let text = try? String(contentsOf: url, encoding: .utf8) else { return QAFlowEntry(file: file, error: String(localized: "Couldn't read the file.")) }
             do {
                 return QAFlowEntry(file: file, flow: try QAFlowParser.parse(text, file: file))
             } catch {
@@ -165,7 +165,7 @@ final class QAModel {
             wanted.map { $0.contains(flow.file.lowercased()) || $0.contains(flow.name.lowercased()) || $0.contains((flow.file as NSString).deletingPathExtension.lowercased()) } ?? true
         }
         guard !chosen.isEmpty else {
-            problem = QAProblem(place: .flows, message: flows.isEmpty ? "There are no flows yet. Ask Claude to write some." : "No flow matches \(names?.joined(separator: ", ") ?? "").")
+            problem = QAProblem(place: .flows, message: flows.isEmpty ? String(localized: "There are no flows yet. Ask Claude to write some.") : String(localized: "No flow matches \(names?.joined(separator: ", ") ?? "")."))
             return nil
         }
         await matrix.refresh()
@@ -173,7 +173,7 @@ final class QAModel {
             deviceNames.map { list in list.contains { device.udid == $0 || device.name.localizedCaseInsensitiveContains($0) } } ?? true
         }
         guard !targets.isEmpty else {
-            problem = QAProblem(place: .devices, message: devices.isEmpty ? "Add devices to the Devices grid to run tests on." : "No device in the grid matches \(deviceNames?.joined(separator: ", ") ?? "").")
+            problem = QAProblem(place: .devices, message: devices.isEmpty ? String(localized: "Add devices to the Devices grid to run tests on.") : String(localized: "No device in the grid matches \(deviceNames?.joined(separator: ", ") ?? "")."))
             return nil
         }
         isRunning = true
@@ -210,11 +210,11 @@ final class QAModel {
         do {
             device = try await ready(target)
         } catch {
-            for flow in chosen { update(flow.file, target.udid) { $0.status = .failed; $0.steps = [QAStepResult(index: 1, title: "Start \(target.name)", status: .failed, message: error.localizedDescription)] } }
+            for flow in chosen { update(flow.file, target.udid) { $0.status = .failed; $0.steps = [QAStepResult(index: 1, title: String(localized: "Start \(target.name)"), status: .failed, message: error.localizedDescription)] } }
             return
         }
         if let launch, chosen.contains(where: { $0.appId == launch.bundleID }) {
-            liveStep[target.udid] = "Installing \(launch.app.deletingPathExtension().lastPathComponent)…"
+            liveStep[target.udid] = String(localized: "Installing \(launch.app.deletingPathExtension().lastPathComponent)…")
             try? await device.simctl.install(target.udid, appPath: launch.app.path)
         }
         let execution = QAExecution(device: device, flows: flowsFolder, output: output)
@@ -235,10 +235,10 @@ final class QAModel {
     /// The device booted and its screen reachable, which takes a moment after a fresh boot.
     private func ready(_ target: SimDevice) async throws -> QADevice {
         if !target.isBooted {
-            liveStep[target.udid] = "Booting…"
+            liveStep[target.udid] = String(localized: "Booting…")
             try await Simctl().boot(target.udid)
         }
-        var lastError: Error = QAFailure("\(target.name) didn't start.")
+        var lastError: Error = QAFailure(String(localized: "\(target.name) didn't start."))
         for _ in 0..<60 {
             do { return try QADevice(udid: target.udid) } catch { lastError = error }
             try await Task.sleep(for: .seconds(1))
@@ -256,7 +256,7 @@ final class QAModel {
     func tryCommands(_ yaml: String?, appId: String?, on deviceName: String?) async throws -> (result: QAFlowResult, screen: String, jpeg: Data?) {
         await matrix.refresh()
         guard let target = deviceName.map({ name in devices.first { $0.udid == name || $0.name.localizedCaseInsensitiveContains(name) } }) ?? devices.first else {
-            throw QAFailure(devices.isEmpty ? "Add devices to the Devices grid first." : "No device in the grid is called \(deviceName ?? "").")
+            throw QAFailure(devices.isEmpty ? String(localized: "Add devices to the Devices grid first.") : String(localized: "No device in the grid is called \(deviceName ?? "")."))
         }
         let flow = try QAFlowParser.parse(yaml ?? "[]", file: "try.yaml")
         let device = try await ready(target)

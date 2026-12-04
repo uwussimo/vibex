@@ -8,8 +8,8 @@ enum AuthenticationKind: String, Codable, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .password: "Password"
-        case .privateKey: "Private Key"
+        case .password: String(localized: "Password")
+        case .privateKey: String(localized: "Private Key")
         }
     }
 }
@@ -20,8 +20,8 @@ enum CredentialKind: String, Sendable {
 
     var promptTitle: String {
         switch self {
-        case .password: "SSH Password"
-        case .keyPassphrase: "Key Passphrase"
+        case .password: String(localized: "SSH Password")
+        case .keyPassphrase: String(localized: "Key Passphrase")
         }
     }
 }
@@ -68,20 +68,20 @@ struct ServerDraft: Equatable, Sendable {
 
     var validationMessage: String? {
         if name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Enter a name for this server."
+            return String(localized: "Enter a name for this server.")
         }
         if host.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Enter a hostname or IP address."
+            return String(localized: "Enter a hostname or IP address.")
         }
         if username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Enter an SSH username."
+            return String(localized: "Enter an SSH username.")
         }
         if !(1...65_535).contains(port) {
-            return "Port must be between 1 and 65535."
+            return String(localized: "Port must be between 1 and 65535.")
         }
         if authentication == .privateKey,
            privateKeyPath.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "Choose a private key file."
+            return String(localized: "Choose a private key file.")
         }
         return nil
     }

@@ -53,11 +53,11 @@ final class DeviceMatrixModel {
 
     /// A small iPhone, a large one and an iPad, creating whichever this Mac doesn't have yet.
     func addStandardDevices() async {
-        busy = "Setting up devices…"
+        busy = String(localized: "Setting up devices…")
         problem = nil
         await refresh()
         for (kind, matches) in Self.standardKinds where !devices.contains(where: matches) {
-            busy = "Creating \(kind)…"
+            busy = String(localized: "Creating \(kind)…")
             do { _ = try await simctl.create(kind) } catch { problem = error.localizedDescription }
         }
         await refresh()
@@ -84,7 +84,7 @@ final class DeviceMatrixModel {
 
     private func boot(_ device: SimDevice) async {
         guard !device.isBooted else { return }
-        busy = "Booting \(device.name)…"
+        busy = String(localized: "Booting \(device.name)…")
         defer { busy = nil }
         do {
             try await simctl.boot(device.udid)
@@ -96,7 +96,7 @@ final class DeviceMatrixModel {
 
     /// Installs and launches the app the last iOS run built on every device here.
     func runEverywhere(_ launch: Runner.Launch) async {
-        busy = "Installing on \(shown.count) devices…"
+        busy = String(localized: "Installing on \(shown.count) devices…")
         problem = nil
         defer { busy = nil }
         for device in shown {
@@ -402,8 +402,8 @@ private struct DeviceMatrixToolbar: View {
             }
             .buttonStyle(.primary)
             .disabled(runner.lastLaunch == nil || model.shown.isEmpty || model.busy != nil)
-            .help(runner.lastLaunch.map { "Install \($0.app.deletingPathExtension().lastPathComponent) on every device here and launch it" }
-                ?? "Run the app once (Claude's vibex_run builds it), then install it on every device here")
+            .help(runner.lastLaunch.map { String(localized: "Install \($0.app.deletingPathExtension().lastPathComponent) on every device here and launch it") }
+                ?? String(localized: "Run the app once (Claude's vibex_run builds it), then install it on every device here"))
         }
         .padding(.horizontal, 14)
         .frame(maxHeight: .infinity)

@@ -41,7 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menuBar = MenuBarController(mcp: mcp, updater: updater)
         updater.showWindow = { [weak self] in self?.updateWindow.showWindow(nil) }
         updater.announceUpdated = { [weak self] version in
-            self?.windows.keyWindow?.toast.show(title: "Updated to Vibex \(version)", message: "Click to see what's new.", seconds: 8) {
+            self?.windows.keyWindow?.toast.show(title: String(localized: "Updated to Vibex \(version)"), message: String(localized: "Click to see what's new."), seconds: 8) {
                 self?.updateWindow.showWindow(nil)
             }
         }
@@ -93,7 +93,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc func checkForUpdates(_ sender: Any?) {
         guard Updater.isEnabled else {
-            windows.keyWindow?.toast.show(title: "Updates are off in development builds", message: "Install a release to get automatic updates.")
+            windows.keyWindow?.toast.show(title: String(localized: "Updates are off in development builds"), message: String(localized: "Install a release to get automatic updates."))
             return
         }
         Task { await updater.check(userInitiated: true) }
@@ -119,16 +119,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let pasteboard = NSPasteboard.general
         pasteboard.clearContents()
         pasteboard.setString(mcp.registrar.addCommand + "\n\n" + mcp.registrar.jsonConfig, forType: .string)
-        windows.keyWindow?.toast.show(title: "MCP config copied", message: "The claude mcp add command and the JSON config are on the clipboard.")
+        windows.keyWindow?.toast.show(title: String(localized: "MCP config copied"), message: String(localized: "The claude mcp add command and the JSON config are on the clipboard."))
     }
 
     @objc func installCommandLineTool(_ sender: Any?) {
         Task {
             do {
                 let path = try await CommandLineTool.install()
-                windows.keyWindow?.toast.show(title: "Installed vibex", message: "Run vibex . in any folder to open it here (\(path)).")
+                windows.keyWindow?.toast.show(title: String(localized: "Installed vibex"), message: String(localized: "Run vibex . in any folder to open it here (\(path))."))
             } catch {
-                windows.keyWindow?.toast.show(title: "Could not install vibex", message: error.localizedDescription)
+                windows.keyWindow?.toast.show(title: String(localized: "Could not install vibex"), message: error.localizedDescription)
             }
         }
     }
@@ -137,7 +137,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         Task {
             await mcp.rotateToken()
             TerminalSession.extraEnvironment = mcp.environmentVariables()
-            windows.keyWindow?.toast.show(title: "MCP re-registered", message: mcp.registration)
+            windows.keyWindow?.toast.show(title: String(localized: "MCP re-registered"), message: mcp.registration)
         }
     }
 
@@ -160,7 +160,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.target = self
         }
         if !windows.windows.isEmpty { menu.addItem(.separator()) }
-        menu.addItem(withTitle: "Open Folder…", action: #selector(openFolder(_:)), keyEquivalent: "").target = self
+        menu.addItem(withTitle: String(localized: "Open Folder…"), action: #selector(openFolder(_:)), keyEquivalent: "").target = self
         return menu
     }
 
@@ -186,7 +186,7 @@ extension AppDelegate: NSMenuDelegate {
             item.image = NSImage(systemSymbolName: "folder", accessibilityDescription: nil)
         }
         if !recents.isEmpty { menu.addItem(.separator()) }
-        let clear = menu.addItem(withTitle: "Clear Menu", action: #selector(clearRecents(_:)), keyEquivalent: "")
+        let clear = menu.addItem(withTitle: String(localized: "Clear Menu"), action: #selector(clearRecents(_:)), keyEquivalent: "")
         clear.target = self
         clear.isEnabled = !recents.isEmpty
     }
@@ -198,7 +198,7 @@ extension AppDelegate: NSMenuItemValidation {
         guard menuItem.action == #selector(showUpdate(_:)) else { return true }
         let version = updater.availableVersion
         menuItem.isHidden = version == nil
-        menuItem.title = version.map { "Update to \($0)…" } ?? "Update…"
+        menuItem.title = version.map { String(localized: "Update to \($0)…") } ?? String(localized: "Update…")
         return version != nil
     }
 }

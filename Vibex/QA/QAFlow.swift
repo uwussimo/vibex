@@ -17,7 +17,7 @@ nonisolated struct QASelector: Equatable, Sendable, Codable {
         if let text { return "“\(text)”" }
         if let id { return "#\(id)" }
         if let point { return point }
-        return "the screen"
+        return String(localized: "the screen")
     }
 }
 
@@ -56,25 +56,32 @@ nonisolated enum QACommand: Equatable, Sendable {
     /// How the step reads in results.
     var title: String {
         switch self {
-        case let .launchApp(appId, clearState): "Launch \(appId ?? "the app")\(clearState ? " fresh" : "")"
-        case let .stopApp(appId): "Stop \(appId ?? "the app")"
-        case let .clearState(appId): "Clear \(appId ?? "the app")'s data"
-        case let .tapOn(selector, kind): "\(kind == .long ? "Long press" : kind == .double ? "Double tap" : "Tap") \(selector.summary)"
-        case let .inputText(text): "Type “\(text)”"
-        case let .eraseText(count): "Erase \(count) characters"
-        case let .pressKey(key): "Press \(key)"
-        case .hideKeyboard: "Hide the keyboard"
-        case .back: "Go back"
-        case let .assertVisible(selector): "See \(selector.summary)"
-        case let .assertNotVisible(selector): "Don't see \(selector.summary)"
-        case .scroll: "Scroll"
-        case let .scrollUntilVisible(selector, _, _): "Scroll to \(selector.summary)"
-        case let .swipe(direction, _, _): "Swipe \(direction?.rawValue.lowercased() ?? "")".trimmingCharacters(in: .whitespaces)
-        case .waitForAnimationToEnd: "Wait for animations"
-        case let .extendedWaitUntil(visible, notVisible, _): visible.map { "Wait for \($0.summary)" } ?? "Wait until \(notVisible?.summary ?? "") is gone"
-        case let .takeScreenshot(name): "Screenshot \(name)"
-        case let .openLink(url): "Open \(url)"
-        case let .runFlow(file): "Run \(file)"
+        case let .launchApp(appId, clearState):
+            clearState ? String(localized: "Launch \(appId ?? String(localized: "the app")) fresh") : String(localized: "Launch \(appId ?? String(localized: "the app"))")
+        case let .stopApp(appId): String(localized: "Stop \(appId ?? String(localized: "the app"))")
+        case let .clearState(appId): String(localized: "Clear \(appId ?? String(localized: "the app"))'s data")
+        case let .tapOn(selector, kind):
+            switch kind {
+            case .long: String(localized: "Long press \(selector.summary)")
+            case .double: String(localized: "Double tap \(selector.summary)")
+            default: String(localized: "Tap \(selector.summary)")
+            }
+        case let .inputText(text): String(localized: "Type “\(text)”")
+        case let .eraseText(count): String(localized: "Erase \(count) characters")
+        case let .pressKey(key): String(localized: "Press \(key)")
+        case .hideKeyboard: String(localized: "Hide the keyboard")
+        case .back: String(localized: "Go back")
+        case let .assertVisible(selector): String(localized: "See \(selector.summary)")
+        case let .assertNotVisible(selector): String(localized: "Don't see \(selector.summary)")
+        case .scroll: String(localized: "Scroll")
+        case let .scrollUntilVisible(selector, _, _): String(localized: "Scroll to \(selector.summary)")
+        case let .swipe(direction, _, _): direction.map { String(localized: "Swipe \($0.rawValue.lowercased())") } ?? String(localized: "Swipe")
+        case .waitForAnimationToEnd: String(localized: "Wait for animations")
+        case let .extendedWaitUntil(visible, notVisible, _):
+            visible.map { String(localized: "Wait for \($0.summary)") } ?? String(localized: "Wait until \(notVisible?.summary ?? "") is gone")
+        case let .takeScreenshot(name): String(localized: "Screenshot \(name)")
+        case let .openLink(url): String(localized: "Open \(url)")
+        case let .runFlow(file): String(localized: "Run \(file)")
         case let .unsupported(name): name
         }
     }
@@ -102,13 +109,13 @@ nonisolated enum QAFlowParser {
             let parser = try Parser(yaml: text)
             while let node = try parser.nextRoot() { documents.append(Constructor.default.any(from: node)) }
         } catch {
-            throw Failure(message: "The YAML doesn't read: \(error.localizedDescription)")
+            throw Failure(message: String(localized: "The YAML doesn't read: \(error.localizedDescription)"))
         }
         // Maestro puts the config first, then `---`, then the steps. A file with only steps works too.
         let config = documents.count > 1 ? (documents.first as? [String: Any]) ?? [:] : [:]
         let last: Any? = documents.last ?? nil
         guard let steps = (last as? [Any]) ?? (last == nil ? [] : nil) else {
-            throw Failure(message: "The steps should be a list after `---`, one `- command` per line.")
+            throw Failure(message: String(localized: "The steps should be a list after `---`, one `- command` per line."))
         }
         var env = environment
         for (key, value) in (config["env"] as? [String: Any]) ?? [:] where env[key] == nil { env[key] = "\(value)" }
@@ -143,7 +150,7 @@ nonisolated enum QAFlowParser {
             name = entry.key
             argument = entry.value
         } else {
-            return .unsupported("A step that isn't one command")
+            return .unsupported(String(localized: "A step that isn't one command"))
         }
         let options = argument as? [String: Any] ?? [:]
         func number(_ key: String) -> Double? { (options[key] as? Double) ?? (options[key] as? Int).map(Double.init) }

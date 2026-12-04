@@ -15,7 +15,7 @@ final class WelcomeWindowController: NSWindowController {
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
         window.isReleasedWhenClosed = false
-        window.title = "Welcome to Vibex"
+        window.title = String(localized: "Welcome to Vibex")
         super.init(window: window)
         window.contentView = NSHostingView(rootView: WelcomeView(
             recents: ProjectStore.shared.recents,
@@ -89,8 +89,8 @@ struct WelcomeView: View {
 
     private var actions: some View {
         HStack(spacing: 10) {
-            WelcomeAction(title: "Open Folder…", shortcut: "⌘O", icon: .folder, action: openPanel)
-            WelcomeAction(title: "Home Folder", shortcut: "⌘N", icon: .home) {
+            WelcomeAction(title: String(localized: "Open Folder…"), shortcut: String(localized: "⌘O"), icon: .folder, action: openPanel)
+            WelcomeAction(title: String(localized: "Home Folder"), shortcut: String(localized: "⌘N"), icon: .home) {
                 open(FileManager.default.homeDirectoryForCurrentUser)
             }
         }

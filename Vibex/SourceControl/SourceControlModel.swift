@@ -77,7 +77,7 @@ final class SourceControlModel {
         start()
     }
 
-    var branchLabel: String { status.branch ?? "Detached HEAD" }
+    var branchLabel: String { status.branch ?? String(localized: "Detached HEAD") }
 
     /// Begins watching. Called when the window opens; cheap enough to run for every project.
     func start() {
@@ -202,11 +202,11 @@ final class SourceControlModel {
     // MARK: - Actions
 
     func stage(_ changes: [GitChange]) {
-        perform("Staging…") { try await $0.stage(changes.map(\.path)) }
+        perform(String(localized: "Staging…")) { try await $0.stage(changes.map(\.path)) }
     }
 
     func unstage(_ changes: [GitChange]) {
-        perform("Unstaging…") { try await $0.unstage(changes.map(\.path)) }
+        perform(String(localized: "Unstaging…")) { try await $0.unstage(changes.map(\.path)) }
     }
 
     func stageAll() { stage(status.unstaged + status.conflicted) }
@@ -224,7 +224,7 @@ final class SourceControlModel {
         let work: (GitRepository) async throws -> Void = change.area == .staged
             ? { try await $0.unstage(paths) }
             : { try await $0.stage(paths) }
-        perform(change.area == .staged ? "Unstaging…" : "Staging…", work) { [weak self] in
+        perform(change.area == .staged ? String(localized: "Unstaging…") : String(localized: "Staging…"), work) { [weak self] in
             if let next { self?.select(next) }
         }
     }
@@ -237,13 +237,13 @@ final class SourceControlModel {
             return
         }
         let alert = NSAlert()
-        alert.messageText = "Discard changes to \(changes.count) files?"
+        alert.messageText = String(localized: "Discard changes to \(changes.count) files?")
         alert.informativeText = changes.contains { $0.kind == .untracked }
-            ? "Untracked files move to the Trash. You can undo this from the sidebar."
-            : "You can undo this from the sidebar."
+            ? String(localized: "Untracked files move to the Trash. You can undo this from the sidebar.")
+            : String(localized: "You can undo this from the sidebar.")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "Discard").hasDestructiveAction = true
-        alert.addButton(withTitle: "Cancel")
+        alert.addButton(withTitle: String(localized: "Discard")).hasDestructiveAction = true
+        alert.addButton(withTitle: String(localized: "Cancel"))
         let run: (NSApplication.ModalResponse) -> Void = { [weak self] response in
             guard response == .alertFirstButtonReturn else { return }
             self?.performDiscard(changes)
@@ -252,8 +252,8 @@ final class SourceControlModel {
     }
 
     private func performDiscard(_ changes: [GitChange]) {
-        let summary = changes.count == 1 ? "Discarded “\(changes[0].fileName)”" : "Discarded \(changes.count) files"
-        perform("Discarding…") { try await $0.discard(changes) } onSuccess: { [weak self] backup in
+        let summary = changes.count == 1 ? String(localized: "Discarded “\(changes[0].fileName)”") : String(localized: "Discarded \(changes.count) files")
+        perform(String(localized: "Discarding…")) { try await $0.discard(changes) } onSuccess: { [weak self] backup in
             self?.discardBackup = backup
             self?.show(.discarded(summary: summary))
         }
@@ -263,7 +263,7 @@ final class SourceControlModel {
 
     func undoDiscard() {
         guard let backup = discardBackup else { return }
-        perform("Restoring…", clearsNotice: false) { try await $0.restore(backup) } onSuccess: { [weak self] in
+        perform(String(localized: "Restoring…"), clearsNotice: false) { try await $0.restore(backup) } onSuccess: { [weak self] in
             self?.discardBackup = nil
             self?.dismissNotice()
         }
@@ -276,7 +276,7 @@ final class SourceControlModel {
         let stageEverything = status.staged.isEmpty
         let paths = (status.unstaged + status.conflicted).map(\.path)
         let branch = branchLabel
-        perform("Committing…") { repository in
+        perform(String(localized: "Committing…")) { repository in
             if stageEverything { try await repository.stage(paths) }
             return try await repository.commit(message: message)
         } onSuccess: { [weak self] hash in
@@ -297,20 +297,20 @@ final class SourceControlModel {
 
     func push() {
         guard status.upstream != nil else { return publish() }
-        let upstream = status.upstream ?? "the remote"
-        perform("Pushing…") { try await $0.push() } onSuccess: { [weak self] in
+        let upstream = status.upstream ?? String(localized: "the remote")
+        perform(String(localized: "Pushing…")) { try await $0.push() } onSuccess: { [weak self] in
             self?.show(.pushed(to: upstream), for: 4)
         }
     }
 
     func publish() {
         let branch = branchLabel
-        perform("Publishing…") { try await $0.publish() } onSuccess: { [weak self] remote in
+        perform(String(localized: "Publishing…")) { try await $0.publish() } onSuccess: { [weak self] remote in
             self?.show(.pushed(to: "\(remote)/\(branch)"), for: 4)
         }
     }
 
-    func pull() { perform("Pulling…") { try await $0.pull() } }
+    func pull() { perform(String(localized: "Pulling…")) { try await $0.pull() } }
 
     func fix(_ fix: GitProblem.Fix) {
         switch fix {
@@ -320,7 +320,7 @@ final class SourceControlModel {
     }
 
     func initializeRepository() {
-        busy = "Creating repository…"
+        busy = String(localized: "Creating repository…")
         Task {
             do {
                 try await GitRepository.initialize(at: folder)

@@ -282,10 +282,10 @@ struct DesignKitBoard: View {
                 DesignComponentMark(size: 10)
                 Text(item.name).font(.vibex(size: 17, weight: .medium)).foregroundStyle(Theme.muted)
                 let uses = document.uses(of: item.name)
-                Text("\(uses) use\(uses == 1 ? "" : "s")").font(.vibex(size: 13)).foregroundStyle(Theme.faint)
+                Text(String(localized: "\(uses) uses")).font(.vibex(size: 13)).foregroundStyle(Theme.faint)
             }
             VStack(alignment: .leading, spacing: 18) {
-                specimen(item.node, id: "kit:\(item.name)", label: item.variants.isEmpty ? nil : "Default", width: item.width)
+                specimen(item.node, id: "kit:\(item.name)", label: item.variants.isEmpty ? nil : String(localized: "Default"), width: item.width)
                 ForEach(item.variants, id: \.name) { variant in
                     specimen(variant.node, id: "kit:\(item.name)#\(variant.name)", label: variant.name.capitalized, width: item.width)
                 }

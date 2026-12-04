@@ -119,8 +119,8 @@ final class AgentUsageStore {
         guard !Defaults.budgetAlertsSent.contains(key) else { return }
         Defaults.budgetAlertsSent.append(key)
         let content = UNMutableNotificationContent()
-        content.title = threshold >= 1 ? "Claude session limit reached" : "Claude session at \(Int(threshold * 100))%"
-        content.body = "\(UsageFormat.money(block.cost)) of \(UsageFormat.money(limit)) · resets in \(UsageFormat.countdown(to: block.resetsAt))"
+        content.title = threshold >= 1 ? String(localized: "Claude session limit reached") : String(localized: "Claude session at \(Int(threshold * 100))%")
+        content.body = String(localized: "\(UsageFormat.money(block.cost)) of \(UsageFormat.money(limit)) · resets in \(UsageFormat.countdown(to: block.resetsAt))")
         content.sound = .default
         content.threadIdentifier = "vibex.budget"
         Task { try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: key, content: content, trigger: nil)) }

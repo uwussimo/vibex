@@ -48,7 +48,7 @@ nonisolated struct MCPServerSpec: Equatable, Sendable, Identifiable {
     var kindLabel: String {
         switch kind {
         case let .stdio(command, _): command.first == "npx" ? "npm" : (command.first ?? "command")
-        case .remote: "Remote"
+        case .remote: String(localized: "Remote")
         }
     }
 
@@ -92,27 +92,27 @@ nonisolated struct MCPServerSpec: Equatable, Sendable, Identifiable {
 /// Well-known servers that work without the registry, so the marketplace is useful when it's slow.
 nonisolated enum MCPFeatured {
     static let servers: [MCPServerSpec] = [
-        MCPServerSpec(name: "playwright", title: "Playwright", summary: "Drive a real browser: navigate, click, fill forms and read pages.",
+        MCPServerSpec(name: "playwright", title: "Playwright", summary: String(localized: "Drive a real browser: navigate, click, fill forms and read pages."),
                       kind: .stdio(command: ["npx", "-y", "@playwright/mcp@latest"], environment: []), homepage: URL(string: "https://github.com/microsoft/playwright-mcp")),
-        MCPServerSpec(name: "context7", title: "Context7", summary: "Up-to-date library docs and code examples, pulled into the prompt.",
+        MCPServerSpec(name: "context7", title: "Context7", summary: String(localized: "Up-to-date library docs and code examples, pulled into the prompt."),
                       kind: .stdio(command: ["npx", "-y", "@upstash/context7-mcp"], environment: []), homepage: URL(string: "https://github.com/upstash/context7"), site: "context7.com"),
-        MCPServerSpec(name: "chrome-devtools", title: "Chrome DevTools", summary: "Inspect, debug and profile pages in Chrome.",
+        MCPServerSpec(name: "chrome-devtools", title: "Chrome DevTools", summary: String(localized: "Inspect, debug and profile pages in Chrome."),
                       kind: .stdio(command: ["npx", "-y", "chrome-devtools-mcp@latest"], environment: []), homepage: URL(string: "https://github.com/ChromeDevTools/chrome-devtools-mcp")),
-        MCPServerSpec(name: "github", title: "GitHub", summary: "Issues, pull requests, code search and Actions on GitHub.",
+        MCPServerSpec(name: "github", title: "GitHub", summary: String(localized: "Issues, pull requests, code search and Actions on GitHub."),
                       kind: .remote(transport: "http", url: "https://api.githubcopilot.com/mcp/", headers: [
-                          MCPInputField(name: "Authorization", summary: "A GitHub personal access token", isSecret: true, isRequired: true, template: "Bearer {Authorization}"),
+                          MCPInputField(name: "Authorization", summary: String(localized: "A GitHub personal access token"), isSecret: true, isRequired: true, template: "Bearer {Authorization}"),
                       ]), homepage: URL(string: "https://github.com/github/github-mcp-server")),
-        MCPServerSpec(name: "sentry", title: "Sentry", summary: "Errors, issues and releases from Sentry. Signs in with OAuth.",
+        MCPServerSpec(name: "sentry", title: "Sentry", summary: String(localized: "Errors, issues and releases from Sentry. Signs in with OAuth."),
                       kind: .remote(transport: "http", url: "https://mcp.sentry.dev/mcp", headers: []), homepage: URL(string: "https://docs.sentry.io/product/sentry-mcp/")),
-        MCPServerSpec(name: "linear", title: "Linear", summary: "Find, create and update Linear issues. Signs in with OAuth.",
+        MCPServerSpec(name: "linear", title: "Linear", summary: String(localized: "Find, create and update Linear issues. Signs in with OAuth."),
                       kind: .remote(transport: "http", url: "https://mcp.linear.app/mcp", headers: []), homepage: URL(string: "https://linear.app/docs/mcp")),
-        MCPServerSpec(name: "notion", title: "Notion", summary: "Search and edit your Notion pages and databases. Signs in with OAuth.",
+        MCPServerSpec(name: "notion", title: "Notion", summary: String(localized: "Search and edit your Notion pages and databases. Signs in with OAuth."),
                       kind: .remote(transport: "http", url: "https://mcp.notion.com/mcp", headers: []), homepage: URL(string: "https://developers.notion.com/docs/mcp")),
-        MCPServerSpec(name: "supabase", title: "Supabase", summary: "Manage Supabase projects, tables and migrations. Signs in with OAuth.",
+        MCPServerSpec(name: "supabase", title: "Supabase", summary: String(localized: "Manage Supabase projects, tables and migrations. Signs in with OAuth."),
                       kind: .remote(transport: "http", url: "https://mcp.supabase.com/mcp", headers: []), homepage: URL(string: "https://supabase.com/docs/guides/getting-started/mcp")),
-        MCPServerSpec(name: "stripe", title: "Stripe", summary: "Customers, payments and the Stripe docs. Signs in with OAuth.",
+        MCPServerSpec(name: "stripe", title: "Stripe", summary: String(localized: "Customers, payments and the Stripe docs. Signs in with OAuth."),
                       kind: .remote(transport: "http", url: "https://mcp.stripe.com", headers: []), homepage: URL(string: "https://docs.stripe.com/mcp")),
-        MCPServerSpec(name: "figma", title: "Figma", summary: "Designs from the Figma desktop app's Dev Mode server.",
+        MCPServerSpec(name: "figma", title: "Figma", summary: String(localized: "Designs from the Figma desktop app's Dev Mode server."),
                       kind: .remote(transport: "http", url: "http://127.0.0.1:3845/mcp", headers: []), homepage: URL(string: "https://help.figma.com/hc/en-us/articles/32132100833559")),
     ]
 }
@@ -121,7 +121,7 @@ nonisolated enum MCPFeatured {
 nonisolated enum MCPRegistry {
     enum Failure: Error, LocalizedError {
         case unreachable
-        var errorDescription: String? { "Couldn't reach the MCP registry. It may be busy; try again in a moment." }
+        var errorDescription: String? { String(localized: "Couldn't reach the MCP registry. It may be busy; try again in a moment.") }
     }
 
     @concurrent static func search(_ query: String) async throws -> [MCPServerSpec] {

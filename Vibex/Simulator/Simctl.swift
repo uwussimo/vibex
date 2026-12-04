@@ -20,7 +20,7 @@ nonisolated enum SimctlError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .noRuntime: "No iOS simulator runtime is installed. Download one from Vibex → Setup & Permissions."
+        case .noRuntime: String(localized: "No iOS simulator runtime is installed. Download one from Settings › Get Started.")
         }
     }
 }

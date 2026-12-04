@@ -62,8 +62,8 @@ final class WindowManager {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.allowsMultipleSelection = true
-        panel.prompt = "Open"
-        panel.message = "Choose a project folder"
+        panel.prompt = String(localized: "Open")
+        panel.message = String(localized: "Choose a project folder")
         if panel.runModal() == .OK {
             panel.urls.forEach { open($0) }
         }

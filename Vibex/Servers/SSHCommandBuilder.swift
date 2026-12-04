@@ -15,11 +15,11 @@ enum SSHCommandBuilderError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .invalidHost: "The hostname or IP address is empty."
-        case .invalidUsername: "The SSH username is empty."
-        case .invalidPort: "The SSH port must be between 1 and 65535."
-        case .missingPrivateKey: "No private key was selected."
-        case .privateKeyNotReadable: "The selected private key cannot be read."
+        case .invalidHost: String(localized: "The hostname or IP address is empty.")
+        case .invalidUsername: String(localized: "The SSH username is empty.")
+        case .invalidPort: String(localized: "The SSH port must be between 1 and 65535.")
+        case .missingPrivateKey: String(localized: "No private key was selected.")
+        case .privateKeyNotReadable: String(localized: "The selected private key cannot be read.")
         }
     }
 }

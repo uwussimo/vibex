@@ -34,14 +34,14 @@ struct SimulatorHeader: View {
             Spacer(minLength: 4)
             ToolbarIconButton(
                 icon: isBooted ? .stop : .play,
-                help: isBooted ? "Shut Down" : (model.willBootSlim ? "Boot Slim" : "Boot"),
+                help: isBooted ? String(localized: "Shut Down") : (model.willBootSlim ? String(localized: "Boot Slim") : String(localized: "Boot")),
                 isEnabled: selected != nil && !model.isBusy,
                 action: isBooted ? actions.shutdown : actions.boot
             )
-            ToolbarIconButton(icon: .home, help: "Home (⇧⌘H)", isEnabled: isLive(), action: actions.home)
+            ToolbarIconButton(icon: .home, help: String(localized: "Home (⇧⌘H)"), isEnabled: isLive(), action: actions.home)
             ToolbarIconButton(
                 icon: flashScreenshot ? .check : .camera,
-                help: "Copy Screenshot (⇧⌘S)",
+                help: String(localized: "Copy Screenshot (⇧⌘S)"),
                 isEnabled: isBooted && !model.isBusy
             ) {
                 actions.screenshot()
@@ -53,10 +53,10 @@ struct SimulatorHeader: View {
             }
             ToolbarIconButton(
                 icon: .compare,
-                help: snapshots.snapshots.count >= 2 ? "Compare Before and After" : "Compare Before and After: take two screenshots first",
+                help: snapshots.snapshots.count >= 2 ? String(localized: "Compare Before and After") : String(localized: "Compare Before and After: take two screenshots first"),
                 action: actions.compare
             )
-            ToolbarIconButton(icon: .grid, help: "Devices: several simulators side by side", action: actions.devices)
+            ToolbarIconButton(icon: .grid, help: String(localized: "Devices: several simulators side by side"), action: actions.devices)
         }
         .padding(.horizontal, 8)
         .frame(height: 40)
@@ -92,7 +92,7 @@ struct SimulatorHeader: View {
                 Circle()
                     .fill(statusColor)
                     .frame(width: 7, height: 7)
-                Text(selected?.name ?? "No simulators")
+                Text(selected?.name ?? String(localized: "No simulators"))
                     .font(.vibex(size: 12.5, weight: .medium))
                     .lineLimit(1)
                 Text(secondaryLabel)
@@ -176,7 +176,7 @@ struct SimulatorEmptyState: View {
                 if isBusy || state == .connecting {
                     HStack(spacing: 8) {
                         ProgressView().controlSize(.small)
-                        Text(activity ?? "Connecting…").lineLimit(1)
+                        Text(activity ?? String(localized: "Connecting…")).lineLimit(1)
                     }
                     .frame(minWidth: 100)
                 } else {
@@ -209,21 +209,21 @@ struct SimulatorEmptyState: View {
 
     private var title: String {
         switch state {
-        case .noDevices: "No simulators"
-        case .shutdown: deviceName ?? "Simulator"
-        case .connecting: "Connecting to \(deviceName ?? "the simulator")"
-        case .failed: "Could not show the simulator"
+        case .noDevices: String(localized: "No simulators")
+        case .shutdown: deviceName ?? String(localized: "Simulator")
+        case .connecting: deviceName.map { String(localized: "Connecting to \($0)") } ?? String(localized: "Connecting to the simulator")
+        case .failed: String(localized: "Could not show the simulator")
         case .live: ""
         }
     }
 
     private var subtitle: String {
         switch state {
-        case .noDevices: "Vibex can make an iPhone on the newest iOS runtime installed."
+        case .noDevices: String(localized: "Vibex can make an iPhone on the newest iOS runtime installed.")
         case .shutdown: willBootSlim
-            ? "Boots slim: simslim trims the daemons this device does not need."
-            : "The device is shut down."
-        case .connecting: "Waiting for the device to render its first frame."
+            ? String(localized: "Boots slim: simslim trims the daemons this device does not need.")
+            : String(localized: "The device is shut down.")
+        case .connecting: String(localized: "Waiting for the device to render its first frame.")
         case let .failed(message): message
         case .live: ""
         }
@@ -231,10 +231,10 @@ struct SimulatorEmptyState: View {
 
     private var buttonTitle: String {
         switch state {
-        case .noDevices: "Create iPhone"
-        case .shutdown: willBootSlim ? "Boot Slim" : "Boot"
-        case .connecting: "Connecting…"
-        case .failed: "Retry"
+        case .noDevices: String(localized: "Create iPhone")
+        case .shutdown: willBootSlim ? String(localized: "Boot Slim") : String(localized: "Boot")
+        case .connecting: String(localized: "Connecting…")
+        case .failed: String(localized: "Retry")
         case .live: ""
         }
     }

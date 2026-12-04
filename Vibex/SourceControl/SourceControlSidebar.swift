@@ -48,7 +48,7 @@ struct SourceControlSidebar: View {
                 .foregroundStyle(.secondary)
             Spacer()
             if model.state == .ready {
-                ToolbarIconButton(icon: .refresh, help: "Refresh") { model.refresh() }
+                ToolbarIconButton(icon: .refresh, help: String(localized: "Refresh")) { model.refresh() }
                 Menu {
                     Button("Stage All Changes") { model.stageAll() }
                         .disabled(model.status.unstaged.isEmpty && model.status.conflicted.isEmpty)
@@ -131,7 +131,7 @@ struct SourceControlSidebar: View {
                 }
             Button(action: model.commit) {
                 HStack(spacing: 6) {
-                    if model.busy == "Committing…" {
+                    if model.busy == String(localized: "Committing…") {
                         ProgressView().controlSize(.mini)
                     } else {
                         IconView(.check, size: 12.5)
@@ -145,7 +145,7 @@ struct SourceControlSidebar: View {
             .controlSize(.regular)
             .disabled(!model.canCommit)
 
-            if let busy = model.busy, busy != "Committing…" {
+            if let busy = model.busy, busy != String(localized: "Committing…") {
                 HStack(spacing: 6) {
                     ProgressView().controlSize(.mini)
                     Text(busy).font(.vibex(size: 11.5)).foregroundStyle(.secondary)
@@ -174,14 +174,14 @@ struct SourceControlSidebar: View {
                 .truncationMode(.middle)
             Spacer(minLength: 4)
             if model.status.behind > 0 {
-                SyncChip(icon: .arrowDown, count: model.status.behind, help: "Pull \(model.status.behind) from \(model.status.upstream ?? "upstream")") { model.pull() }
+                SyncChip(icon: .arrowDown, count: model.status.behind, help: String(localized: "Pull \(model.status.behind) from \(model.status.upstream ?? String(localized: "upstream"))")) { model.pull() }
             }
             if model.status.ahead > 0 {
-                SyncChip(icon: .arrowUp, count: model.status.ahead, help: "Push \(model.status.ahead) to \(model.status.upstream ?? "upstream")") { model.push() }
+                SyncChip(icon: .arrowUp, count: model.status.ahead, help: String(localized: "Push \(model.status.ahead) to \(model.status.upstream ?? String(localized: "upstream"))")) { model.push() }
             }
             // While the commit notice offers Publish, one button for it is enough.
             if model.canPublish, !isCommitNotice {
-                SyncChip(icon: .upload, label: "Publish", help: "Push \(model.branchLabel) to the remote and track it") { model.publish() }
+                SyncChip(icon: .upload, label: String(localized: "Publish"), help: String(localized: "Push \(model.branchLabel) to the remote and track it")) { model.publish() }
             }
         }
     }
@@ -192,12 +192,12 @@ struct SourceControlSidebar: View {
     }
 
     private var commitPlaceholder: String {
-        "Message (⌘↩ to commit on \(model.branchLabel))"
+        String(localized: "Message (⌘↩ to commit on \(model.branchLabel))")
     }
 
     private var commitTitle: String {
-        if model.status.staged.isEmpty, !model.status.isClean { return "Commit All" }
-        return "Commit"
+        if model.status.staged.isEmpty, !model.status.isClean { return String(localized: "Commit All") }
+        return String(localized: "Commit")
     }
 
     // MARK: - Changes
@@ -220,9 +220,9 @@ struct SourceControlSidebar: View {
         } else {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0, pinnedViews: [.sectionHeaders]) {
-                    group(.conflicted, title: "Merge Changes", changes: model.status.conflicted)
-                    group(.staged, title: "Staged Changes", changes: model.status.staged)
-                    group(.unstaged, title: "Changes", changes: model.status.unstaged)
+                    group(.conflicted, title: String(localized: "Merge Changes"), changes: model.status.conflicted)
+                    group(.staged, title: String(localized: "Staged Changes"), changes: model.status.staged)
+                    group(.unstaged, title: String(localized: "Changes"), changes: model.status.unstaged)
                 }
                 .padding(.bottom, 8)
             }
@@ -268,14 +268,14 @@ struct SourceControlSidebar: View {
     private func groupActions(_ area: GitChange.Area, _ changes: [GitChange]) -> [RowAction] {
         switch area {
         case .staged:
-            [RowAction(icon: .minus, help: "Unstage All") { model.unstage(changes) }]
+            [RowAction(icon: .minus, help: String(localized: "Unstage All")) { model.unstage(changes) }]
         case .unstaged:
             [
-                RowAction(icon: .undo, help: "Discard All…") { model.discard(changes, in: window()) },
-                RowAction(icon: .plus, help: "Stage All") { model.stage(changes) },
+                RowAction(icon: .undo, help: String(localized: "Discard All…")) { model.discard(changes, in: window()) },
+                RowAction(icon: .plus, help: String(localized: "Stage All")) { model.stage(changes) },
             ]
         case .conflicted:
-            [RowAction(icon: .plus, help: "Mark All Resolved") { model.stage(changes) }]
+            [RowAction(icon: .plus, help: String(localized: "Mark All Resolved")) { model.stage(changes) }]
         }
     }
 
@@ -394,15 +394,15 @@ private struct ChangeRow: View {
             // The selected row keeps its actions, so they don't depend on where the pointer is.
             if isHovering || isSelected {
                 HStack(spacing: 0) {
-                    HoverIconButton(icon: .file, help: "Open File", action: open)
+                    HoverIconButton(icon: .file, help: String(localized: "Open File"), action: open)
                     switch change.area {
                     case .unstaged:
-                        HoverIconButton(icon: .undo, help: change.kind == .untracked ? "Delete File…" : "Discard Changes…", action: discard)
-                        HoverIconButton(icon: .plus, help: "Stage Changes", action: stage)
+                        HoverIconButton(icon: .undo, help: change.kind == .untracked ? String(localized: "Delete File…") : String(localized: "Discard Changes…"), action: discard)
+                        HoverIconButton(icon: .plus, help: String(localized: "Stage Changes"), action: stage)
                     case .staged:
-                        HoverIconButton(icon: .minus, help: "Unstage Changes", action: unstage)
+                        HoverIconButton(icon: .minus, help: String(localized: "Unstage Changes"), action: unstage)
                     case .conflicted:
-                        HoverIconButton(icon: .plus, help: "Mark Resolved", action: stage)
+                        HoverIconButton(icon: .plus, help: String(localized: "Mark Resolved"), action: stage)
                     }
                 }
                 .transition(.opacity)
@@ -565,11 +565,11 @@ private struct NoticeRow: View {
     private var action: some View {
         switch notice {
         case .committed where model.canPublish:
-            noticeButton("Publish", prominent: true, action: model.publish)
+            noticeButton(String(localized: "Publish"), prominent: true, action: model.publish)
         case .committed where model.hasPushWork:
-            noticeButton("Push", prominent: true, action: model.push)
+            noticeButton(String(localized: "Push"), prominent: true, action: model.push)
         case .discarded where model.canUndoDiscard:
-            noticeButton("Undo", prominent: false, action: model.undoDiscard)
+            noticeButton(String(localized: "Undo"), prominent: false, action: model.undoDiscard)
         default:
             EmptyView()
         }

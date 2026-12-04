@@ -431,31 +431,31 @@ final class EditorAreaViewController: NSViewController {
             let model = simulatorPane.model
             items.append(EditorTabsModel.Item(
                 tab: .simulator,
-                title: model.selectedDevice?.name ?? "Simulator",
+                title: model.selectedDevice?.name ?? String(localized: "Simulator"),
                 icon: .phone,
                 tint: model.selectedDevice?.isBooted == true ? Color(nsColor: .systemGreen) : nil
             ))
         }
         if agentsHost != nil {
-            items.append(EditorTabsModel.Item(tab: .agents, title: "Usage", icon: .barChart))
+            items.append(EditorTabsModel.Item(tab: .agents, title: String(localized: "Usage"), icon: .barChart))
         }
         if skillsHost != nil {
-            items.append(EditorTabsModel.Item(tab: .skills, title: "Skills", icon: .skills))
+            items.append(EditorTabsModel.Item(tab: .skills, title: String(localized: "Skills"), icon: .skills))
         }
         if compareHost != nil {
-            items.append(EditorTabsModel.Item(tab: .compare, title: "Compare", icon: .compare))
+            items.append(EditorTabsModel.Item(tab: .compare, title: String(localized: "Compare"), icon: .compare))
         }
         if devicesController != nil {
-            items.append(EditorTabsModel.Item(tab: .devices, title: "Devices", icon: .grid))
+            items.append(EditorTabsModel.Item(tab: .devices, title: String(localized: "Devices"), icon: .grid))
         }
         if designHost != nil {
-            items.append(EditorTabsModel.Item(tab: .design, title: "Design", icon: .feather))
+            items.append(EditorTabsModel.Item(tab: .design, title: String(localized: "Design"), icon: .feather))
         }
         if qaHost != nil {
             items.append(EditorTabsModel.Item(tab: .qa, title: "QA", icon: .beaker))
         }
         if mcpHost != nil {
-            items.append(EditorTabsModel.Item(tab: .mcp, title: "MCP Servers", icon: .server))
+            items.append(EditorTabsModel.Item(tab: .mcp, title: String(localized: "MCP Servers"), icon: .server))
         }
         for id in fileOrder {
             guard let document = fileDocuments[id] else { continue }

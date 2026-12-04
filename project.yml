@@ -1,6 +1,7 @@
 name: Vibex
 options:
   bundleIdPrefix: com.yusuf
+  developmentLanguage: en
   deploymentTarget:
     macOS: "26.0"
   createIntermediateGroups: true
@@ -49,6 +50,9 @@ targets:
       path: Vibex/Resources/Info.plist
       properties:
         CFBundleDisplayName: Vibex
+        CFBundleDevelopmentRegion: en
+        # Listed so macOS offers them in System Settings › General › Language & Region › Applications.
+        CFBundleLocalizations: [en, ru, uz, es, zh-Hans]
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         LSApplicationCategoryType: public.app-category.developer-tools
@@ -87,7 +91,9 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         COMBINE_HIDPI_IMAGES: YES
-        SWIFT_EMIT_LOC_STRINGS: NO
+        # The compiler lists every localizable string; scripts/l10n.py syncs them into Localizable.xcstrings.
+        SWIFT_EMIT_LOC_STRINGS: YES
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
   VibexTests:
     type: bundle.unit-test
     platform: macOS

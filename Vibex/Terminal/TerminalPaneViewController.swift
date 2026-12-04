@@ -339,7 +339,7 @@ final class TerminalPaneViewController: NSViewController {
     }
 
     private static func title(forDirectory directory: String?) -> String {
-        guard let directory else { return "Terminal" }
+        guard let directory else { return String(localized: "Terminal") }
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         if directory == home { return "~" }
         return (directory as NSString).lastPathComponent
@@ -500,7 +500,7 @@ extension TerminalPaneViewController: LocalProcessTerminalViewDelegate {
             path = url.path
         }
         tab.directory = path
-        if tab.title == Self.title(forDirectory: tab.directory) || tab.title == "Terminal" || tab.title == "~" {
+        if tab.title == Self.title(forDirectory: tab.directory) || tab.title == String(localized: "Terminal") || tab.title == "~" {
             tab.title = Self.title(forDirectory: path)
         }
         syncTabBar()

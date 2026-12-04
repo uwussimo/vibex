@@ -16,9 +16,11 @@ enum CommandCatalog {
     static func items(for window: MainWindowController) -> [PaletteItem] {
         // Order matters for an empty query: the things you reach for first.
         let commands = menuCommands()
-        let appMenu = commands.filter { $0.subtitle == "Vibex" }
-        let rest = commands.filter { $0.subtitle != "Vibex" }
-        let order = ["View", "Simulator", "Browser", "File", "Window", "Edit"]
+        // Subtitles are the menus' titles, so they are compared in the app's language.
+        let appMenu = commands.filter { $0.subtitle == String(localized: "Vibex") }
+        let rest = commands.filter { $0.subtitle != String(localized: "Vibex") }
+        let order = [String(localized: "View"), String(localized: "Simulator"), String(localized: "Browser"),
+                     String(localized: "File"), String(localized: "Window"), String(localized: "Edit")]
         let sorted = rest.enumerated().sorted { a, b in
             let ia = order.firstIndex { a.element.subtitle?.hasPrefix($0) == true } ?? order.count
             let ib = order.firstIndex { b.element.subtitle?.hasPrefix($0) == true } ?? order.count
@@ -35,7 +37,7 @@ enum CommandCatalog {
         if text.hasPrefix("$") || text.hasPrefix(">") {
             let command = String(text.dropFirst()).trimmingCharacters(in: .whitespaces)
             if !command.isEmpty {
-                items.append(PaletteItem(id: "run-shell", title: "Run in a new terminal tab: \(command)", icon: "terminal") {
+                items.append(PaletteItem(id: "run-shell", title: String(localized: "Run in a new terminal tab: \(command)"), icon: "terminal") {
                     window.workspace.terminalPane.runCommandInNewTab(command, directory: window.project.path)
                 })
             }
@@ -43,7 +45,7 @@ enum CommandCatalog {
         }
         let looksLikeURL = !text.contains(" ") && (text.contains(".") || text.hasPrefix("localhost") || text.contains("://"))
         if looksLikeURL, let url = WebViewFactory.url(forInput: text) {
-            items.append(PaletteItem(id: "open-url", title: "Open \(url.absoluteString)", subtitle: "New browser tab", icon: "globe") {
+            items.append(PaletteItem(id: "open-url", title: String(localized: "Open \(url.absoluteString)"), subtitle: String(localized: "New browser tab"), icon: "globe") {
                 window.workspace.browserPane.openTab(url: url)
             })
         }
@@ -123,7 +125,7 @@ enum CommandCatalog {
         switch key {
         case "\r": glyphs += "↩"
         case "\u{1B}": glyphs += "⎋"
-        case " ": glyphs += "Space"
+        case " ": glyphs += String(localized: "Space")
         default: glyphs += key
         }
         return glyphs
@@ -135,14 +137,14 @@ enum CommandCatalog {
         let manager = WindowManager.shared
         var items: [PaletteItem] = []
         for window in manager.windows where window !== current {
-            items.append(PaletteItem(id: "project-\(window.project.id)", title: "Switch to \(window.project.name)", subtitle: window.project.displayPath, icon: "macwindow.on.rectangle") {
+            items.append(PaletteItem(id: "project-\(window.project.id)", title: String(localized: "Switch to \(window.project.name)"), subtitle: window.project.displayPath, icon: "macwindow.on.rectangle") {
                 window.showWindow(nil)
                 window.window?.makeKeyAndOrderFront(nil)
             })
         }
         let open = Set(manager.windows.map(\.project.path))
         for project in ProjectStore.shared.recents where !open.contains(project.path) && project.exists {
-            items.append(PaletteItem(id: "recent-\(project.id)", title: "Open \(project.name)", subtitle: project.displayPath, icon: "folder") {
+            items.append(PaletteItem(id: "recent-\(project.id)", title: String(localized: "Open \(project.name)"), subtitle: project.displayPath, icon: "folder") {
                 manager.open(project.url)
             })
         }
@@ -153,14 +155,14 @@ enum CommandCatalog {
         var items: [PaletteItem] = []
         let terminal = window.workspace.terminalPane
         for tab in terminal.tabSummaries() {
-            items.append(PaletteItem(id: "term-\(tab.id)", title: "Terminal: \(tab.title)", subtitle: tab.directory, icon: "terminal") {
+            items.append(PaletteItem(id: "term-\(tab.id)", title: String(localized: "Terminal: \(tab.title)"), subtitle: tab.directory, icon: "terminal") {
                 terminal.selectTab(tab.id)
                 window.workspace.focusTerminal(nil)
             })
         }
         let browser = window.workspace.browserPane
         for tab in browser.tabs {
-            items.append(PaletteItem(id: "browser-\(tab.id)", title: "Tab: \(tab.title)", subtitle: tab.url?.host(), icon: "globe") {
+            items.append(PaletteItem(id: "browser-\(tab.id)", title: String(localized: "Tab: \(tab.title)"), subtitle: tab.url?.host(), icon: "globe") {
                 browser.select(tab.id)
                 browser.focusWebView()
             })
@@ -173,8 +175,8 @@ enum CommandCatalog {
         return model.devices.map { device in
             PaletteItem(
                 id: "device-\(device.udid)",
-                title: "Use \(device.name)",
-                subtitle: "\(device.runtime)\(device.isBooted ? " · booted" : "")",
+                title: String(localized: "Use \(device.name)"),
+                subtitle: device.isBooted ? String(localized: "\(device.runtime) · booted") : device.runtime,
                 icon: device.isBooted ? "iphone.gen3.radiowaves.left.and.right" : "iphone"
             ) {
                 model.selectedUDID = device.udid

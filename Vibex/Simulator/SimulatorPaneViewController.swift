@@ -319,7 +319,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     private func screenshot() {
         Task {
             guard let png = await model.copyScreenshot() else { return }
-            snapshots.add(png: png, label: "Screenshot", device: model.bootedDevice?.name ?? "Simulator")
+            snapshots.add(png: png, label: String(localized: "Screenshot"), device: model.bootedDevice?.name ?? "Simulator")
         }
     }
 
@@ -327,7 +327,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     @discardableResult
     func captureSnapshot(label: String) async -> SnapshotHistory.Snapshot? {
         guard let png = await model.screenshotPNG() else { return nil }
-        return snapshots.add(png: png, label: label, device: model.bootedDevice?.name ?? "Simulator")
+        return snapshots.add(png: png, label: label, device: model.bootedDevice?.name ?? String(localized: "Simulator"))
     }
 
     private func toggleSlim() {
@@ -374,7 +374,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
             return model.isSimslimInstalled
         case #selector(toggleSlimNow(_:)):
             let isSlim = model.selectedSlimInfo?.isSlim ?? false
-            menuItem.title = isSlim ? "Restore Stock Simulator" : "Slim Simulator Now"
+            menuItem.title = isSlim ? String(localized: "Restore Stock Simulator") : String(localized: "Slim Simulator Now")
             return model.isSimslimInstalled && model.selectedDevice != nil && !model.isBusy
         case #selector(installSimslim(_:)): return !model.isSimslimInstalled
         default: return true

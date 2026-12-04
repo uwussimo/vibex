@@ -43,18 +43,18 @@ final class ClaudeChatModel {
         var id: String { rawValue }
         var title: String {
             switch self {
-            case .ask: "Ask"
-            case .acceptEdits: "Accept edits"
-            case .plan: "Plan"
-            case .auto: "Auto"
+            case .ask: String(localized: "Ask")
+            case .acceptEdits: String(localized: "Accept edits")
+            case .plan: String(localized: "Plan")
+            case .auto: String(localized: "Auto")
             }
         }
         var summary: String {
             switch self {
-            case .ask: "Asks before edits and commands"
-            case .acceptEdits: "Edits files freely, asks before commands"
-            case .plan: "Reads and proposes a plan, changes nothing"
-            case .auto: "Works on its own, stops only for risky actions"
+            case .ask: String(localized: "Asks before edits and commands")
+            case .acceptEdits: String(localized: "Edits files freely, asks before commands")
+            case .plan: String(localized: "Reads and proposes a plan, changes nothing")
+            case .auto: String(localized: "Works on its own, stops only for risky actions")
             }
         }
         var next: Mode {
@@ -154,7 +154,7 @@ final class ClaudeChatModel {
         if attached.isEmpty, runLocally(text) { return }
         attachments = []
         if title == "Claude" {
-            noteTitle(text.isEmpty ? "Attachment" : text)
+            noteTitle(text.isEmpty ? String(localized: "Attachment") : text)
             onChange()
         }
         var images: [ClaudeAttachment.Image] = []
@@ -187,7 +187,7 @@ final class ClaudeChatModel {
         func switchMode(_ new: Mode) {
             mode = new
             if argument.isEmpty {
-                items.append(Item(kind: .notice("\(new.title) mode. \(new.summary).", isError: false)))
+                items.append(Item(kind: .notice(String(localized: "\(new.title) mode. \(new.summary)."), isError: false)))
             } else {
                 send(argument)
             }
@@ -201,20 +201,20 @@ final class ClaudeChatModel {
         case "skills": actions.showSkills()
         case "mcp": actions.showMCP()
         case "help":
-            items.append(Item(kind: .notice("Type / for every command and skill, with what each one does. @ adds a file. ⇧⇥ changes the mode.", isError: false)))
+            items.append(Item(kind: .notice(String(localized: "Type / for every command and skill, with what each one does. @ adds a file. ⇧⇥ changes the mode."), isError: false)))
         case "resume":
             if argument.isEmpty {
-                items.append(Item(kind: .notice("Type /resume and a space to pick a conversation.", isError: false)))
+                items.append(Item(kind: .notice(String(localized: "Type /resume and a space to pick a conversation."), isError: false)))
             } else {
                 actions.resume(argument)
             }
         case "model":
             if argument.isEmpty {
-                items.append(Item(kind: .notice("Using \(modelTitle). Type /model and a space to pick another.", isError: false)))
+                items.append(Item(kind: .notice(String(localized: "Using \(modelTitle). Type /model and a space to pick another."), isError: false)))
             } else {
                 let option = capabilities.models.first { $0.value == argument || $0.title.lowercased() == argument.lowercased() }
                 model = option?.value == "default" ? "" : option?.value ?? argument
-                items.append(Item(kind: .notice("Using \(modelTitle).", isError: false)))
+                items.append(Item(kind: .notice(String(localized: "Using \(modelTitle)."), isError: false)))
             }
         default:
             guard terminalCommands.contains(name) else { return false }
@@ -231,7 +231,7 @@ final class ClaudeChatModel {
     /// "Opus 5.5", or the default model by the name Claude Code gives it now.
     var modelTitle: String {
         if model.isEmpty {
-            guard let option = capabilities.models.first(where: { $0.value == "default" }) else { return "Default model" }
+            guard let option = capabilities.models.first(where: { $0.value == "default" }) else { return String(localized: "Default model") }
             return option.summary.split(separator: "·").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? option.title
         }
         return capabilities.models.first { $0.value == model }?.title ?? model
@@ -307,7 +307,7 @@ final class ClaudeChatModel {
             // Auto needs an account and a model that allow it; say so rather than seem to be on it.
             if mode == .auto, reported != Mode.auto.rawValue {
                 mode = Mode(rawValue: reported) ?? .ask
-                items.append(Item(kind: .notice("Auto mode isn't available here, so Claude will ask before acting.", isError: false)))
+                items.append(Item(kind: .notice(String(localized: "Auto mode isn't available here, so Claude will ask before acting."), isError: false)))
             }
         case let .toolStarting(name):
             pendingTool = ClaudeToolUse(id: "", name: name, input: [:])
@@ -317,7 +317,7 @@ final class ClaudeChatModel {
             pendingInput += piece
             if let path = Self.filePath(inPartialInput: pendingInput) { pendingTool?.input["file_path"] = path }
         case .compacted:
-            items.append(Item(kind: .notice("Compacted the conversation.", isError: false)))
+            items.append(Item(kind: .notice(String(localized: "Compacted the conversation."), isError: false)))
         case let .commandsChanged(commands):
             ClaudeCatalog.shared.update(folder: folder, commands: commands)
         case let .contextUsage(percent):
@@ -464,7 +464,7 @@ final class ClaudeChatModel {
         do {
             try process.run()
         } catch {
-            fail("Couldn't start Claude Code: \(error.localizedDescription)")
+            fail(String(localized: "Couldn't start Claude Code: \(error.localizedDescription)"))
             return
         }
         self.process = process
@@ -501,7 +501,7 @@ final class ClaudeChatModel {
         // Still mid-turn: it stopped on us. The next message resumes the session.
         isBusy = false
         let notInstalled = message.contains("command not found") || message.contains("Unknown command")
-        fail(notInstalled ? "Claude Code isn't installed. Install it from Setup & Permissions." : (message.isEmpty ? "Claude Code stopped unexpectedly." : message))
+        fail(notInstalled ? String(localized: "Claude Code isn't installed. Install it from Settings › Get Started.") : (message.isEmpty ? String(localized: "Claude Code stopped unexpectedly.") : message))
     }
 
     private func fail(_ message: String) {

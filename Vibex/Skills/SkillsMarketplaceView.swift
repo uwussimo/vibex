@@ -181,8 +181,8 @@ private struct MarketplaceRow: View {
         } else {
             // Two plain buttons rather than a menu: each scope is one click, and an installed one says so.
             HStack(spacing: 6) {
-                scopeButton(.project, title: "Project install", help: "Install for \(projectName) only")
-                scopeButton(.global, title: "Global install", help: "Install for every project")
+                scopeButton(.project, title: String(localized: "Project install"), help: String(localized: "Install for \(projectName) only"))
+                scopeButton(.global, title: String(localized: "Global install"), help: String(localized: "Install for every project"))
             }
             .controlSize(.small)
             .fixedSize()

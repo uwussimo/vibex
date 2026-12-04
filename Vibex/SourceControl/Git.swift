@@ -20,14 +20,14 @@ nonisolated struct GitChange: Hashable, Sendable, Identifiable {
 
         var label: String {
             switch self {
-            case .modified: "Modified"
-            case .added: "Added"
-            case .deleted: "Deleted"
+            case .modified: String(localized: "Modified")
+            case .added: String(localized: "Added")
+            case .deleted: String(localized: "Deleted")
             case .renamed: "Renamed"
-            case .copied: "Copied"
-            case .typeChanged: "Type changed"
-            case .untracked: "Untracked"
-            case .conflicted: "Conflict"
+            case .copied: String(localized: "Copied")
+            case .typeChanged: String(localized: "Type changed")
+            case .untracked: String(localized: "Untracked")
+            case .conflicted: String(localized: "Conflict")
             }
         }
     }
@@ -142,7 +142,7 @@ nonisolated enum GitError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .notInstalled: "Git is not installed. Install Xcode or its Command Line Tools."
+        case .notInstalled: String(localized: "Git is not installed. Install Xcode or its Command Line Tools.")
         case let .failed(message): message
         }
     }
@@ -222,29 +222,29 @@ nonisolated struct GitProblem: Equatable, Sendable {
             GitProblem(message: message, detail: raw, fix: fix)
         }
         if text.contains("has no upstream branch") {
-            return problem("This branch isn't on the remote yet.", .publish)
+            return problem(String(localized: "This branch isn't on the remote yet."), .publish)
         }
         if text.contains("[rejected]") || text.contains("fetch first") || text.contains("non-fast-forward") {
-            return problem("The remote has commits you don't have yet. Pull, then push again.", .pull)
+            return problem(String(localized: "The remote has commits you don't have yet. Pull, then push again."), .pull)
         }
         if text.contains("not possible to fast-forward") || text.contains("divergent branches") || text.contains("diverging branches") {
-            return problem("Your branch and the remote have both moved on. Merge or rebase in the terminal.")
+            return problem(String(localized: "Your branch and the remote have both moved on. Merge or rebase in the terminal."))
         }
         if text.contains("would be overwritten by merge") {
-            return problem("Pulling would overwrite files you've changed. Commit or discard them first.")
+            return problem(String(localized: "Pulling would overwrite files you've changed. Commit or discard them first."))
         }
         if text.contains("could not read username") || text.contains("authentication failed")
             || text.contains("permission denied (publickey)") || text.contains("terminal prompts disabled") {
-            return problem("Git couldn't sign in to the remote. Run git push once in the terminal to save your credentials.")
+            return problem(String(localized: "Git couldn't sign in to the remote. Run git push once in the terminal to save your credentials."))
         }
         if text.contains("please tell me who you are") || text.contains("unable to auto-detect email") {
-            return problem("Git doesn't know your name yet. Set user.name and user.email with git config --global.")
+            return problem(String(localized: "Git doesn't know your name yet. Set user.name and user.email with git config --global."))
         }
         if text.contains("could not resolve host") || text.contains("could not connect") || text.contains("network is unreachable") {
-            return problem("Can't reach the remote. Check your connection and try again.")
+            return problem(String(localized: "Can't reach the remote. Check your connection and try again."))
         }
         if text.contains("index.lock") {
-            return problem("Another git command is running in this repository. Try again when it finishes.")
+            return problem(String(localized: "Another git command is running in this repository. Try again when it finishes."))
         }
         // Anything else: git's first real line, without its "fatal:" or "error:" prefix.
         let lines = raw.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }
@@ -374,7 +374,7 @@ nonisolated struct GitRepository: Sendable {
     @concurrent func publish() async throws -> String {
         let remotes = await remotes()
         guard let remote = remotes.contains("origin") ? "origin" : remotes.first else {
-            throw GitError.failed("This repository has no remote to push to.")
+            throw GitError.failed(String(localized: "This repository has no remote to push to."))
         }
         try run(["push", "--quiet", "--set-upstream", remote, "HEAD"]).check()
         return remote

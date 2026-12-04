@@ -64,7 +64,7 @@ final class SimulatorModel {
     /// Boots the selected device headlessly (slim when preferred and simslim is installed). Vibex renders it itself.
     func bootSelected() async {
         guard let device = selectedDevice, !isBusy else { return }
-        await perform(willBootSlim ? "Booting \(device.name) slim…" : "Booting \(device.name)…") {
+        await perform(willBootSlim ? String(localized: "Booting \(device.name) slim…") : String(localized: "Booting \(device.name)…")) {
             if willBootSlim, !(slimInfo[device.udid]?.isSlim ?? false) {
                 try await simslim.slim(device.udid)
             } else {
@@ -77,7 +77,7 @@ final class SimulatorModel {
     func createDefaultDevice() async {
         guard !isBusy else { return }
         var created: String?
-        await perform("Creating an iPhone…") {
+        await perform(String(localized: "Creating an iPhone…")) {
             created = try await simctl.createDefaultiPhone()
         }
         if let created, devices.contains(where: { $0.udid == created }) { selectedUDID = created }
@@ -85,7 +85,7 @@ final class SimulatorModel {
 
     func shutdownSelected() async {
         guard let device = selectedDevice, !isBusy else { return }
-        await perform("Shutting down \(device.name)…") {
+        await perform(String(localized: "Shutting down \(device.name)…")) {
             try await simctl.shutdown(device.udid)
         }
     }
@@ -94,7 +94,7 @@ final class SimulatorModel {
     func toggleSlimSelected() async {
         guard let device = selectedDevice, !isBusy, isSimslimInstalled else { return }
         let isSlim = slimInfo[device.udid]?.isSlim ?? false
-        await perform(isSlim ? "Restoring \(device.name) to stock…" : "Slimming \(device.name)…") {
+        await perform(isSlim ? String(localized: "Restoring \(device.name) to stock…") : String(localized: "Slimming \(device.name)…")) {
             if isSlim {
                 try await simslim.restore(device.udid)
             } else {

@@ -50,8 +50,8 @@ nonisolated enum SkillsError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case let .notFound(name): "Couldn't find a skill named “\(name)” in that repository."
-        case let .download(message): "Couldn't download the skill: \(message)"
+        case let .notFound(name): String(localized: "Couldn't find a skill named “\(name)” in that repository.")
+        case let .download(message): String(localized: "Couldn't download the skill: \(message)")
         }
     }
 }

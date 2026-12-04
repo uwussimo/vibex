@@ -24,13 +24,13 @@ struct SkillsSidebar: View {
                             .padding(.horizontal, 14)
                     }
                     section(
-                        "This Project",
-                        detail: "Loaded only in \(model.projectName). Commit them to share with your team.",
+                        String(localized: "This Project"),
+                        detail: String(localized: "Loaded only in \(model.projectName). Commit them to share with your team."),
                         skills: model.project
                     )
                     section(
-                        "Global",
-                        detail: "Loaded in every project.",
+                        String(localized: "Global"),
+                        detail: String(localized: "Loaded in every project."),
                         skills: model.global
                     )
                 }
@@ -59,7 +59,7 @@ struct SkillsSidebar: View {
                 .font(.vibex(size: 12, weight: .semibold))
                 .foregroundStyle(.secondary)
             Spacer()
-            ToolbarIconButton(icon: .refresh, help: "Refresh", action: model.refresh)
+            ToolbarIconButton(icon: .refresh, help: String(localized: "Refresh"), action: model.refresh)
         }
         .padding(.leading, 14)
         .padding(.trailing, 8)
@@ -82,7 +82,7 @@ struct SkillsSidebar: View {
             }
             .padding(.horizontal, 14)
             if skills.isEmpty {
-                Text(detail + " None yet.")
+                Text(detail + " " + String(localized: "None yet."))
                     .font(.vibex(size: 11.5))
                     .foregroundStyle(.tertiary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -159,8 +159,8 @@ private struct SkillRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if isHovering {
                 HStack(spacing: 0) {
-                    RowIconButton(icon: .eye, help: "Read SKILL.md", action: view)
-                    RowIconButton(icon: .trash, help: "Remove (Undo is available)", action: remove)
+                    RowIconButton(icon: .eye, help: String(localized: "Read SKILL.md"), action: view)
+                    RowIconButton(icon: .trash, help: String(localized: "Remove (Undo is available)"), action: remove)
                 }
                 .transition(.opacity)
             }
@@ -187,7 +187,7 @@ private struct SkillRow: View {
             Divider()
             Button("Remove", action: remove)
         }
-        .help(skill.source.map { "From \($0) · \(skill.folder.path)" } ?? skill.folder.path)
+        .help(skill.source.map { String(localized: "From \($0) · \(skill.folder.path)") } ?? skill.folder.path)
     }
 }
 

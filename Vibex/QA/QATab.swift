@@ -49,7 +49,7 @@ struct QATabView: View {
         HStack(spacing: 8) {
             Text("QA").font(.vibex(size: 13, weight: .semibold)).foregroundStyle(Theme.text)
             let flows = model.flows.count, devices = model.devices.count
-            Text("\(flows) flow\(flows == 1 ? "" : "s") · \(devices) device\(devices == 1 ? "" : "s")").font(.vibex(size: 12)).foregroundStyle(Theme.faint)
+            Text(String(localized: "\(flows) flows") + " · " + String(localized: "\(devices) devices")).font(.vibex(size: 12)).foregroundStyle(Theme.faint)
             Spacer()
             if model.isRunning, let run = model.run {
                 ProgressView().controlSize(.mini)
@@ -149,7 +149,7 @@ private struct QARunSummary: View {
         HStack(spacing: 10) {
             QAStatusDot(status: run.failed > 0 ? .failed : .passed)
             VStack(alignment: .leading, spacing: 1) {
-                Text(run.failed > 0 ? "\(run.failed) failed, \(run.passed) passed" : "All \(run.passed) passed")
+                Text(run.failed > 0 ? String(localized: "\(run.failed) failed, \(run.passed) passed") : String(localized: "All \(run.passed) passed"))
                     .font(.vibex(size: 12.5, weight: .semibold)).foregroundStyle(Theme.text)
                 Text("\(run.summary) · \(run.date.formatted(date: .omitted, time: .shortened))")
                     .font(.vibex(size: 11)).foregroundStyle(Theme.faint)

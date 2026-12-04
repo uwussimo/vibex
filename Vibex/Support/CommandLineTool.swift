@@ -6,8 +6,8 @@ enum CommandLineToolError: Error, LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingFromBundle: "This build of Vibex does not include the vibex command."
-        case let .occupied(path): "\(path) already exists and is not a Vibex link. Remove it and try again."
+        case .missingFromBundle: String(localized: "This build of Vibex does not include the vibex command.")
+        case let .occupied(path): String(localized: "\(path) already exists and is not a Vibex link. Remove it and try again.")
         }
     }
 }

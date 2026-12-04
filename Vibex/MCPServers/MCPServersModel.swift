@@ -97,7 +97,7 @@ nonisolated enum MCPServersStore {
 
     @concurrent private static func claudeOutput(_ arguments: [String], in folder: URL) async throws -> String {
         guard let binary = ClaudeCodeRegistrar.findClaude() else {
-            throw GitError.failed("Claude Code isn't installed. Install it from Setup & Permissions.")
+            throw GitError.failed(String(localized: "Claude Code isn't installed. Install it from Settings › Get Started."))
         }
         let process = Process()
         process.executableURL = URL(fileURLWithPath: binary)

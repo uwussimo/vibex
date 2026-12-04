@@ -33,11 +33,11 @@ struct BrowserToolbar: View {
 
     var body: some View {
         HStack(spacing: 4) {
-            ToolbarIconButton(icon: .chevronLeft, help: "Back", isEnabled: model.canGoBack, action: actions.back)
-            ToolbarIconButton(icon: .chevronRight, help: "Forward", isEnabled: model.canGoForward, action: actions.forward)
+            ToolbarIconButton(icon: .chevronLeft, help: String(localized: "Back"), isEnabled: model.canGoBack, action: actions.back)
+            ToolbarIconButton(icon: .chevronRight, help: String(localized: "Forward"), isEnabled: model.canGoForward, action: actions.forward)
             ToolbarIconButton(
                 icon: model.isLoading ? .close : .refresh,
-                help: model.isLoading ? "Stop" : "Reload",
+                help: model.isLoading ? String(localized: "Stop") : String(localized: "Reload"),
                 action: actions.reloadOrStop
             )
             urlField

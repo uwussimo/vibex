@@ -10,8 +10,8 @@ struct KeepAwakePage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
-            SettingsGroup(footer: "Click a length to start. Click it again to stop.") {
-                SettingsRow(title: model.isActive ? "Keeping your Mac awake" : "Keep your Mac awake", caption: model.isActive ? model.summary : "The display and the Mac stay on while you read, build or wait on Claude.") {
+            SettingsGroup(footer: String(localized: "Click a length to start. Click it again to stop.")) {
+                SettingsRow(title: model.isActive ? String(localized: "Keeping your Mac awake") : String(localized: "Keep your Mac awake"), caption: model.isActive ? model.summary : String(localized: "The display and the Mac stay on while you read, build or wait on Claude.")) {
                     Toggle("", isOn: Binding(
                         get: { model.length != nil },
                         set: { $0 ? model.begin(.indefinitely) : model.stop() }
@@ -21,21 +21,21 @@ struct KeepAwakePage: View {
                 }
                 chips.padding(16)
             }
-            SettingsGroup(title: "Options") {
-                SettingsRow(title: "While Claude Code works", caption: "Stays awake from the moment you send Claude a prompt until it stops, in any Vibex terminal. Needs Approval alerts (Get Started).") {
+            SettingsGroup(title: String(localized: "Options")) {
+                SettingsRow(title: String(localized: "While Claude Code works"), caption: String(localized: "Stays awake from the moment you send Claude a prompt until it stops, in any Vibex terminal. Needs Approval alerts (Get Started).")) {
                     Toggle("", isOn: $model.whileClaudeWorks).labelsHidden().toggleStyle(.switch)
                 }
-                SettingsRow(title: "Let the display sleep", caption: "The screen turns off as usual; the Mac keeps running.") {
+                SettingsRow(title: String(localized: "Let the display sleep"), caption: String(localized: "The screen turns off as usual; the Mac keeps running.")) {
                     Toggle("", isOn: $model.allowDisplaySleep).labelsHidden().toggleStyle(.switch)
                 }
-                SettingsRow(title: "Start when Vibex opens") {
+                SettingsRow(title: String(localized: "Start when Vibex opens")) {
                     Toggle("", isOn: $model.startWithVibex).labelsHidden().toggleStyle(.switch)
                 }
             }
-            SettingsGroup(title: "Lid closed", footer: model.lidModeMessage) {
-                SettingsRow(title: "Keep going with the lid closed", caption: model.isLidModeOn
-                    ? "Sleep is fully off. Mind the battery and the heat in a bag."
-                    : "Turns system sleep off until Keep Awake stops. macOS asks for your password.") {
+            SettingsGroup(title: String(localized: "Lid closed"), footer: model.lidModeMessage) {
+                SettingsRow(title: String(localized: "Keep going with the lid closed"), caption: model.isLidModeOn
+                    ? String(localized: "Sleep is fully off. Mind the battery and the heat in a bag.")
+                    : String(localized: "Turns system sleep off until Keep Awake stops. macOS asks for your password.")) {
                     Toggle("", isOn: Binding(get: { model.isLidModeOn }, set: { model.setLidMode($0) }))
                         .labelsHidden()
                         .toggleStyle(.switch)
@@ -80,7 +80,7 @@ struct KeepAwakePage: View {
 
     private var untilLabel: String {
         if case let .until(date) = model.length { return date.formatted(date: .omitted, time: .shortened) }
-        return "Until…"
+        return String(localized: "Until…")
     }
 }
 

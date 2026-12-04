@@ -51,8 +51,8 @@ struct AgentsDashboard: View {
                 .frame(width: 7, height: 7)
                 .opacity(store.isRefreshing ? 1 : 0.35)
                 .animation(.easeInOut(duration: 0.3), value: store.isRefreshing)
-                .help(store.lastUpdated.map { "Updated \($0.formatted(.relative(presentation: .named)))" } ?? "Updating…")
-            ToolbarIconButton(icon: .refresh, help: "Refresh", action: store.refresh)
+                .help(store.lastUpdated.map { String(localized: "Updated \($0.formatted(.relative(presentation: .named)))") } ?? String(localized: "Updating…"))
+            ToolbarIconButton(icon: .refresh, help: String(localized: "Refresh"), action: store.refresh)
         }
         .padding(.leading, 22)
         .padding(.trailing, 10)
@@ -75,8 +75,8 @@ struct AgentsDashboard: View {
             TrendCard(days: summary.trend, total: summary.periodCost)
             Grid(horizontalSpacing: 12, verticalSpacing: 12) {
                 GridRow {
-                    SharesCard(title: "Models", icon: .cpu, shares: summary.models, tint: AgentColors.claude)
-                    SharesCard(title: "Projects", icon: .folder, shares: summary.projects, tint: Theme.text)
+                    SharesCard(title: String(localized: "Models"), icon: .cpu, shares: summary.models, tint: AgentColors.claude)
+                    SharesCard(title: String(localized: "Projects"), icon: .folder, shares: summary.projects, tint: Theme.text)
                 }
             }
             ActivityCard(summary: summary)
@@ -226,7 +226,7 @@ private struct ClaudeCard: View {
                 let limit = store.budget.limit(for: summary)
                 let share = limit.map { block.cost / $0 } ?? 0
                 HStack(alignment: .firstTextBaseline) {
-                    ResetLabel(title: "Session", resetsAt: block.resetsAt)
+                    ResetLabel(title: String(localized: "Session"), resetsAt: block.resetsAt)
                     Spacer()
                     Text(UsageFormat.money(block.cost)).font(.vibex(size: 15, weight: .semibold)).monospacedDigit()
                 }
@@ -295,13 +295,13 @@ private struct LimitMenu: View {
     }
 
     private var automaticTitle: String {
-        summary.largestPastBlockCost > 0 ? "Automatic: largest session (\(UsageFormat.money(summary.largestPastBlockCost)))" : "Automatic: largest session"
+        summary.largestPastBlockCost > 0 ? String(localized: "Automatic: largest session (\(UsageFormat.money(summary.largestPastBlockCost)))") : String(localized: "Automatic: largest session")
     }
 
     private var caption: String {
-        guard let limit else { return "Set a session limit" }
-        let name = store.budget.custom == nil ? "your largest session" : "your limit"
-        return summary.currentBlock == nil ? "Limit: \(UsageFormat.money(limit))" : "\(Int((share * 100).rounded()))% of \(name), \(UsageFormat.money(limit))"
+        guard let limit else { return String(localized: "Set a session limit") }
+        let name = store.budget.custom == nil ? String(localized: "your largest session") : String(localized: "your limit")
+        return summary.currentBlock == nil ? String(localized: "Limit: \(UsageFormat.money(limit))") : String(localized: "\(Int((share * 100).rounded()))% of \(name), \(UsageFormat.money(limit))")
     }
 
     /// Accepts "160", "$160" or "160.50"; anything else leaves the limit as it was.
@@ -331,8 +331,8 @@ private struct CodexCard: View {
                 }
                 Meter(value: used / 100, tint: AgentColors.codex)
                 Text(hasReset
-                    ? "Reset \(window.resetsAt!.formatted(.dateTime.month(.abbreviated).day())); not used since"
-                    : "Updated \(limits.updated.formatted(.relative(presentation: .named)))")
+                    ? String(localized: "Reset \(window.resetsAt!.formatted(.dateTime.month(.abbreviated).day())); not used since")
+                    : String(localized: "Updated \(limits.updated.formatted(.relative(presentation: .named)))"))
                     .font(.vibex(size: 11.5))
                     .foregroundStyle(Theme.muted)
             } else {
@@ -354,7 +354,7 @@ private struct SpendingCard: View {
     @Binding var periodDays: Int
 
     var body: some View {
-        Card(title: "Spending", icon: .dollar) {
+        Card(title: String(localized: "Spending"), icon: .dollar) {
             Menu {
                 Picker("Period", selection: $periodDays) {
                     Text("7 days").tag(7)
@@ -381,7 +381,7 @@ private struct SpendingCard: View {
                 Spacer(minLength: 4)
                 if let multiple {
                     Badge(text: "\(multiple)×", tint: AgentColors.claude)
-                        .help("What these tokens would cost at API prices, against \(plan?.name ?? "your plan")'s price for \(periodDays) days")
+                        .help(String(localized: "What these tokens would cost at API prices, against \(plan?.name ?? String(localized: "your plan"))'s price for \(periodDays) days"))
                 }
             }
             Text("\(UsageFormat.tokens(summary.periodTokens)) tokens · \(Int((summary.cacheShare * 100).rounded()))% from cache")
@@ -401,7 +401,7 @@ private struct NowCard: View {
     let sessions: [AgentUsageSummary.Session]
 
     var body: some View {
-        Card(title: "Now", icon: .activity, tint: AgentColors.claude) {
+        Card(title: String(localized: "Now"), icon: .activity, tint: AgentColors.claude) {
             if !sessions.isEmpty {
                 Circle().fill(AgentColors.claude).frame(width: 8, height: 8)
             }
@@ -449,7 +449,7 @@ private struct TrendCard: View {
     @State private var hovered: Date?
 
     var body: some View {
-        Card(title: "Trend", icon: .barChart) {
+        Card(title: String(localized: "Trend"), icon: .barChart) {
             Text(caption)
                 .font(.vibex(size: 12.5, weight: .medium))
                 .foregroundStyle(Theme.muted)
@@ -490,9 +490,9 @@ private struct TrendCard: View {
 
     private var caption: String {
         if let hovered, let day = days.first(where: { $0.id == hovered }) {
-            return "\(day.date.formatted(.dateTime.month(.abbreviated).day())) · \(UsageFormat.money(day.cost)) · \(UsageFormat.tokens(day.tokens)) tokens"
+            return String(localized: "\(day.date.formatted(.dateTime.month(.abbreviated).day())) · \(UsageFormat.money(day.cost)) · \(UsageFormat.tokens(day.tokens)) tokens")
         }
-        return "\(days.count) days · \(UsageFormat.money(total))"
+        return String(localized: "\(days.count) days · \(UsageFormat.money(total))")
     }
 
     private func label(_ day: AgentUsageSummary.Day?) -> String {
@@ -542,7 +542,7 @@ private struct ActivityCard: View {
     let summary: AgentUsageSummary
 
     var body: some View {
-        Card(title: "Activity", icon: .grid) {
+        Card(title: String(localized: "Activity"), icon: .grid) {
             if summary.streak > 0 {
                 Label("\(summary.streak)", systemImage: "flame.fill")
                     .font(.vibex(size: 12.5, weight: .semibold))
@@ -558,9 +558,9 @@ private struct ActivityCard: View {
                         .monospacedDigit()
                     Text("13 weeks").font(.vibex(size: 12)).foregroundStyle(Theme.muted)
                     Spacer().frame(height: 10)
-                    stat("Active days", "\(summary.activeDays)")
+                    stat(String(localized: "Active days"), "\(summary.activeDays)")
                     if let busiest = summary.busiestDay {
-                        stat("Busiest day", "\(busiest.date.formatted(.dateTime.month(.abbreviated).day())) · \(UsageFormat.money(busiest.cost))")
+                        stat(String(localized: "Busiest day"), "\(busiest.date.formatted(.dateTime.month(.abbreviated).day())) · \(UsageFormat.money(busiest.cost))")
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

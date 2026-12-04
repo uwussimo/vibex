@@ -26,7 +26,7 @@ final class KeepAwake {
         /// The chip's label: 15m, 1h, ∞.
         var label: String {
             switch self {
-            case let .minutes(m): m < 60 ? "\(m)m" : "\(m / 60)h"
+            case let .minutes(m): m < 60 ? String(localized: "\(m)m") : String(localized: "\(m / 60)h")
             case .indefinitely: "∞"
             case let .until(date): date.formatted(date: .omitted, time: .shortened)
             }
@@ -119,10 +119,10 @@ final class KeepAwake {
 
     /// What the status line says: "Until you turn it off", "Until 5:30 PM", "While Claude works".
     var summary: String {
-        if let endsAt { return "Until \(endsAt.formatted(date: .omitted, time: .shortened))" }
-        if length != nil { return "Until you turn it off" }
-        if isHeldForClaude { return "While Claude Code works" }
-        return "Off"
+        if let endsAt { return String(localized: "Until \(endsAt.formatted(date: .omitted, time: .shortened))") }
+        if length != nil { return String(localized: "Until you turn it off") }
+        if isHeldForClaude { return String(localized: "While Claude Code works") }
+        return String(localized: "Off")
     }
 
     private func scheduleEnd() {
@@ -180,7 +180,7 @@ final class KeepAwake {
 
     /// Turns `pmset disablesleep` on or off. macOS asks for an administrator password.
     func setLidMode(_ on: Bool) {
-        lidModeMessage = on ? "Waiting for your password…" : nil
+        lidModeMessage = on ? String(localized: "Waiting for your password…") : nil
         Task {
             let result = await Self.runPrivileged("/usr/bin/pmset -a disablesleep \(on ? 1 : 0)")
             isLidModeOn = Self.readSleepDisabled()
@@ -223,6 +223,6 @@ final class KeepAwake {
         } catch {
             return error.localizedDescription
         }
-        return process.terminationStatus == 0 ? nil : "Not changed: the password prompt was cancelled."
+        return process.terminationStatus == 0 ? nil : String(localized: "Not changed: the password prompt was cancelled.")
     }
 }

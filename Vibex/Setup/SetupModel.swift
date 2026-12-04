@@ -78,32 +78,32 @@ final class SetupModel {
             open("x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")
         case .folders:
             Defaults.foldersRequested = true
-            run(id, "Asking…") { try await SetupProbe.requestFolders() }
+            run(id, String(localized: "Asking…")) { try await SetupProbe.requestFolders() }
         case .notifications:
             if status(.notifications) == .needed, Defaults.notificationsRequested {
                 open("x-apple.systempreferences:com.apple.Notifications-Settings.extension")
                 return
             }
             Defaults.notificationsRequested = true
-            run(id, "Asking…") {
+            run(id, String(localized: "Asking…")) {
                 _ = try await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])
             }
         case .xcode:
             if FileManager.default.fileExists(atPath: Toolchain.developerDir) {
-                run(id, "Downloading the iOS simulator…") { try await SetupProbe.downloadIOSRuntime() }
+                run(id, String(localized: "Downloading the iOS simulator…")) { try await SetupProbe.downloadIOSRuntime() }
             } else {
                 open("macappstore://apps.apple.com/app/id497799835")
             }
         case .claude:
-            run(id, "Installing Claude Code…") { try await SetupProbe.installClaude() }
+            run(id, String(localized: "Installing Claude Code…")) { try await SetupProbe.installClaude() }
         case .vibexSkill:
             Defaults.vibexSkillRemoved = false
-            run(id, "Installing…") { try VibexSkill.install() }
+            run(id, String(localized: "Installing…")) { try VibexSkill.install() }
         case .approvalHooks:
             Defaults.claudeHooksRemoved = false
-            run(id, "Adding…") { try ClaudeHooks.install() }
+            run(id, String(localized: "Adding…")) { try ClaudeHooks.install() }
         case .commandLine:
-            run(id, "Installing…") { _ = try await CommandLineTool.install() }
+            run(id, String(localized: "Installing…")) { _ = try await CommandLineTool.install() }
         }
     }
 

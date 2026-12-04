@@ -64,17 +64,17 @@ struct DesignLayersPanel: View {
 
     private var title: String {
         if let kit = model.kitSelection { return kit.variant.map { "\(kit.name) · \($0)" } ?? kit.name }
-        return model.selectedScreen?.name ?? "Layers"
+        return model.selectedScreen?.name ?? String(localized: "Layers")
     }
 
     @ViewBuilder
     private var overview: some View {
-        heading("Screens")
+        heading(String(localized: "Screens"))
         ForEach(model.document.screens) { screen in
             pick(screen.name, isComponent: false) { model.select(element: [], in: screen.id) }
         }
         if !model.document.kit.isEmpty {
-            heading("UI Kit").padding(.top, 8)
+            heading(String(localized: "UI Kit")).padding(.top, 8)
             ForEach(model.document.kit) { item in
                 pick(item.name, isComponent: true) { model.select(element: [], in: "kit:\(item.name)") }
             }
@@ -294,21 +294,21 @@ private struct DesignPropertiesView: View {
     }
 
     private var kitNote: some View {
-        DesignSection("Main component") {
+        DesignSection(String(localized: "Main component")) {
             let name = node.main?.component ?? node.component ?? ""
             let uses = model.document.uses(of: name)
-            Text("Changes here reach \(uses == 1 ? "1 use" : "all \(uses) uses") of \(name).")
+            Text(uses == 1 ? String(localized: "Changes here reach the one use of \(name).") : String(localized: "Changes here reach all \(uses) uses of \(name)."))
                 .font(.vibex(size: 11.5)).foregroundStyle(Theme.muted)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     private var useSection: some View {
-        DesignSection("From the UI kit") {
+        DesignSection(String(localized: "From the UI kit")) {
             let name = node.main?.component ?? ""
             let uses = model.document.uses(of: name)
             Picker("", selection: Binding(get: { model.styleOnlyHere }, set: { model.styleOnlyHere = $0 })) {
-                Text(uses == 1 ? "1 use" : "All \(uses) uses").tag(false)
+                Text(uses == 1 ? String(localized: "1 use") : String(localized: "All \(uses) uses")).tag(false)
                 Text("Only here").tag(true)
             }
             .pickerStyle(.segmented)
@@ -331,30 +331,30 @@ private struct DesignPropertiesView: View {
     private var contentSection: some View {
         switch node.kind {
         case .text:
-            DesignSection("Text") { DesignTextArea(value: node.text ?? "") { model.set("text", to: $0, on: node, isContent: true) } }
+            DesignSection(String(localized: "Text")) { DesignTextArea(value: node.text ?? "") { model.set("text", to: $0, on: node, isContent: true) } }
         case .button:
-            DesignSection("Content") {
-                DesignRow("Label") { DesignTextInput(value: node.text ?? "") { model.set("text", to: $0.nilIfEmpty, on: node, isContent: true) } }
+            DesignSection(String(localized: "Content")) {
+                DesignRow(String(localized: "Label")) { DesignTextInput(value: node.text ?? "") { model.set("text", to: $0.nilIfEmpty, on: node, isContent: true) } }
                 iconRow
             }
         case .input:
-            DesignSection("Content") {
-                DesignRow("Label") { DesignTextInput(value: node.label ?? "") { model.set("label", to: $0.nilIfEmpty, on: node, isContent: true) } }
-                DesignRow("Hint") { DesignTextInput(value: node.placeholder ?? "") { model.set("placeholder", to: $0.nilIfEmpty, on: node, isContent: true) } }
+            DesignSection(String(localized: "Content")) {
+                DesignRow(String(localized: "Label")) { DesignTextInput(value: node.label ?? "") { model.set("label", to: $0.nilIfEmpty, on: node, isContent: true) } }
+                DesignRow(String(localized: "Hint")) { DesignTextInput(value: node.placeholder ?? "") { model.set("placeholder", to: $0.nilIfEmpty, on: node, isContent: true) } }
                 iconRow
             }
         case .icon:
-            DesignSection("Icon") { iconRow }
+            DesignSection(String(localized: "Icon")) { iconRow }
         case .image:
-            DesignSection("Image") {
-                DesignRow("Source") { DesignTextInput(value: node.src ?? "", placeholder: "URL or path") { model.set("src", to: $0.nilIfEmpty, on: node, isContent: true) } }
-                DesignRow("Fit") {
+            DesignSection(String(localized: "Image")) {
+                DesignRow(String(localized: "Source")) { DesignTextInput(value: node.src ?? "", placeholder: String(localized: "URL or path")) { model.set("src", to: $0.nilIfEmpty, on: node, isContent: true) } }
+                DesignRow(String(localized: "Fit")) {
                     DesignChoice(value: node.fit ?? "fill", options: ["fill", "fit"]) { model.set("fit", to: $0, on: node) }
                 }
             }
         case .toggle:
-            DesignSection("State") {
-                DesignRow("On") {
+            DesignSection(String(localized: "State")) {
+                DesignRow(String(localized: "On")) {
                     Toggle("", isOn: Binding(get: { node.isOn ?? true }, set: { model.set("isOn", to: $0, on: node, isContent: true) })).labelsHidden().toggleStyle(.switch).controlSize(.mini)
                 }
             }
@@ -364,13 +364,13 @@ private struct DesignPropertiesView: View {
     }
 
     private var iconRow: some View {
-        DesignRow("Icon") {
+        DesignRow(String(localized: "Icon")) {
             DesignTextInput(value: node.icon ?? "", placeholder: "SF Symbol") { model.set("icon", to: $0.nilIfEmpty, on: node, isContent: true) }
         }
     }
 
     private var variantSection: some View {
-        DesignSection("Variant") {
+        DesignSection(String(localized: "Variant")) {
             Picker("", selection: Binding(get: { node.activeVariant ?? "" }, set: { model.setVariant($0.nilIfEmpty, on: node) })) {
                 Text("Default").tag("")
                 ForEach(node.variantNames, id: \.self) { Text($0.capitalized).tag($0) }
@@ -383,39 +383,39 @@ private struct DesignPropertiesView: View {
     @ViewBuilder
     private var textSection: some View {
         if [.text, .button, .input].contains(node.kind) {
-            DesignSection("Type") {
-                DesignRow("Size") { DesignNumberInput(value: node.size, placeholder: "Auto") { model.set("size", to: $0, on: node) } }
-                DesignRow("Weight") {
+            DesignSection(String(localized: "Type")) {
+                DesignRow(String(localized: "Size")) { DesignNumberInput(value: node.size, placeholder: String(localized: "Auto")) { model.set("size", to: $0, on: node) } }
+                DesignRow(String(localized: "Weight")) {
                     DesignChoice(value: node.weight ?? "regular", options: ["regular", "medium", "semibold", "bold", "heavy"]) { model.set("weight", to: $0, on: node) }
                 }
-                DesignRow("Color") { DesignColorInput(value: node.color, document: model.document) { model.set("color", to: $0, on: node) } }
+                DesignRow(String(localized: "Color")) { DesignColorInput(value: node.color, document: model.document) { model.set("color", to: $0, on: node) } }
                 if node.kind == .text {
-                    DesignRow("Align") {
+                    DesignRow(String(localized: "Align")) {
                         DesignChoice(value: node.textAlign ?? "left", options: ["left", "center", "right"]) { model.set("textAlign", to: $0, on: node) }
                     }
                 }
             }
         } else if node.kind == .icon {
-            DesignSection("Look") {
-                DesignRow("Size") { DesignNumberInput(value: node.size, placeholder: "20") { model.set("size", to: $0, on: node) } }
-                DesignRow("Color") { DesignColorInput(value: node.color, document: model.document) { model.set("color", to: $0, on: node) } }
+            DesignSection(String(localized: "Look")) {
+                DesignRow(String(localized: "Size")) { DesignNumberInput(value: node.size, placeholder: "20") { model.set("size", to: $0, on: node) } }
+                DesignRow(String(localized: "Color")) { DesignColorInput(value: node.color, document: model.document) { model.set("color", to: $0, on: node) } }
             }
         }
     }
 
     private var layoutSection: some View {
-        DesignSection("Layout") {
-            DesignRow("Width") { DesignLengthInput(value: node.width) { model.set("width", to: $0, on: node) } }
-            DesignRow("Height") { DesignLengthInput(value: node.height) { model.set("height", to: $0, on: node) } }
-            DesignRow("Padding") { DesignPaddingInput(value: node.padding) { model.set("padding", to: $0, on: node) } }
+        DesignSection(String(localized: "Layout")) {
+            DesignRow(String(localized: "Width")) { DesignLengthInput(value: node.width) { model.set("width", to: $0, on: node) } }
+            DesignRow(String(localized: "Height")) { DesignLengthInput(value: node.height) { model.set("height", to: $0, on: node) } }
+            DesignRow(String(localized: "Padding")) { DesignPaddingInput(value: node.padding) { model.set("padding", to: $0, on: node) } }
             if [.column, .row, .grid].contains(node.kind) {
-                DesignRow("Gap") { DesignNumberInput(value: node.gap, placeholder: "0") { model.set("gap", to: $0, on: node) } }
+                DesignRow(String(localized: "Gap")) { DesignNumberInput(value: node.gap, placeholder: "0") { model.set("gap", to: $0, on: node) } }
             }
             if [.column, .row].contains(node.kind) {
-                DesignRow("Align") {
+                DesignRow(String(localized: "Align")) {
                     DesignChoice(value: node.align ?? "start", options: ["start", "center", "end", "stretch"]) { model.set("align", to: $0, on: node) }
                 }
-                DesignRow("Justify") {
+                DesignRow(String(localized: "Justify")) {
                     DesignChoice(value: node.justify ?? "start", options: ["start", "center", "end", "between", "around"]) { model.set("justify", to: $0, on: node) }
                 }
             }
@@ -423,9 +423,9 @@ private struct DesignPropertiesView: View {
     }
 
     private var appearanceSection: some View {
-        DesignSection("Appearance") {
-            DesignRow("Fill") { DesignColorInput(value: node.fill?.colorNames.first, isGradient: node.fill?.colorNames.count ?? 0 > 1, document: model.document) { model.set("fill", to: $0, on: node) } }
-            DesignRow("Corners") {
+        DesignSection(String(localized: "Appearance")) {
+            DesignRow(String(localized: "Fill")) { DesignColorInput(value: node.fill?.colorNames.first, isGradient: node.fill?.colorNames.count ?? 0 > 1, document: model.document) { model.set("fill", to: $0, on: node) } }
+            DesignRow(String(localized: "Corners")) {
                 HStack(spacing: 4) {
                     DesignNumberInput(value: node.radius, placeholder: "0") { model.set("radius", to: $0, on: node) }
                     if !model.document.scales.radii.isEmpty {
@@ -433,11 +433,11 @@ private struct DesignPropertiesView: View {
                     }
                 }
             }
-            DesignRow("Border") { DesignColorInput(value: node.borderColor, document: model.document) { model.set("border", to: $0.map { ["color": $0, "width": node.borderWidth ?? 1] as [String: Any] }, on: node) } }
-            DesignRow("Shadow") {
+            DesignRow(String(localized: "Border")) { DesignColorInput(value: node.borderColor, document: model.document) { model.set("border", to: $0.map { ["color": $0, "width": node.borderWidth ?? 1] as [String: Any] }, on: node) } }
+            DesignRow(String(localized: "Shadow")) {
                 DesignChoice(value: shadowName, options: ["none", "sm", "md", "lg"]) { model.set("shadow", to: $0 == "none" ? nil : $0, on: node) }
             }
-            DesignRow("Opacity") { DesignNumberInput(value: node.opacity.map { ($0 * 100).rounded() }, placeholder: "100") { model.set("opacity", to: $0.map { min(max($0 / 100, 0), 1) }, on: node) } }
+            DesignRow(String(localized: "Opacity")) { DesignNumberInput(value: node.opacity.map { ($0 * 100).rounded() }, placeholder: "100") { model.set("opacity", to: $0.map { min(max($0 / 100, 0), 1) }, on: node) } }
         }
     }
 
@@ -480,18 +480,18 @@ private struct DesignStyleView: View {
             Rectangle().fill(Theme.line).frame(height: 1)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    DesignSection("Colors") {
+                    DesignSection(String(localized: "Colors")) {
                         ForEach(tokens, id: \.self) { name in
                             DesignRow(name) {
                                 DesignHexInput(value: model.document.tokens[name] ?? DesignColor.defaultTokens[name] ?? "#808080") { model.setColorToken(name, to: $0) }
                             }
                         }
                     }
-                    DesignSection("Font") {
+                    DesignSection(String(localized: "Font")) {
                         DesignChoice(value: model.document.font?.lowercased() ?? "sans", options: Self.fonts) { model.setFont($0) }
                     }
                     if !model.document.typeScale.isEmpty {
-                        DesignSection("Type scale") {
+                        DesignSection(String(localized: "Type scale")) {
                             ForEach(model.document.typeScale, id: \.name) { style in
                                 DesignRow(style.name) {
                                     HStack(spacing: 4) {
@@ -506,7 +506,7 @@ private struct DesignStyleView: View {
                         }
                     }
                     if !model.document.scales.radii.isEmpty {
-                        DesignSection("Corners") {
+                        DesignSection(String(localized: "Corners")) {
                             ForEach(model.document.scales.radii.sorted { $0.value < $1.value }, id: \.key) { name, value in
                                 DesignRow(name) {
                                     DesignNumberInput(value: value, placeholder: "") { if let new = $0 { model.setScale("radii", name, to: new) } }
@@ -515,7 +515,7 @@ private struct DesignStyleView: View {
                         }
                     }
                     if !model.document.scales.spacing.isEmpty {
-                        DesignSection("Spacing") {
+                        DesignSection(String(localized: "Spacing")) {
                             ForEach(model.document.scales.spacing.sorted { $0.value < $1.value }, id: \.key) { name, value in
                                 DesignRow(name) {
                                     DesignNumberInput(value: value, placeholder: "") { if let new = $0 { model.setScale("spacing", name, to: new) } }
@@ -666,7 +666,7 @@ private struct DesignLengthInput: View {
     let commit: (Any?) -> Void
 
     var body: some View {
-        DesignTextInput(value: text, placeholder: "Auto") { input in
+        DesignTextInput(value: text, placeholder: String(localized: "Auto")) { input in
             let trimmed = input.trimmingCharacters(in: .whitespaces).lowercased()
             if trimmed.isEmpty { commit(nil) } else if let number = Double(trimmed) { commit(number) } else if trimmed == "fill" || trimmed == "hug" { commit(trimmed) }
         }
@@ -795,8 +795,8 @@ private struct DesignColorInput: View {
     }
 
     private var label: String {
-        if isGradient { return "Gradient" }
-        guard let value else { return "None" }
+        if isGradient { return String(localized: "Gradient") }
+        guard let value else { return String(localized: "None") }
         return value.hasPrefix("$") ? String(value.dropFirst()) : value.uppercased()
     }
 

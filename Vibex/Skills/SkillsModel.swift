@@ -75,7 +75,7 @@ final class SkillsModel {
                 problem = nil
             } catch {
                 guard !Task.isCancelled else { return }
-                problem = "Couldn't reach skills.sh. Check your connection and try again."
+                problem = String(localized: "Couldn't reach skills.sh. Check your connection and try again.")
             }
         }
     }

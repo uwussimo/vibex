@@ -16,22 +16,22 @@ enum UnlockPolicy: String, CaseIterable, Identifiable, Sendable {
 
     var title: String {
         switch self {
-        case .everyUse: "Every time (recommended)"
-        case .oneMinute: "Once per minute"
-        case .fiveMinutes: "Once every 5 minutes"
-        case .fifteenMinutes: "Once every 15 minutes"
-        case .untilQuit: "Once per launch"
+        case .everyUse: String(localized: "Every time (recommended)")
+        case .oneMinute: String(localized: "Once per minute")
+        case .fiveMinutes: String(localized: "Once every 5 minutes")
+        case .fifteenMinutes: String(localized: "Once every 15 minutes")
+        case .untilQuit: String(localized: "Once per launch")
         }
     }
 
     var detail: String {
         switch self {
         case .everyUse:
-            "Ask before every use of a saved credential."
+            String(localized: "Ask before every use of a saved credential.")
         case .untilQuit:
-            "Ask once, then not again until Vibex quits, the Mac sleeps, or the screen locks."
+            String(localized: "Ask once, then not again until Vibex quits, the Mac sleeps, or the screen locks.")
         default:
-            "Ask again after the window ends, or sooner if the Mac sleeps or the screen locks."
+            String(localized: "Ask again after the window ends, or sooner if the Mac sleeps or the screen locks.")
         }
     }
 
