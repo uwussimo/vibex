@@ -3,9 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vibex: a Mac workstation where Claude checks its own work</title>
-<meta name="description" content="Vibex puts Claude Code, a live iOS Simulator, a browser and Git in one native Mac window. Claude runs your app, taps through it and fixes what it finds. Free and open source.">
+<script>(()=>{try{if(localStorage.getItem('vibex-lang'))return}catch(e){return}
+const to={ru:'/ru/',uz:'/uz/',es:'/es/',zh:'/zh/'};
+for(const l of navigator.languages||[navigator.language||'']){const p=l.toLowerCase().split('-');
+if(p[0]==='en')return;
+if(p[0]==='zh'&&p.some(x=>['hant','tw','hk','mo'].includes(x)))continue;
+if(p[0]==='uz'&&p.includes('cyrl'))continue;
+if(to[p[0]]){location.replace(to[p[0]]+location.hash);return}}})()</script>
+<title>Vibex: the agentic development workspace for Mac</title>
+<meta name="description" content="Vibex puts Claude Code, a live iOS Simulator, a browser, Git and your servers in one native Mac window, with tools to see, tap and test what it builds. Free and open source.">
 <meta name="theme-color" content="#f4f3f0">
+<link rel="canonical" href="https://vibex.cc/">
+<link rel="alternate" hreflang="en" href="https://vibex.cc/">
+<link rel="alternate" hreflang="ru" href="https://vibex.cc/ru/">
+<link rel="alternate" hreflang="uz" href="https://vibex.cc/uz/">
+<link rel="alternate" hreflang="es" href="https://vibex.cc/es/">
+<link rel="alternate" hreflang="zh-Hans" href="https://vibex.cc/zh/">
+<link rel="alternate" hreflang="x-default" href="https://vibex.cc/">
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:title" content="Vibex: Claude checks its own work">
@@ -14,36 +28,42 @@
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
 <meta property="og:url" content="https://vibex.cc/">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vibex.cc/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vibex","operatingSystem":"macOS 26","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://vibex.cc/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vibex","operatingSystem":"macOS 26","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://vibex.cc/","inLanguage":["en","ru","uz","es","zh-Hans"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 <script>document.documentElement.classList.add('js')</script>
-<script type="module" src="/assets/site.js?v=9"></script>
+<script type="module" src="/assets/site.js?v=10"></script>
 </head>
-<body>
+<body data-copy="Copy" data-copied="Copied" data-select="Select and copy">
 <div class="frame">
   <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <header class="nav">
-    <a class="brand" href="/"><img src="/icon.png" alt="" width="22" height="22">Vibex</a>
+    <a class="brand" href="https://vibex.cc/"><img src="/icon.png" alt="" width="22" height="22">Vibex</a>
     <nav aria-label="Main">
+      <a href="#why">Why Vibex</a>
       <a href="#features">Features</a>
+      <a href="#qa">QA</a>
       <a href="#design">Design</a>
       <a href="#faq">FAQ</a>
-      <a href="https://github.com/uwussimo/vibex/releases">Changelog</a>
+      <details class="lang">
+        <summary aria-label="Language"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg>EN</summary>
+        <div class="lang-menu"><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="/uz/" hreflang="uz" lang="uz" data-lang="uz">Oʻzbekcha</a><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></div>
+      </details>
       <a class="stars" href="https://github.com/uwussimo/vibex" aria-label="Star Vibex on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-stars>GitHub</span></a>
     </nav>
   </header>
 
   <!-- Hero -->
   <section class="hero">
-    <p class="eyebrow">Agentic Mac workstation</p>
+    <p class="eyebrow">Agentic development workspace</p>
     <h1>Claude builds it.<br>Then it checks it.</h1>
-    <p class="sub">Vibex puts Claude Code, a live iOS Simulator, a browser and Git in one native Mac window. Claude runs your app, taps through it and fixes what it finds, before you look.</p>
+    <p class="sub">Vibex is a native Mac workspace for coding agents. Claude Code works next to a live iOS Simulator, a browser, Git and your servers, with 57 tools to see, tap and test what it builds. You come back to working software, not a guess.</p>
     <div class="actions">
       <a class="btn" href="https://github.com/uwussimo/vibex/releases/latest">Download for Mac</a>
       <button class="cmd" type="button" data-copy="curl -fsSL https://vibex.cc/install.sh | sh"><span class="prompt">$</span><code>curl -fsSL https://vibex.cc/install.sh | sh</code><span class="copied" aria-live="polite">Copy</span></button>
@@ -53,7 +73,7 @@
 
   <!-- In action: the phone stays put while Claude works through it. -->
   <p class="eyebrow center">Vibex in action</p>
-  <section class="action" aria-label="Claude runs Ridge, a demo app, finds a button off the screen and fixes it.">
+  <section class="action" aria-label="Claude runs Trails, a demo app, finds a button off the screen and fixes it.">
     <div class="sky">
       <div class="stage">
         <div class="ask"><span>Run Trails and check the permit screen</span></div>
@@ -104,6 +124,27 @@
     <p data-fill>Right now you run the app, look at it, screenshot it and explain what broke. Vibex hands that loop to Claude, and taps your shoulder only when it needs a yes.</p>
   </section>
 
+  <!-- Why: the same agent, with a workspace around it. -->
+  <section id="why" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>Why not just a terminal?</span></div>
+    <div class="head">
+      <h2>Same Claude Code. Now it can see.</h2>
+      <p>Vibex runs the real Claude Code, with your CLAUDE.md, skills, hooks and MCP servers. What changes is everything around it: what the agent can check by itself, and how little you have to watch.</p>
+    </div>
+    <div class="versus" role="table" aria-label="Claude Code in a terminal compared with Claude Code in Vibex">
+      <div class="vs-row vs-head" role="row"><span role="columnheader"></span><span role="columnheader">Claude Code in a terminal</span><span role="columnheader">Claude Code in Vibex</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Seeing the app</b><span role="cell">You run it, screenshot it and describe what broke.</span><span role="cell">It builds, launches and reads the live simulator by element name.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Web apps</b><span role="cell">You paste the console error and the failing request.</span><span role="cell">It clicks through your dev server and reads the console and network itself.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Screen sizes</b><span role="cell">One simulator at a time, when you remember to check.</span><span role="cell">A small phone, a large phone and an iPad side by side, in one screenshot.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Testing</b><span role="cell">You tap through the happy path after every change.</span><span role="cell">It writes test flows, runs them on every device at once and explains each failure.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Design</b><span role="cell">Ideas go straight to code, and a wrong one costs a day.</span><span role="cell">It designs every screen on a canvas first, then builds exactly that.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Review</b><span role="cell"><code>git diff</code> in a pager, or another app.</span><span role="cell">Side-by-side diffs next to the running app. Stage, commit and push in place.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">When it needs you</b><span role="cell">It waits quietly in a tab you aren’t looking at.</span><span role="cell">A dot on the tab, a count in the menu bar and a notification.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Long sessions</b><span role="cell">The Mac goes to sleep halfway through.</span><span role="cell">Keep Awake holds it up for exactly as long as Claude works.</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Limits</b><span role="cell">You find out when you hit one.</span><span role="cell">Session and plan usage for Claude Code and Codex, with a warning at 80%.</span></div>
+    </div>
+  </section>
+
   <!-- Features -->
   <section id="features" class="block">
     <div class="bar"><i></i><i></i><i></i><span>Features</span></div>
@@ -124,8 +165,7 @@
 <span class="d">●</span> Edit <span class="s">PermitView.swift</span>
 <span class="d">●</span> simulator_screenshot <span class="g">→ fits</span>
 
-Fixed: the Pay button now fits on
-every phone, checked on iPhone SE.</pre></div>
+<span class="wrap">Fixed: the Pay button now fits on every phone, checked on iPhone SE.</span></pre></div>
       </article>
       <article class="cell">
         <h3><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M8.5 14.5h3"/></svg>Reads the screen by name</h3>
@@ -163,17 +203,17 @@ every phone, checked on iPhone SE.</pre></div>
   </section>
 
   <!-- Surfaces -->
-  <section class="block">
+  <section id="surfaces" class="block">
     <div class="bar"><i></i><i></i><i></i><span>Surfaces</span></div>
     <div class="head">
       <h2>One window, all of it live</h2>
-      <p>The simulator, the browser and the diff sit next to Claude, and Claude can drive each one.</p>
+      <p>The simulator, the browser, the diff and your servers sit next to Claude, and Claude can drive each one.</p>
     </div>
-    <div class="grid three">
+    <div class="grid three list">
       <article class="cell">
         <div class="shot device"><div class="mini-phone"><div class="screen-host" data-ios="detail"></div></div></div>
         <h3>Simulator</h3>
-        <p>A live iPhone or iPad inside your window, not lost behind it. Run on All installs on every device at once.</p>
+        <p>A live iPhone or iPad inside your window, not lost behind it. Touch, type and press its buttons, or let Claude.</p>
       </article>
       <article class="cell">
         <div class="shot browser">
@@ -193,6 +233,67 @@ every phone, checked on iPhone SE.</pre></div>
         <h3>Review</h3>
         <p>Every change as a side-by-side diff beside the running app. Stage, commit and push from the same window.</p>
       </article>
+      <article class="cell">
+        <div class="shot devices" aria-hidden="true">
+          <div class="mini-phone se"><div class="screen-host" data-ios="pay-bug"></div></div>
+          <div class="mini-phone"><div class="screen-host" data-ios="pay"></div></div>
+          <div class="mini-phone pro"><div class="screen-host" data-ios="pay"></div></div>
+        </div>
+        <h3>Devices</h3>
+        <p>A small phone, a large phone and an iPad side by side, each live. Run on All installs the latest build on every one.</p>
+      </article>
+      <article class="cell">
+        <div class="shot compare" aria-hidden="true">
+          <div class="mini-phone"><div class="screen-host" data-ios="pay-bug"></div><div class="after"><div class="screen-host" data-ios="pay"></div></div><i class="divider"></i></div>
+          <span class="lbl l">Before</span><span class="lbl r">After</span>
+        </div>
+        <h3>Before and after</h3>
+        <p>Every launch keeps a screenshot. Drag a divider across two of them, and copy the pair for your pull request.</p>
+      </article>
+      <article class="cell">
+        <div class="shot servers" aria-hidden="true">
+          <div class="srv"><i class="on"></i><b>Production API</b><small>deploy@203.0.113.10</small></div>
+          <div class="srv"><i class="on"></i><b>Staging</b><small>ubuntu@staging.trails.dev</small></div>
+          <div class="srv"><i></i><b>Build box</b><small>ci@10.0.0.42 · :2222</small></div>
+          <div class="touch"><svg viewBox="0 0 24 24"><path d="M12 3.5a7.5 7.5 0 0 0-7.5 7.5v2M19.5 11A7.5 7.5 0 0 0 16 4.6M12 7a4 4 0 0 0-4 4v3.5c0 2 .6 3.8 1.6 5.3M16 11a4 4 0 0 0-1.4-3M12 11v4c0 2.3 1 4.3 2.4 5.8M19.5 13.5v1a10 10 0 0 1-1 4.4"/></svg>Touch ID to connect</div>
+        </div>
+        <h3>Servers</h3>
+        <p>Your SSH servers, one click from a terminal tab. Passwords stay in the Keychain behind Touch ID, where Claude can’t read them.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QA -->
+  <section id="qa" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>Vibex QA</span></div>
+    <div class="head">
+      <h2>Tests it like a user would</h2>
+      <p>Claude writes test flows for your app, runs them on every simulator at once and explains each failure with a screenshot of the step. With your OK, it fixes the code too.</p>
+    </div>
+    <div class="showcase qa">
+      <div class="win"><div class="win-top"><i></i><i></i><i></i><span>vibex-qa/flows/book-permit.yaml</span></div><pre class="code">
+<span class="k">appId</span>: <span class="s">com.trails.app</span>
+---
+- <span class="k">launchApp</span>
+- <span class="k">tapOn</span>: <span class="s">"Eagle Ridge"</span>
+- <span class="k">tapOn</span>: <span class="s">"Book a Permit"</span>
+- <span class="k">tapOn</span>:
+    <span class="k">id</span>: <span class="s">"Hikers"</span>
+- <span class="k">assertVisible</span>: <span class="s">"Total, $48"</span>
+- <span class="k">tapOn</span>: <span class="s">"Pay $48"</span>
+- <span class="k">assertVisible</span>: <span class="s">"Permit booked"</span></pre></div>
+      <div class="results">
+        <div class="res-head"><b>book-permit</b><span>2 of 3 passed</span></div>
+        <div class="res fail"><i></i><b>iPhone SE</b><span>Step 6 failed</span></div>
+        <div class="res"><i></i><b>iPhone 17 Pro</b><span>Passed in 9.4 s</span></div>
+        <div class="res"><i></i><b>iPad Air</b><span>Passed in 11.2 s</span></div>
+        <div class="why-fail"><span class="tag">Claude</span><p>On iPhone SE the sheet is taller than the screen, so “Pay $48” sits 77 pt below the edge and can’t be tapped. Pin the button to the bottom and let the list scroll?</p><span class="fixit">Fix with Claude</span></div>
+      </div>
+    </div>
+    <div class="grid three plain">
+      <div class="mini"><h3>Plain YAML in your repo</h3><p>Maestro-style flows in <code>vibex-qa/flows</code>, readable and reviewable like any other file.</p></div>
+      <div class="mini"><h3>Every device at once</h3><p>One run covers the whole Devices grid, so the bug that only shows on a small phone shows up.</p></div>
+      <div class="mini"><h3>Explains, then fixes</h3><p>Each failure comes with the step, a screenshot and a reason. It also explores the app for bugs you didn’t write a test for.</p></div>
     </div>
   </section>
 
@@ -215,26 +316,29 @@ every phone, checked on iPhone SE.</pre></div>
         </div></div>
     </div>
     <div class="grid three plain">
-      <div class="mini"><h3>Real renders</h3><p>Every screen is drawn in a real device frame, not a sketch of one.</p></div>
-      <div class="mini"><h3>A sentence per change</h3><p>A wrong idea costs you one message, not a week of code.</p></div>
-      <div class="mini"><h3>Build This</h3><p>One button hands the finished design to Claude to build.</p></div>
+      <div class="mini"><h3>A UI kit first</h3><p>Tokens, components and variants come before any screen. Change the kit and every screen follows.</p></div>
+      <div class="mini"><h3>Edit like Figma</h3><p>Click any element to change it, or describe the change. A wrong idea costs you one message, not a week of code.</p></div>
+      <div class="mini"><h3>Build This</h3><p>One button hands the finished design to Claude Code to build.</p></div>
     </div>
   </section>
 
   <!-- Everything else -->
-  <section class="block">
+  <section id="more" class="block">
     <div class="bar"><i></i><i></i><i></i><span>And the rest</span></div>
     <div class="head">
       <h2>Built for long agent sessions</h2>
       <p>The small things that keep you out of the loop until you’re needed.</p>
     </div>
     <div class="grid three list">
+      <div class="mini"><h3>Approvals that find you</h3><p>When Claude needs a yes you get a dot on its tab, a count in the menu bar and a notification. One click and it’s back to work.</p></div>
       <div class="mini"><h3>Keep Awake</h3><p>Keeps the Mac up for an hour, until 6 PM, or just while Claude Code is working. From Settings or the menu bar, no extra app.</p></div>
-      <div class="mini"><h3>Approvals that find you</h3><p>When Claude needs a yes you get a dot on its tab and a notification. One click and it’s back to work.</p></div>
-      <div class="mini"><h3>Your look, your language</h3><p>Light, Dark or whatever your Mac uses, with the terminal switching along. In English, Русский, Oʻzbekcha, Español or 简体中文.</p></div>
       <div class="mini"><h3>Usage</h3><p>Session and plan limits for Claude Code and Codex, with a nudge before you run out. Read from logs on your Mac.</p></div>
-      <div class="mini"><h3>Skills and MCP</h3><p>Browse and install skills and MCP servers from inside Vibex, for one project or all of them.</p></div>
+      <div class="mini"><h3>One Run button</h3><p>iOS and Mac apps, web dev servers, and Swift, Rust or Go projects. Vibex works out how to run it, and Claude can too.</p></div>
+      <div class="mini"><h3>Skills and MCP</h3><p>Browse and install skills and MCP servers from inside Vibex, for one project or all of them, and see which ones need you.</p></div>
+      <div class="mini"><h3>Command palette</h3><p><code>⇧⌘P</code> finds any command, project, tab or device. Type <code>$</code> to run a shell command.</p></div>
       <div class="mini"><h3>Any agent</h3><p>The terminal runs Codex, Gemini CLI or Aider, and Vibex’s tools are a standard MCP server any client can use.</p></div>
+      <div class="mini"><h3>Light and Dark</h3><p>Paper by day, ink by night, or whatever your Mac uses. The terminal switches with it.</p></div>
+      <div class="mini"><h3>Your language</h3><p>English, Русский, Oʻzbekcha, Español and 简体中文. It follows your Mac, and Claude answers in whatever you write.</p></div>
     </div>
   </section>
 
@@ -266,12 +370,14 @@ every phone, checked on iPhone SE.</pre></div>
     <div class="bar"><i></i><i></i><i></i><span>FAQ</span></div>
     <div class="head"><h2>Questions</h2></div>
     <div class="faq">
+      <details><summary>How is it different from Claude Code in a terminal?</summary><p>It is Claude Code in a terminal, plus a workspace it can use. Vibex gives the agent a simulator, a browser, test runs on several devices and a design canvas, and gives you diffs, approvals, usage and servers in the same window. Nothing about Claude Code itself changes.</p></details>
       <details><summary>Is it really free?</summary><p>Yes. It’s open source under the MIT license, with no paid tier, no trial and no account. You only pay for the AI tools you already use, like Claude Code.</p></details>
       <details><summary>Do I have to change how I work?</summary><p>No. It’s the real Claude Code, so your CLAUDE.md, skills, hooks and MCP servers carry over. Your repo stays as it is, and a full terminal is one tab away.</p></details>
       <details><summary>What do I need?</summary><p>A Mac on macOS 26, plus Claude Code. Xcode 26 with an iOS simulator runtime is only needed for the simulator. Get Started checks each one and installs what it can.</p></details>
       <details><summary>What happens the first time I open it?</summary><p>Settings opens on Get Started. One button installs Claude Code, Vibex’s skill and approval alerts and the <code>vibex</code> command, and asks for notifications. Only Full Disk Access and Xcode need you, once. Then open a folder: Claude Code is already running in its terminal.</p></details>
       <details><summary>Does it work with Codex?</summary><p>Yes. The terminal runs any agent CLI, and Vibex registers its MCP server and skill with Codex as well as Claude Code. Usage reads Codex’s limits too.</p></details>
       <details><summary>What can it run?</summary><p>iOS and macOS apps from Xcode or XcodeGen, web apps with a dev server (npm, pnpm, yarn or bun), and Swift, Rust and Go command-line projects. Anything else runs in the terminal like always.</p></details>
+      <details><summary>Is Vibex in my language?</summary><p>Vibex speaks English, Russian, Uzbek, Spanish and Simplified Chinese. It follows your Mac’s language and uses English when yours isn’t one of these; you can change it in Settings › General.</p></details>
       <details><summary>Is my code sent anywhere?</summary><p>Vibex sends your code nowhere itself. Claude Code talks to Anthropic as it always does, and usage numbers come from local logs. Vibex contacts GitHub for updates, and skills.sh and the MCP registry when you browse them.</p></details>
       <details><summary>How does it update?</summary><p>Vibex checks GitHub releases in the background and offers the new version in its own window, or you can run the install command again.</p></details>
     </div>
@@ -291,10 +397,10 @@ every phone, checked on iPhone SE.</pre></div>
   </section>
 
   <footer class="foot">
-    <div class="foot-brand"><img src="/icon.png" alt="" width="22" height="22">Vibex<p>A native Mac workstation for coding agents. MIT licensed.</p></div>
-    <div><h4>Product</h4><a href="#features">Features</a><a href="#design">Vibex Design</a><a href="https://github.com/uwussimo/vibex/releases/latest">Download</a></div>
-    <div><h4>Project</h4><a href="https://github.com/uwussimo/vibex">GitHub</a><a href="https://github.com/uwussimo/vibex/releases">Releases</a><a href="https://github.com/uwussimo/vibex/issues">Issues</a></div>
-    <div><h4>Install</h4><a href="/install.sh">install.sh</a><a href="#faq">FAQ</a></div>
+    <div class="foot-brand"><img src="/icon.png" alt="" width="22" height="22">Vibex<p>The agentic development workspace for Mac. MIT licensed.</p></div>
+    <div><h4>Product</h4><a href="#why">Why Vibex</a><a href="#features">Features</a><a href="#qa">Vibex QA</a><a href="#design">Vibex Design</a><a href="https://github.com/uwussimo/vibex/releases/latest">Download</a></div>
+    <div><h4>Project</h4><a href="https://github.com/uwussimo/vibex">GitHub</a><a href="https://github.com/uwussimo/vibex/releases">Releases</a><a href="https://github.com/uwussimo/vibex/issues">Issues</a><a href="/install.sh">install.sh</a></div>
+    <div class="foot-lang"><h4>Language</h4><a href="/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="/uz/" hreflang="uz" lang="uz" data-lang="uz">Oʻzbekcha</a><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></div>
   </footer>
 </div>
 <template id="ios-screens">

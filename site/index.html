@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{@redirect}}
+<title>{{meta.title|Vibex: the agentic development workspace for Mac}}</title>
+<meta name="description" content="{{meta.description|Vibex puts Claude Code, a live iOS Simulator, a browser, Git and your servers in one native Mac window, with tools to see, tap and test what it builds. Free and open source.}}">
+<meta name="theme-color" content="#f4f3f0">
+<link rel="canonical" href="{{@url}}">
+{{@alternates}}
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="{{meta.og_title|Vibex: Claude checks its own work}}">
+<meta property="og:description" content="{{meta.og_description|Claude Code, a live iOS Simulator, a browser and Git in one native Mac window. Free and open source.}}">
+<meta property="og:image" content="https://vibex.cc/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:url" content="{{@url}}">
+<meta property="og:locale" content="{{@locale}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vibex.cc/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vibex","operatingSystem":"macOS 26","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://vibex.cc/","inLanguage":["en","ru","uz","es","zh-Hans"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=10">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/site.js?v=10"></script>
+</head>
+<body data-copy="{{ui.copy|Copy}}" data-copied="{{ui.copied|Copied}}" data-select="{{ui.select|Select and copy}}">
+<div class="frame">
+  <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <a class="brand" href="{{@url}}"><img src="/icon.png" alt="" width="22" height="22">Vibex</a>
+    <nav aria-label="{{nav.label|Main}}">
+      <a href="#why">{{nav.why|Why Vibex}}</a>
+      <a href="#features">{{nav.features|Features}}</a>
+      <a href="#qa">QA</a>
+      <a href="#design">{{nav.design|Design}}</a>
+      <a href="#faq">FAQ</a>
+      <details class="lang">
+        <summary aria-label="{{nav.language|Language}}"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg>{{@label}}</summary>
+        <div class="lang-menu">{{@menu}}</div>
+      </details>
+      <a class="stars" href="https://github.com/uwussimo/vibex" aria-label="{{nav.star|Star Vibex on GitHub}}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-stars>GitHub</span></a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="eyebrow">{{hero.eyebrow|Agentic development workspace}}</p>
+    <h1>{{hero.title|Claude builds it.<br>Then it checks it.}}</h1>
+    <p class="sub">{{hero.sub|Vibex is a native Mac workspace for coding agents. Claude Code works next to a live iOS Simulator, a browser, Git and your servers, with 57 tools to see, tap and test what it builds. You come back to working software, not a guess.}}</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/uwussimo/vibex/releases/latest">{{hero.download|Download for Mac}}</a>
+      <button class="cmd" type="button" data-copy="curl -fsSL https://vibex.cc/install.sh | sh"><span class="prompt">$</span><code>curl -fsSL https://vibex.cc/install.sh | sh</code><span class="copied" aria-live="polite">{{ui.copy|Copy}}</span></button>
+    </div>
+    <p class="fine">{{hero.fine|Free and open source. macOS 26. No account.}}</p>
+  </section>
+
+  <!-- In action: the phone stays put while Claude works through it. -->
+  <p class="eyebrow center">{{action.eyebrow|Vibex in action}}</p>
+  <section class="action" aria-label="{{action.label|Claude runs Trails, a demo app, finds a button off the screen and fixes it.}}">
+    <div class="sky">
+      <div class="stage">
+        <div class="ask"><span>{{action.ask|Run Trails and check the permit screen}}</span></div>
+        <div class="phone">
+          <div class="screen is-on" data-step="0" data-ios="home"></div>
+          <div class="screen" data-step="1" data-ios="detail"></div>
+          <div class="screen" data-step="2" data-ios="pay-bug"></div>
+          <div class="screen" data-step="3" data-ios="pay"></div>
+          <span class="flag" aria-hidden="true">{{action.flag|77 pt off the screen}}</span>
+        </div>
+        <svg class="wires" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+          <path data-step="0" pathLength="1" d="M262 150 C 330 150, 320 200, 380 200"/>
+          <path data-step="1" pathLength="1" d="M262 430 C 330 430, 320 380, 380 380"/>
+          <path data-step="2" pathLength="1" d="M738 150 C 670 150, 680 220, 620 220"/>
+          <path data-step="3" pathLength="1" d="M738 430 C 670 430, 680 400, 620 400"/>
+        </svg>
+        <div class="note n0" data-step="0"><span class="tag">vibex_run</span><b>{{action.n0_title|Built and launched Trails}}</b><p>{{action.n0|On the iPhone 17 Pro in the same window. No Xcode, no Simulator app to find.}}</p></div>
+        <div class="note n1" data-step="1"><span class="tag">simulator_tap</span><b>{{action.n1_title|Tapped “Eagle Ridge”}}</b><p>{{action.n1|It reads every element by name, so it taps what it means to.}}</p></div>
+        <div class="note n2" data-step="2"><span class="tag">simulator_find</span><b>{{action.n2_title|“Pay $48” is cut off}}</b><p>{{action.n2|The button sits 77 pt past the edge on small phones.}}</p></div>
+        <div class="note n3" data-step="3"><span class="tag ok">{{action.fixed|fixed}}</span><b>{{action.n3_title|Edited PermitView.swift}}</b><p>{{action.n3|Then took a screenshot to check. You come back to a fix, not a bug report.}}</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works with -->
+  <section class="logos">
+    <p class="eyebrow center">{{logos.eyebrow|Works with what you already use}}</p>
+    <div class="marquee"><div class="track">
+      <span><img src="/logos/claude.svg" alt="">Claude Code</span>
+      <span><img src="/logos/openai.svg" alt="">Codex</span>
+      <span><img src="/logos/xcode.svg" alt="">Xcode</span>
+      <span><img src="/logos/swift.svg" alt="">Swift</span>
+      <span><img src="/logos/react.svg" alt="">React</span>
+      <span><img src="/logos/nextjs.svg" alt="">Next.js</span>
+      <span><img src="/logos/vitejs.svg" alt="">Vite</span>
+      <span><img src="/logos/nodejs.svg" alt="">Node</span>
+      <span><img src="/logos/git.svg" alt="">Git</span>
+      <span><img src="/logos/github.svg" alt="">GitHub</span>
+      <span><img src="/logos/figma.svg" alt="">Figma</span>
+      <span><img src="/logos/linear.svg" alt="">Linear</span>
+      <span><img src="/logos/supabase.svg" alt="">Supabase</span>
+      <span><img src="/logos/sentry.svg" alt="">Sentry</span>
+    </div></div>
+  </section>
+
+  <!-- Statement: fills in as you read it. -->
+  <section class="statement">
+    <p data-fill>{{statement|Right now you run the app, look at it, screenshot it and explain what broke. Vibex hands that loop to Claude, and taps your shoulder only when it needs a yes.}}</p>
+  </section>
+
+  <!-- Why: the same agent, with a workspace around it. -->
+  <section id="why" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>{{why.bar|Why not just a terminal?}}</span></div>
+    <div class="head">
+      <h2>{{why.title|Same Claude Code. Now it can see.}}</h2>
+      <p>{{why.sub|Vibex runs the real Claude Code, with your CLAUDE.md, skills, hooks and MCP servers. What changes is everything around it: what the agent can check by itself, and how little you have to watch.}}</p>
+    </div>
+    <div class="versus" role="table" aria-label="{{why.table|Claude Code in a terminal compared with Claude Code in Vibex}}">
+      <div class="vs-row vs-head" role="row"><span role="columnheader"></span><span role="columnheader">{{why.col_terminal|Claude Code in a terminal}}</span><span role="columnheader">{{why.col_vibex|Claude Code in Vibex}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r1|Seeing the app}}</b><span role="cell">{{why.r1a|You run it, screenshot it and describe what broke.}}</span><span role="cell">{{why.r1b|It builds, launches and reads the live simulator by element name.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r2|Web apps}}</b><span role="cell">{{why.r2a|You paste the console error and the failing request.}}</span><span role="cell">{{why.r2b|It clicks through your dev server and reads the console and network itself.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r3|Screen sizes}}</b><span role="cell">{{why.r3a|One simulator at a time, when you remember to check.}}</span><span role="cell">{{why.r3b|A small phone, a large phone and an iPad side by side, in one screenshot.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r4|Testing}}</b><span role="cell">{{why.r4a|You tap through the happy path after every change.}}</span><span role="cell">{{why.r4b|It writes test flows, runs them on every device at once and explains each failure.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r5|Design}}</b><span role="cell">{{why.r5a|Ideas go straight to code, and a wrong one costs a day.}}</span><span role="cell">{{why.r5b|It designs every screen on a canvas first, then builds exactly that.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r6|Review}}</b><span role="cell">{{why.r6a|<code>git diff</code> in a pager, or another app.}}</span><span role="cell">{{why.r6b|Side-by-side diffs next to the running app. Stage, commit and push in place.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r7|When it needs you}}</b><span role="cell">{{why.r7a|It waits quietly in a tab you aren’t looking at.}}</span><span role="cell">{{why.r7b|A dot on the tab, a count in the menu bar and a notification.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r8|Long sessions}}</b><span role="cell">{{why.r8a|The Mac goes to sleep halfway through.}}</span><span role="cell">{{why.r8b|Keep Awake holds it up for exactly as long as Claude works.}}</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">{{why.r9|Limits}}</b><span role="cell">{{why.r9a|You find out when you hit one.}}</span><span role="cell">{{why.r9b|Session and plan usage for Claude Code and Codex, with a warning at 80%.}}</span></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>{{features.bar|Features}}</span></div>
+    <div class="head">
+      <h2>{{features.title|It checks its own work}}</h2>
+      <p>{{features.sub|Claude gets eyes and hands on everything you’d otherwise check yourself.}}</p>
+    </div>
+    <div class="grid three">
+      <article class="cell">
+        <h3><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.5 10.2l2.3 2.3 4.7-5"/></svg>{{features.loop|Closes the loop}}</h3>
+        <p>{{features.loop_p|Builds, launches, looks at the real screen and fixes what’s wrong. Then looks again.}}</p>
+        <div class="win"><div class="win-top"><i></i><i></i><i></i></div><pre class="code">
+<span class="u">› {{action.ask|Run Trails and check the permit screen}}</span>
+
+<span class="d">●</span> vibex_run <span class="m">→ {{code.launched|launched Trails}}</span>
+<span class="d">●</span> simulator_find <span class="s">"Pay $48"</span>
+  <span class="r">→ {{action.flag|77 pt off the screen}}</span>
+<span class="d">●</span> Edit <span class="s">PermitView.swift</span>
+<span class="d">●</span> simulator_screenshot <span class="g">→ {{code.fits|fits}}</span>
+
+<span class="wrap">{{code.done|Fixed: the Pay button now fits on every phone, checked on iPhone SE.}}</span></pre></div>
+      </article>
+      <article class="cell">
+        <h3><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M8.5 14.5h3"/></svg>{{features.names|Reads the screen by name}}</h3>
+        <p>{{features.names_p|Every button and label comes back with its name and frame, like a tester sees it. No guessing at pixels.}}</p>
+        <div class="win"><div class="win-top"><i></i><i></i><i></i></div><pre class="code">
+<span class="c"># simulator_describe</span>
+<span class="k">Application</span> <span class="s">"Trails"</span>
+  <span class="k">Button</span> <span class="s">"Cancel"</span>
+  <span class="k">Heading</span> <span class="s">"Book a Permit"</span>
+  <span class="k">Button</span> <span class="s">"Date, Sat, Nov 7"</span>
+  <span class="k">Button</span> <span class="s">"Entry, Sunrise"</span>
+  <span class="k">Stepper</span> <span class="s">"Hikers, 2"</span>
+  <span class="k">StaticText</span> <span class="s">"Total, $48"</span>
+  <span class="k">Button</span> <span class="s">"Pay $48"</span>
+    <span class="r">frame 16, 770, 470×50 · {{code.edge|past the edge}}</span>
+
+<span class="c"># simulator_tap_element</span>
+<span class="k">tap</span> <span class="s">"Hikers"</span> <span class="m">increment</span> <span class="g">✓</span></pre></div>
+      </article>
+      <article class="cell">
+        <h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6l4 4-4 4M10 14.5h6"/></svg>{{features.install|Open source, one line}}</h3>
+        <p>{{features.install_p|MIT licensed and native Swift. One command installs it and links the <code>vibex</code> command.}}</p>
+        <div class="win"><div class="win-top"><i></i><i></i><i></i></div><pre class="code">
+<span class="m">~</span> % curl -fsSL https://vibex.cc/install.sh | sh
+<span class="g">==></span> Looking up the release
+<span class="g">==></span> Downloading Vibex 2.9.0
+<span class="g">==></span> Checksum verified
+<span class="g">==></span> Installing to /Applications
+<span class="g">==></span> Linked the vibex command
+<span class="g">==></span> Vibex 2.9.0 is installed.
+<span class="m">~</span> % vibex .
+<span class="cursor"></span></pre></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Surfaces -->
+  <section id="surfaces" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>{{surfaces.bar|Surfaces}}</span></div>
+    <div class="head">
+      <h2>{{surfaces.title|One window, all of it live}}</h2>
+      <p>{{surfaces.sub|The simulator, the browser, the diff and your servers sit next to Claude, and Claude can drive each one.}}</p>
+    </div>
+    <div class="grid three list">
+      <article class="cell">
+        <div class="shot device"><div class="mini-phone"><div class="screen-host" data-ios="detail"></div></div></div>
+        <h3>{{surfaces.sim|Simulator}}</h3>
+        <p>{{surfaces.sim_p|A live iPhone or iPad inside your window, not lost behind it. Touch, type and press its buttons, or let Claude.}}</p>
+      </article>
+      <article class="cell">
+        <div class="shot browser">
+          <div class="addr"><span>localhost:5173</span>/permits/42</div>
+          <div class="console">
+            <div><span class="m">›</span> browser_click <span class="s">"Refund this permit"</span></div>
+            <div class="m">POST /api/refund 200 · 41 ms</div>
+            <div><span class="m">›</span> browser_console</div>
+            <div class="g">0 errors, 0 warnings</div>
+          </div>
+        </div>
+        <h3>{{surfaces.browser|Browser}}</h3>
+        <p>{{surfaces.browser_p|Your dev server in a tab next to Claude. It clicks through pages and reads the console, so you never paste a stack trace again.}}</p>
+      </article>
+      <article class="cell">
+        <div class="shot diff"><img src="/assets/shots/diff.jpg" alt="{{surfaces.diff_alt|Side-by-side diff of PermitView.swift}}" loading="lazy"></div>
+        <h3>{{surfaces.review|Review}}</h3>
+        <p>{{surfaces.review_p|Every change as a side-by-side diff beside the running app. Stage, commit and push from the same window.}}</p>
+      </article>
+      <article class="cell">
+        <div class="shot devices" aria-hidden="true">
+          <div class="mini-phone se"><div class="screen-host" data-ios="pay-bug"></div></div>
+          <div class="mini-phone"><div class="screen-host" data-ios="pay"></div></div>
+          <div class="mini-phone pro"><div class="screen-host" data-ios="pay"></div></div>
+        </div>
+        <h3>{{surfaces.devices|Devices}}</h3>
+        <p>{{surfaces.devices_p|A small phone, a large phone and an iPad side by side, each live. Run on All installs the latest build on every one.}}</p>
+      </article>
+      <article class="cell">
+        <div class="shot compare" aria-hidden="true">
+          <div class="mini-phone"><div class="screen-host" data-ios="pay-bug"></div><div class="after"><div class="screen-host" data-ios="pay"></div></div><i class="divider"></i></div>
+          <span class="lbl l">{{surfaces.before|Before}}</span><span class="lbl r">{{surfaces.after|After}}</span>
+        </div>
+        <h3>{{surfaces.compare|Before and after}}</h3>
+        <p>{{surfaces.compare_p|Every launch keeps a screenshot. Drag a divider across two of them, and copy the pair for your pull request.}}</p>
+      </article>
+      <article class="cell">
+        <div class="shot servers" aria-hidden="true">
+          <div class="srv"><i class="on"></i><b>Production API</b><small>deploy@203.0.113.10</small></div>
+          <div class="srv"><i class="on"></i><b>Staging</b><small>ubuntu@staging.trails.dev</small></div>
+          <div class="srv"><i></i><b>Build box</b><small>ci@10.0.0.42 · :2222</small></div>
+          <div class="touch"><svg viewBox="0 0 24 24"><path d="M12 3.5a7.5 7.5 0 0 0-7.5 7.5v2M19.5 11A7.5 7.5 0 0 0 16 4.6M12 7a4 4 0 0 0-4 4v3.5c0 2 .6 3.8 1.6 5.3M16 11a4 4 0 0 0-1.4-3M12 11v4c0 2.3 1 4.3 2.4 5.8M19.5 13.5v1a10 10 0 0 1-1 4.4"/></svg>{{surfaces.touch|Touch ID to connect}}</div>
+        </div>
+        <h3>{{surfaces.servers|Servers}}</h3>
+        <p>{{surfaces.servers_p|Your SSH servers, one click from a terminal tab. Passwords stay in the Keychain behind Touch ID, where Claude can’t read them.}}</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QA -->
+  <section id="qa" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>Vibex QA</span></div>
+    <div class="head">
+      <h2>{{qa.title|Tests it like a user would}}</h2>
+      <p>{{qa.sub|Claude writes test flows for your app, runs them on every simulator at once and explains each failure with a screenshot of the step. With your OK, it fixes the code too.}}</p>
+    </div>
+    <div class="showcase qa">
+      <div class="win"><div class="win-top"><i></i><i></i><i></i><span>vibex-qa/flows/book-permit.yaml</span></div><pre class="code">
+<span class="k">appId</span>: <span class="s">com.trails.app</span>
+---
+- <span class="k">launchApp</span>
+- <span class="k">tapOn</span>: <span class="s">"Eagle Ridge"</span>
+- <span class="k">tapOn</span>: <span class="s">"Book a Permit"</span>
+- <span class="k">tapOn</span>:
+    <span class="k">id</span>: <span class="s">"Hikers"</span>
+- <span class="k">assertVisible</span>: <span class="s">"Total, $48"</span>
+- <span class="k">tapOn</span>: <span class="s">"Pay $48"</span>
+- <span class="k">assertVisible</span>: <span class="s">"Permit booked"</span></pre></div>
+      <div class="results">
+        <div class="res-head"><b>book-permit</b><span>{{qa.summary|2 of 3 passed}}</span></div>
+        <div class="res fail"><i></i><b>iPhone SE</b><span>{{qa.step|Step 6 failed}}</span></div>
+        <div class="res"><i></i><b>iPhone 17 Pro</b><span>{{qa.passed|Passed in 9.4 s}}</span></div>
+        <div class="res"><i></i><b>iPad Air</b><span>{{qa.passed2|Passed in 11.2 s}}</span></div>
+        <div class="why-fail"><span class="tag">Claude</span><p>{{qa.explain|On iPhone SE the sheet is taller than the screen, so “Pay $48” sits 77 pt below the edge and can’t be tapped. Pin the button to the bottom and let the list scroll?}}</p><span class="fixit">{{qa.fix|Fix with Claude}}</span></div>
+      </div>
+    </div>
+    <div class="grid three plain">
+      <div class="mini"><h3>{{qa.m1|Plain YAML in your repo}}</h3><p>{{qa.m1_p|Maestro-style flows in <code>vibex-qa/flows</code>, readable and reviewable like any other file.}}</p></div>
+      <div class="mini"><h3>{{qa.m2|Every device at once}}</h3><p>{{qa.m2_p|One run covers the whole Devices grid, so the bug that only shows on a small phone shows up.}}</p></div>
+      <div class="mini"><h3>{{qa.m3|Explains, then fixes}}</h3><p>{{qa.m3_p|Each failure comes with the step, a screenshot and a reason. It also explores the app for bugs you didn’t write a test for.}}</p></div>
+    </div>
+  </section>
+
+  <!-- Design -->
+  <section id="design" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>Vibex Design</span></div>
+    <div class="head">
+      <h2>{{design.title|See it before you build it}}</h2>
+      <p>{{design.sub|Describe an app. Claude designs every screen on a canvas, as JSON in your repo, then builds exactly that.}}</p>
+    </div>
+    <div class="showcase">
+      <div class="win wide"><div class="win-top"><i></i><i></i><i></i><span>trails · Design</span></div>
+        <div class="canvas" role="img" aria-label="{{design.canvas|A design canvas with three Trails screens side by side}}">
+          <div class="canvas-bar"><b>Trails</b><span>{{design.screens|3 screens}}</span><em>{{design.build|Build This}}</em></div>
+          <div class="boards">
+            <figure><figcaption>Hikes</figcaption><div class="mini-phone"><div class="screen-host" data-ios="home"></div></div></figure>
+            <figure><figcaption>Eagle Ridge</figcaption><div class="mini-phone"><div class="screen-host" data-ios="detail"></div></div></figure>
+            <figure><figcaption>Book a Permit</figcaption><div class="mini-phone"><div class="screen-host" data-ios="pay"></div></div></figure>
+          </div>
+        </div></div>
+    </div>
+    <div class="grid three plain">
+      <div class="mini"><h3>{{design.m1|A UI kit first}}</h3><p>{{design.m1_p|Tokens, components and variants come before any screen. Change the kit and every screen follows.}}</p></div>
+      <div class="mini"><h3>{{design.m2|Edit like Figma}}</h3><p>{{design.m2_p|Click any element to change it, or describe the change. A wrong idea costs you one message, not a week of code.}}</p></div>
+      <div class="mini"><h3>{{design.build|Build This}}</h3><p>{{design.m3_p|One button hands the finished design to Claude Code to build.}}</p></div>
+    </div>
+  </section>
+
+  <!-- Everything else -->
+  <section id="more" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>{{rest.bar|And the rest}}</span></div>
+    <div class="head">
+      <h2>{{rest.title|Built for long agent sessions}}</h2>
+      <p>{{rest.sub|The small things that keep you out of the loop until you’re needed.}}</p>
+    </div>
+    <div class="grid three list">
+      <div class="mini"><h3>{{rest.approvals|Approvals that find you}}</h3><p>{{rest.approvals_p|When Claude needs a yes you get a dot on its tab, a count in the menu bar and a notification. One click and it’s back to work.}}</p></div>
+      <div class="mini"><h3>{{rest.awake|Keep Awake}}</h3><p>{{rest.awake_p|Keeps the Mac up for an hour, until 6 PM, or just while Claude Code is working. From Settings or the menu bar, no extra app.}}</p></div>
+      <div class="mini"><h3>{{rest.usage|Usage}}</h3><p>{{rest.usage_p|Session and plan limits for Claude Code and Codex, with a nudge before you run out. Read from logs on your Mac.}}</p></div>
+      <div class="mini"><h3>{{rest.run|One Run button}}</h3><p>{{rest.run_p|iOS and Mac apps, web dev servers, and Swift, Rust or Go projects. Vibex works out how to run it, and Claude can too.}}</p></div>
+      <div class="mini"><h3>{{rest.skills|Skills and MCP}}</h3><p>{{rest.skills_p|Browse and install skills and MCP servers from inside Vibex, for one project or all of them, and see which ones need you.}}</p></div>
+      <div class="mini"><h3>{{rest.palette|Command palette}}</h3><p>{{rest.palette_p|<code>⇧⌘P</code> finds any command, project, tab or device. Type <code>$</code> to run a shell command.}}</p></div>
+      <div class="mini"><h3>{{rest.agents|Any agent}}</h3><p>{{rest.agents_p|The terminal runs Codex, Gemini CLI or Aider, and Vibex’s tools are a standard MCP server any client can use.}}</p></div>
+      <div class="mini"><h3>{{rest.look|Light and Dark}}</h3><p>{{rest.look_p|Paper by day, ink by night, or whatever your Mac uses. The terminal switches with it.}}</p></div>
+      <div class="mini"><h3>{{rest.lang|Your language}}</h3><p>{{rest.lang_p|English, Русский, Oʻzbekcha, Español and 简体中文. It follows your Mac, and Claude answers in whatever you write.}}</p></div>
+    </div>
+  </section>
+
+  <!-- Open source -->
+  <section class="block">
+    <div class="bar"><i></i><i></i><i></i><span>{{oss.bar|Open source}}</span></div>
+    <div class="grid two">
+      <div class="cell free">
+        <div class="price">$0</div>
+        <h2>{{oss.title|Free, and not just for now.}}</h2>
+        <p>{{oss.sub|MIT licensed and built in the open. Read every line, fork it, ship your own. You only pay for the AI tools you already use.}}</p>
+        <ul class="ticks"><li>{{oss.t1|No account, no subscription, no trial}}</li><li>{{oss.t2|No tracking. Usage numbers stay on your Mac}}</li><li>{{oss.t3|Use it at work, change it, keep it}}</li></ul>
+        <a class="btn ghost" href="https://github.com/uwussimo/vibex">{{oss.star|Star on GitHub}}</a>
+      </div>
+      <div class="cell honest">
+        <h3>{{oss.before|Before you install}}</h3>
+        <ul>
+          <li>{{oss.b1|Mac only, on macOS 26.}}</li>
+          <li>{{oss.b2|The simulator needs Xcode 26 with an iOS runtime.}}</li>
+          <li>{{oss.b3|Claude Code is set up for you, but you bring your own plan.}}</li>
+          <li>{{oss.b4|Vibex isn’t notarized yet. The install command handles that; with the DMG, macOS asks you to allow it once.}}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>FAQ</span></div>
+    <div class="head"><h2>{{faq.title|Questions}}</h2></div>
+    <div class="faq">
+      <details><summary>{{faq.q_diff|How is it different from Claude Code in a terminal?}}</summary><p>{{faq.a_diff|It is Claude Code in a terminal, plus a workspace it can use. Vibex gives the agent a simulator, a browser, test runs on several devices and a design canvas, and gives you diffs, approvals, usage and servers in the same window. Nothing about Claude Code itself changes.}}</p></details>
+      <details><summary>{{faq.q_free|Is it really free?}}</summary><p>{{faq.a_free|Yes. It’s open source under the MIT license, with no paid tier, no trial and no account. You only pay for the AI tools you already use, like Claude Code.}}</p></details>
+      <details><summary>{{faq.q_change|Do I have to change how I work?}}</summary><p>{{faq.a_change|No. It’s the real Claude Code, so your CLAUDE.md, skills, hooks and MCP servers carry over. Your repo stays as it is, and a full terminal is one tab away.}}</p></details>
+      <details><summary>{{faq.q_need|What do I need?}}</summary><p>{{faq.a_need|A Mac on macOS 26, plus Claude Code. Xcode 26 with an iOS simulator runtime is only needed for the simulator. Get Started checks each one and installs what it can.}}</p></details>
+      <details><summary>{{faq.q_first|What happens the first time I open it?}}</summary><p>{{faq.a_first|Settings opens on Get Started. One button installs Claude Code, Vibex’s skill and approval alerts and the <code>vibex</code> command, and asks for notifications. Only Full Disk Access and Xcode need you, once. Then open a folder: Claude Code is already running in its terminal.}}</p></details>
+      <details><summary>{{faq.q_codex|Does it work with Codex?}}</summary><p>{{faq.a_codex|Yes. The terminal runs any agent CLI, and Vibex registers its MCP server and skill with Codex as well as Claude Code. Usage reads Codex’s limits too.}}</p></details>
+      <details><summary>{{faq.q_run|What can it run?}}</summary><p>{{faq.a_run|iOS and macOS apps from Xcode or XcodeGen, web apps with a dev server (npm, pnpm, yarn or bun), and Swift, Rust and Go command-line projects. Anything else runs in the terminal like always.}}</p></details>
+      <details><summary>{{faq.q_lang|Is Vibex in my language?}}</summary><p>{{faq.a_lang|Vibex speaks English, Russian, Uzbek, Spanish and Simplified Chinese. It follows your Mac’s language and uses English when yours isn’t one of these; you can change it in Settings › General.}}</p></details>
+      <details><summary>{{faq.q_privacy|Is my code sent anywhere?}}</summary><p>{{faq.a_privacy|Vibex sends your code nowhere itself. Claude Code talks to Anthropic as it always does, and usage numbers come from local logs. Vibex contacts GitHub for updates, and skills.sh and the MCP registry when you browse them.}}</p></details>
+      <details><summary>{{faq.q_update|How does it update?}}</summary><p>{{faq.a_update|Vibex checks GitHub releases in the background and offers the new version in its own window, or you can run the install command again.}}</p></details>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="final">
+    <div class="sky small">
+      <img src="/icon.png" alt="" width="72" height="72" loading="lazy">
+      <h2>{{final.title|Stop being your agent’s eyes.}}</h2>
+      <p>{{final.sub|Paste one line. A minute from now, Claude can see what it builds.}}</p>
+      <div class="actions">
+        <button class="cmd light" type="button" data-copy="curl -fsSL https://vibex.cc/install.sh | sh"><span class="prompt">$</span><code>curl -fsSL https://vibex.cc/install.sh | sh</code><span class="copied" aria-live="polite">{{ui.copy|Copy}}</span></button>
+      </div>
+      <p class="fine">{{final.dmg|Or <a href="https://github.com/uwussimo/vibex/releases/latest">download the DMG</a>.}}</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-brand"><img src="/icon.png" alt="" width="22" height="22">Vibex<p>{{foot.tagline|The agentic development workspace for Mac. MIT licensed.}}</p></div>
+    <div><h4>{{foot.product|Product}}</h4><a href="#why">{{nav.why|Why Vibex}}</a><a href="#features">{{nav.features|Features}}</a><a href="#qa">Vibex QA</a><a href="#design">Vibex Design</a><a href="https://github.com/uwussimo/vibex/releases/latest">{{foot.download|Download}}</a></div>
+    <div><h4>{{foot.project|Project}}</h4><a href="https://github.com/uwussimo/vibex">GitHub</a><a href="https://github.com/uwussimo/vibex/releases">{{foot.releases|Releases}}</a><a href="https://github.com/uwussimo/vibex/issues">{{foot.issues|Issues}}</a><a href="/install.sh">install.sh</a></div>
+    <div class="foot-lang"><h4>{{nav.language|Language}}</h4>{{@menu}}</div>
+  </footer>
+</div>
+<template id="ios-screens">
+<section class="ios" data-name="home"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <h1 class="lt">Hikes</h1>
+  <div class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>Search trails</div>
+  <p class="sec">Near Moab</p>
+  <div class="group">
+    <div class="row"><div><b>Eagle Ridge</b><small>6.8 mi · 1,940 ft · Hard</small></div><span class=v>22 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Aspen Hollow</b><small>3.2 mi · 480 ft · Easy</small></div><span class=v>38 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Fisher Towers</b><small>4.4 mi · 670 ft · Moderate</small></div><span class=v>41 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Corona Arch</b><small>2.4 mi · 440 ft · Easy</small></div><span class=v>27 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+  </div>
+  <p class="sec">Saved</p>
+  <div class="group">
+    <div class="row"><div><b>Delicate Arch</b><small>3.0 mi · 610 ft · Moderate</small></div><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Grandstaff Canyon</b><small>5.1 mi · 380 ft · Easy</small></div><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+  </div>
+  <nav class="tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M3 19 9 7l4 7 2-3 6 8z"/></svg>Hikes</span><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Permits</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg>Profile</span></nav>
+</section>
+<section class="ios" data-name="detail"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <div class="navbar"><span class="back"><svg viewBox="0 0 10 17"><path d="M8.5 1.5 1.5 8.5l7 7"/></svg>Hikes</span></div>
+  <h1 class="lt">Eagle Ridge</h1>
+  <p class="lead">Moab, Utah · Out and back</p>
+  <div class="group stats"><div><small>Distance</small><b>6.8 mi</b></div><div><small>Elevation</small><b>1,940 ft</b></div><div><small>Difficulty</small><b>Hard</b></div></div>
+  <p class="sec">About</p>
+  <div class="group text"><p>A steady climb through juniper to an open ridgeline above the Colorado River. Little shade after the first mile; start at sunrise in summer.</p></div>
+  <p class="sec">Permit</p>
+  <div class="group">
+    <div class="row"><div><b>Required May to October</b><small>$18 per hiker</small></div><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+  </div>
+  <div class="cta"><span class="pay">Book a Permit</span></div>
+</section>
+<section class="ios sheet bug" data-name="pay-bug"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <div class="navbar sheetbar"><span class="link">Cancel</span><b>Book a Permit</b><span></span></div>
+  <div class="group" style="margin-top:14px">
+    <div class="row"><div><b>Date</b></div><span class="v">Sat, Nov 7</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Entry</b></div><span class="v">Sunrise, 6:00 AM</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Hikers</b><small>$18 per hiker</small></div><span class="stepper"><i>−</i><em>2</em><i>+</i></span></div>
+  </div>
+  <div class="group">
+    <div class="row line"><span>Permit, 2 × $18</span><span>$36</span></div>
+    <div class="row line"><span>Conservation fee</span><span>$8</span></div>
+    <div class="row line"><span>Booking fee</span><span>$4</span></div>
+    <div class="row line total"><span>Total</span><span>$48</span></div>
+  </div>
+  <p class="foot-note">Free cancellation until Nov 5. Your permit goes to the Trails app and your email.</p>
+  <div class="cta"><span class="pay">Pay $48</span></div>
+</section>
+<section class="ios sheet" data-name="pay"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <div class="navbar sheetbar"><span class="link">Cancel</span><b>Book a Permit</b><span></span></div>
+  <div class="group" style="margin-top:14px">
+    <div class="row"><div><b>Date</b></div><span class="v">Sat, Nov 7</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Entry</b></div><span class="v">Sunrise, 6:00 AM</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Hikers</b><small>$18 per hiker</small></div><span class="stepper"><i>−</i><em>2</em><i>+</i></span></div>
+  </div>
+  <div class="group">
+    <div class="row line"><span>Permit, 2 × $18</span><span>$36</span></div>
+    <div class="row line"><span>Conservation fee</span><span>$8</span></div>
+    <div class="row line"><span>Booking fee</span><span>$4</span></div>
+    <div class="row line total"><span>Total</span><span>$48</span></div>
+  </div>
+  <p class="foot-note">Free cancellation until Nov 5. Your permit goes to the Trails app and your email.</p>
+  <div class="cta"><span class="pay">Pay $48</span></div>
+</section>
+</template>
+</body>
+</html>

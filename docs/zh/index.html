@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Vibex：Mac 上的智能体开发工作区</title>
+<meta name="description" content="Vibex 把 Claude Code、实时 iOS 模拟器、浏览器、Git 和你的服务器放进同一个原生 Mac 窗口，并提供工具，让它看见、点按并测试自己构建的东西。免费开源。">
+<meta name="theme-color" content="#f4f3f0">
+<link rel="canonical" href="https://vibex.cc/zh/">
+<link rel="alternate" hreflang="en" href="https://vibex.cc/">
+<link rel="alternate" hreflang="ru" href="https://vibex.cc/ru/">
+<link rel="alternate" hreflang="uz" href="https://vibex.cc/uz/">
+<link rel="alternate" hreflang="es" href="https://vibex.cc/es/">
+<link rel="alternate" hreflang="zh-Hans" href="https://vibex.cc/zh/">
+<link rel="alternate" hreflang="x-default" href="https://vibex.cc/">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="Vibex：Claude 自己检查自己的工作">
+<meta property="og:description" content="Claude Code、实时 iOS 模拟器、浏览器和 Git，同在一个原生 Mac 窗口。免费开源。">
+<meta property="og:image" content="https://vibex.cc/og.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:url" content="https://vibex.cc/zh/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://vibex.cc/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vibex","operatingSystem":"macOS 26","applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","url":"https://vibex.cc/","inLanguage":["en","ru","uz","es","zh-Hans"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=10">
+<script>document.documentElement.classList.add('js')</script>
+<script type="module" src="/assets/site.js?v=10"></script>
+</head>
+<body data-copy="复制" data-copied="已复制" data-select="请选中后复制">
+<div class="frame">
+  <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <a class="brand" href="https://vibex.cc/zh/"><img src="/icon.png" alt="" width="22" height="22">Vibex</a>
+    <nav aria-label="主导航">
+      <a href="#why">为什么选 Vibex</a>
+      <a href="#features">功能</a>
+      <a href="#qa">QA</a>
+      <a href="#design">设计</a>
+      <a href="#faq">FAQ</a>
+      <details class="lang">
+        <summary aria-label="语言"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M1.5 8h13M8 1.5c2 2.2 2 10.8 0 13M8 1.5c-2 2.2-2 10.8 0 13"/></svg>中文</summary>
+        <div class="lang-menu"><a href="/" hreflang="en" lang="en" data-lang="en">English</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="/uz/" hreflang="uz" lang="uz" data-lang="uz">Oʻzbekcha</a><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">简体中文</a></div>
+      </details>
+      <a class="stars" href="https://github.com/uwussimo/vibex" aria-label="在 GitHub 上为 Vibex 点星"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-stars>GitHub</span></a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="eyebrow">智能体开发工作区</p>
+    <h1>Claude 负责构建，<br>也负责检查。</h1>
+    <p class="sub">Vibex 是为编程智能体打造的原生 Mac 工作区。Claude Code 与实时 iOS 模拟器、浏览器、Git 和你的服务器并肩工作，拥有 57 个工具来查看、点按和测试它构建的东西。你回来时看到的是能运行的软件，而不是一个猜测。</p>
+    <div class="actions">
+      <a class="btn" href="https://github.com/uwussimo/vibex/releases/latest">下载 Mac 版</a>
+      <button class="cmd" type="button" data-copy="curl -fsSL https://vibex.cc/install.sh | sh"><span class="prompt">$</span><code>curl -fsSL https://vibex.cc/install.sh | sh</code><span class="copied" aria-live="polite">复制</span></button>
+    </div>
+    <p class="fine">免费开源。macOS 26。无需账号。</p>
+  </section>
+
+  <!-- In action: the phone stays put while Claude works through it. -->
+  <p class="eyebrow center">Vibex 实战</p>
+  <section class="action" aria-label="Claude 运行演示应用 Trails，发现一个超出屏幕的按钮并修复它。">
+    <div class="sky">
+      <div class="stage">
+        <div class="ask"><span>运行 Trails，检查许可证页面</span></div>
+        <div class="phone">
+          <div class="screen is-on" data-step="0" data-ios="home"></div>
+          <div class="screen" data-step="1" data-ios="detail"></div>
+          <div class="screen" data-step="2" data-ios="pay-bug"></div>
+          <div class="screen" data-step="3" data-ios="pay"></div>
+          <span class="flag" aria-hidden="true">超出屏幕 77 pt</span>
+        </div>
+        <svg class="wires" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+          <path data-step="0" pathLength="1" d="M262 150 C 330 150, 320 200, 380 200"/>
+          <path data-step="1" pathLength="1" d="M262 430 C 330 430, 320 380, 380 380"/>
+          <path data-step="2" pathLength="1" d="M738 150 C 670 150, 680 220, 620 220"/>
+          <path data-step="3" pathLength="1" d="M738 430 C 670 430, 680 400, 620 400"/>
+        </svg>
+        <div class="note n0" data-step="0"><span class="tag">vibex_run</span><b>构建并启动了 Trails</b><p>就在同一窗口里的 iPhone 17 Pro 上。不用打开 Xcode，也不用去找模拟器应用。</p></div>
+        <div class="note n1" data-step="1"><span class="tag">simulator_tap</span><b>点按了“Eagle Ridge”</b><p>它按名称读取每个元素，所以点的正是它想点的。</p></div>
+        <div class="note n2" data-step="2"><span class="tag">simulator_find</span><b>“Pay $48”被截断了</b><p>在小屏手机上，这个按钮超出屏幕边缘 77 pt。</p></div>
+        <div class="note n3" data-step="3"><span class="tag ok">已修复</span><b>修改了 PermitView.swift</b><p>然后截图确认。你回来看到的是修复，而不是 bug 报告。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works with -->
+  <section class="logos">
+    <p class="eyebrow center">兼容你已经在用的工具</p>
+    <div class="marquee"><div class="track">
+      <span><img src="/logos/claude.svg" alt="">Claude Code</span>
+      <span><img src="/logos/openai.svg" alt="">Codex</span>
+      <span><img src="/logos/xcode.svg" alt="">Xcode</span>
+      <span><img src="/logos/swift.svg" alt="">Swift</span>
+      <span><img src="/logos/react.svg" alt="">React</span>
+      <span><img src="/logos/nextjs.svg" alt="">Next.js</span>
+      <span><img src="/logos/vitejs.svg" alt="">Vite</span>
+      <span><img src="/logos/nodejs.svg" alt="">Node</span>
+      <span><img src="/logos/git.svg" alt="">Git</span>
+      <span><img src="/logos/github.svg" alt="">GitHub</span>
+      <span><img src="/logos/figma.svg" alt="">Figma</span>
+      <span><img src="/logos/linear.svg" alt="">Linear</span>
+      <span><img src="/logos/supabase.svg" alt="">Supabase</span>
+      <span><img src="/logos/sentry.svg" alt="">Sentry</span>
+    </div></div>
+  </section>
+
+  <!-- Statement: fills in as you read it. -->
+  <section class="statement">
+    <p data-fill>现在，是你在运行应用、查看、截图，再解释哪里坏了。Vibex 把这个循环交给 Claude，只在需要你点头时才叫你。</p>
+  </section>
+
+  <!-- Why: the same agent, with a workspace around it. -->
+  <section id="why" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>为什么不只用终端？</span></div>
+    <div class="head">
+      <h2>还是那个 Claude Code，现在它看得见了。</h2>
+      <p>Vibex 运行的是真正的 Claude Code，带着你的 CLAUDE.md、技能、hooks 和 MCP 服务器。改变的是它周围的一切：智能体能自己检查什么，以及你需要盯着的有多少。</p>
+    </div>
+    <div class="versus" role="table" aria-label="终端中的 Claude Code 与 Vibex 中的 Claude Code 对比">
+      <div class="vs-row vs-head" role="row"><span role="columnheader"></span><span role="columnheader">终端中的 Claude Code</span><span role="columnheader">Vibex 中的 Claude Code</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">查看应用</b><span role="cell">你来运行、截图，再描述哪里出了问题。</span><span role="cell">它自己构建、启动，并按元素名称读取实时模拟器。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">Web 应用</b><span role="cell">你粘贴控制台报错和失败的请求。</span><span role="cell">它自己点遍你的开发服务器，读取控制台和网络请求。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">屏幕尺寸</b><span role="cell">一次一个模拟器，前提是你记得去看。</span><span role="cell">小屏手机、大屏手机和 iPad 并排显示，一张截图看全。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">测试</b><span role="cell">每次改动后，你手动把主流程点一遍。</span><span role="cell">它编写测试流程，在所有设备上同时运行，并解释每个失败。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">设计</b><span role="cell">想法直接变成代码，一个错误的想法要花掉一天。</span><span role="cell">它先在画布上设计每个屏幕，再原样构建出来。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">审阅</b><span role="cell">在分页器里看 <code>git diff</code>，或者换个应用。</span><span role="cell">在运行中的应用旁并排查看差异，就地暂存、提交和推送。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">需要你时</b><span role="cell">它在你没看的标签页里默默等着。</span><span role="cell">标签页上的圆点、菜单栏里的计数，再加一条通知。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">长时间会话</b><span role="cell">Mac 跑到一半就睡着了。</span><span role="cell">保持唤醒恰好在 Claude 工作期间让 Mac 保持清醒。</span></div>
+      <div class="vs-row" role="row"><b role="rowheader">用量上限</b><span role="cell">撞上了你才知道。</span><span role="cell">Claude Code 和 Codex 的会话与套餐用量，到 80% 时提醒你。</span></div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>功能</span></div>
+    <div class="head">
+      <h2>它会检查自己的工作</h2>
+      <p>原本要你亲自检查的一切，Claude 都有眼睛去看、有手去做。</p>
+    </div>
+    <div class="grid three">
+      <article class="cell">
+        <h3><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M6.5 10.2l2.3 2.3 4.7-5"/></svg>闭环</h3>
+        <p>构建、启动、查看真实屏幕，修好不对的地方，然后再看一遍。</p>
+        <div class="win"><div class="win-top"><i></i><i></i><i></i></div><pre class="code">
+<span class="u">› 运行 Trails，检查许可证页面</span>
+
+<span class="d">●</span> vibex_run <span class="m">→ 已启动 Trails</span>
+<span class="d">●</span> simulator_find <span class="s">"Pay $48"</span>
+  <span class="r">→ 超出屏幕 77 pt</span>
+<span class="d">●</span> Edit <span class="s">PermitView.swift</span>
+<span class="d">●</span> simulator_screenshot <span class="g">→ 放得下</span>
+
+<span class="wrap">已修复：支付按钮现在在所有手机上都能完整显示，已在 iPhone SE 上确认。</span></pre></div>
+      </article>
+      <article class="cell">
+        <h3><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><path d="M8.5 14.5h3"/></svg>按名称读取屏幕</h3>
+        <p>每个按钮和标签都带着名称和位置返回，就像测试人员看到的一样。不用去猜像素。</p>
+        <div class="win"><div class="win-top"><i></i><i></i><i></i></div><pre class="code">
+<span class="c"># simulator_describe</span>
+<span class="k">Application</span> <span class="s">"Trails"</span>
+  <span class="k">Button</span> <span class="s">"Cancel"</span>
+  <span class="k">Heading</span> <span class="s">"Book a Permit"</span>
+  <span class="k">Button</span> <span class="s">"Date, Sat, Nov 7"</span>
+  <span class="k">Button</span> <span class="s">"Entry, Sunrise"</span>
+  <span class="k">Stepper</span> <span class="s">"Hikers, 2"</span>
+  <span class="k">StaticText</span> <span class="s">"Total, $48"</span>
+  <span class="k">Button</span> <span class="s">"Pay $48"</span>
+    <span class="r">frame 16, 770, 470×50 · 超出边缘</span>
+
+<span class="c"># simulator_tap_element</span>
+<span class="k">tap</span> <span class="s">"Hikers"</span> <span class="m">increment</span> <span class="g">✓</span></pre></div>
+      </article>
+      <article class="cell">
+        <h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6l4 4-4 4M10 14.5h6"/></svg>开源，一行安装</h3>
+        <p>MIT 许可，原生 Swift。一条命令完成安装，并链接 <code>vibex</code> 命令。</p>
+        <div class="win"><div class="win-top"><i></i><i></i><i></i></div><pre class="code">
+<span class="m">~</span> % curl -fsSL https://vibex.cc/install.sh | sh
+<span class="g">==></span> Looking up the release
+<span class="g">==></span> Downloading Vibex 2.9.0
+<span class="g">==></span> Checksum verified
+<span class="g">==></span> Installing to /Applications
+<span class="g">==></span> Linked the vibex command
+<span class="g">==></span> Vibex 2.9.0 is installed.
+<span class="m">~</span> % vibex .
+<span class="cursor"></span></pre></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Surfaces -->
+  <section id="surfaces" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>界面</span></div>
+    <div class="head">
+      <h2>一个窗口，全部实时</h2>
+      <p>模拟器、浏览器、差异和你的服务器都在 Claude 旁边，而且 Claude 可以操控每一个。</p>
+    </div>
+    <div class="grid three list">
+      <article class="cell">
+        <div class="shot device"><div class="mini-phone"><div class="screen-host" data-ios="detail"></div></div></div>
+        <h3>模拟器</h3>
+        <p>实时的 iPhone 或 iPad 就在你的窗口里，不会被挡在后面。触摸、输入、按按钮，或者交给 Claude。</p>
+      </article>
+      <article class="cell">
+        <div class="shot browser">
+          <div class="addr"><span>localhost:5173</span>/permits/42</div>
+          <div class="console">
+            <div><span class="m">›</span> browser_click <span class="s">"Refund this permit"</span></div>
+            <div class="m">POST /api/refund 200 · 41 ms</div>
+            <div><span class="m">›</span> browser_console</div>
+            <div class="g">0 errors, 0 warnings</div>
+          </div>
+        </div>
+        <h3>浏览器</h3>
+        <p>你的开发服务器就在 Claude 旁边的标签页里。它会点遍页面、读取控制台，你再也不用粘贴堆栈信息。</p>
+      </article>
+      <article class="cell">
+        <div class="shot diff"><img src="/assets/shots/diff.jpg" alt="PermitView.swift 的并排差异" loading="lazy"></div>
+        <h3>审阅</h3>
+        <p>每处改动都以并排差异显示在运行中的应用旁边。在同一窗口里暂存、提交和推送。</p>
+      </article>
+      <article class="cell">
+        <div class="shot devices" aria-hidden="true">
+          <div class="mini-phone se"><div class="screen-host" data-ios="pay-bug"></div></div>
+          <div class="mini-phone"><div class="screen-host" data-ios="pay"></div></div>
+          <div class="mini-phone pro"><div class="screen-host" data-ios="pay"></div></div>
+        </div>
+        <h3>设备</h3>
+        <p>小屏手机、大屏手机和 iPad 并排，每台都是实时的。“在全部设备上运行”会把最新构建装到每一台上。</p>
+      </article>
+      <article class="cell">
+        <div class="shot compare" aria-hidden="true">
+          <div class="mini-phone"><div class="screen-host" data-ios="pay-bug"></div><div class="after"><div class="screen-host" data-ios="pay"></div></div><i class="divider"></i></div>
+          <span class="lbl l">之前</span><span class="lbl r">之后</span>
+        </div>
+        <h3>前后对比</h3>
+        <p>每次启动都会保留一张截图。在两张之间拖动分隔线，并把这一对复制到你的拉取请求里。</p>
+      </article>
+      <article class="cell">
+        <div class="shot servers" aria-hidden="true">
+          <div class="srv"><i class="on"></i><b>Production API</b><small>deploy@203.0.113.10</small></div>
+          <div class="srv"><i class="on"></i><b>Staging</b><small>ubuntu@staging.trails.dev</small></div>
+          <div class="srv"><i></i><b>Build box</b><small>ci@10.0.0.42 · :2222</small></div>
+          <div class="touch"><svg viewBox="0 0 24 24"><path d="M12 3.5a7.5 7.5 0 0 0-7.5 7.5v2M19.5 11A7.5 7.5 0 0 0 16 4.6M12 7a4 4 0 0 0-4 4v3.5c0 2 .6 3.8 1.6 5.3M16 11a4 4 0 0 0-1.4-3M12 11v4c0 2.3 1 4.3 2.4 5.8M19.5 13.5v1a10 10 0 0 1-1 4.4"/></svg>用 Touch ID 连接</div>
+        </div>
+        <h3>服务器</h3>
+        <p>你的 SSH 服务器，在终端标签页里一键连接。密码保存在钥匙串中，受 Touch ID 保护，Claude 无法读取。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- QA -->
+  <section id="qa" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>Vibex QA</span></div>
+    <div class="head">
+      <h2>像用户一样测试</h2>
+      <p>Claude 为你的应用编写测试流程，在所有模拟器上同时运行，并用出错步骤的截图解释每个失败。经你同意，它还会修改代码。</p>
+    </div>
+    <div class="showcase qa">
+      <div class="win"><div class="win-top"><i></i><i></i><i></i><span>vibex-qa/flows/book-permit.yaml</span></div><pre class="code">
+<span class="k">appId</span>: <span class="s">com.trails.app</span>
+---
+- <span class="k">launchApp</span>
+- <span class="k">tapOn</span>: <span class="s">"Eagle Ridge"</span>
+- <span class="k">tapOn</span>: <span class="s">"Book a Permit"</span>
+- <span class="k">tapOn</span>:
+    <span class="k">id</span>: <span class="s">"Hikers"</span>
+- <span class="k">assertVisible</span>: <span class="s">"Total, $48"</span>
+- <span class="k">tapOn</span>: <span class="s">"Pay $48"</span>
+- <span class="k">assertVisible</span>: <span class="s">"Permit booked"</span></pre></div>
+      <div class="results">
+        <div class="res-head"><b>book-permit</b><span>3 个中通过 2 个</span></div>
+        <div class="res fail"><i></i><b>iPhone SE</b><span>第 6 步失败</span></div>
+        <div class="res"><i></i><b>iPhone 17 Pro</b><span>9.4 秒通过</span></div>
+        <div class="res"><i></i><b>iPad Air</b><span>11.2 秒通过</span></div>
+        <div class="why-fail"><span class="tag">Claude</span><p>在 iPhone SE 上，这个表单比屏幕还高，所以“Pay $48”位于边缘下方 77 pt，无法点按。要不要把按钮固定在底部，让列表滚动？</p><span class="fixit">用 Claude 修复</span></div>
+      </div>
+    </div>
+    <div class="grid three plain">
+      <div class="mini"><h3>仓库里的普通 YAML</h3><p>放在 <code>vibex-qa/flows</code> 中的 Maestro 风格流程，像其他文件一样可读、可审阅。</p></div>
+      <div class="mini"><h3>所有设备同时运行</h3><p>一次运行覆盖整个设备网格，只在小屏手机上出现的 bug 也会现形。</p></div>
+      <div class="mini"><h3>先解释，再修复</h3><p>每个失败都附带步骤、截图和原因。它还会自己探索应用，找出你没写测试的 bug。</p></div>
+    </div>
+  </section>
+
+  <!-- Design -->
+  <section id="design" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>Vibex Design</span></div>
+    <div class="head">
+      <h2>先看见，再构建</h2>
+      <p>描述一个应用。Claude 会在画布上设计每个屏幕，以 JSON 形式存进你的仓库，然后原样构建出来。</p>
+    </div>
+    <div class="showcase">
+      <div class="win wide"><div class="win-top"><i></i><i></i><i></i><span>trails · Design</span></div>
+        <div class="canvas" role="img" aria-label="一张设计画布，三个 Trails 屏幕并排">
+          <div class="canvas-bar"><b>Trails</b><span>3 个屏幕</span><em>实现这个设计</em></div>
+          <div class="boards">
+            <figure><figcaption>Hikes</figcaption><div class="mini-phone"><div class="screen-host" data-ios="home"></div></div></figure>
+            <figure><figcaption>Eagle Ridge</figcaption><div class="mini-phone"><div class="screen-host" data-ios="detail"></div></div></figure>
+            <figure><figcaption>Book a Permit</figcaption><div class="mini-phone"><div class="screen-host" data-ios="pay"></div></div></figure>
+          </div>
+        </div></div>
+    </div>
+    <div class="grid three plain">
+      <div class="mini"><h3>先做 UI 套件</h3><p>设计变量、组件和变体先于任何屏幕。改动套件，所有屏幕随之更新。</p></div>
+      <div class="mini"><h3>像 Figma 一样编辑</h3><p>点击任意元素即可修改，或者用一句话描述改动。错误的想法只花一条消息，而不是一周的代码。</p></div>
+      <div class="mini"><h3>实现这个设计</h3><p>一个按钮，把完成的设计交给 Claude Code 去构建。</p></div>
+    </div>
+  </section>
+
+  <!-- Everything else -->
+  <section id="more" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>还有更多</span></div>
+    <div class="head">
+      <h2>为长时间的智能体会话而生</h2>
+      <p>这些小细节让你在被需要之前，都不必守在旁边。</p>
+    </div>
+    <div class="grid three list">
+      <div class="mini"><h3>批准请求会找到你</h3><p>当 Claude 需要你点头，它的标签页会出现圆点、菜单栏显示计数，并发出通知。点一下，它就继续干活。</p></div>
+      <div class="mini"><h3>保持唤醒</h3><p>让 Mac 保持唤醒一小时、直到下午 6 点，或只在 Claude Code 工作时。在设置或菜单栏中开启，无需额外应用。</p></div>
+      <div class="mini"><h3>用量</h3><p>Claude Code 和 Codex 的会话与套餐上限，用完之前提醒你。数据读取自你 Mac 上的日志。</p></div>
+      <div class="mini"><h3>一个运行按钮</h3><p>iOS 和 Mac 应用、Web 开发服务器，以及 Swift、Rust 或 Go 项目。Vibex 自己判断怎么运行，Claude 也能。</p></div>
+      <div class="mini"><h3>技能与 MCP</h3><p>在 Vibex 里浏览并安装技能和 MCP 服务器，可装到一个项目或全部项目，还能看到哪些需要你处理。</p></div>
+      <div class="mini"><h3>命令面板</h3><p><code>⇧⌘P</code> 可以找到任何命令、项目、标签页或设备。输入 <code>$</code> 运行 shell 命令。</p></div>
+      <div class="mini"><h3>任何智能体</h3><p>终端可以运行 Codex、Gemini CLI 或 Aider，Vibex 的工具是任何客户端都能用的标准 MCP 服务器。</p></div>
+      <div class="mini"><h3>浅色与深色</h3><p>白天是纸，夜里是墨，或者跟随你的 Mac。终端也随之切换。</p></div>
+      <div class="mini"><h3>你的语言</h3><p>English、Русский、Oʻzbekcha、Español 和 简体中文。跟随你的 Mac，而 Claude 会用你写给它的语言回答。</p></div>
+    </div>
+  </section>
+
+  <!-- Open source -->
+  <section class="block">
+    <div class="bar"><i></i><i></i><i></i><span>开源</span></div>
+    <div class="grid two">
+      <div class="cell free">
+        <div class="price">$0</div>
+        <h2>免费，而且不只是现在。</h2>
+        <p>MIT 许可，公开开发。读每一行代码，fork 它，发布你自己的版本。你只需为已在使用的 AI 工具付费。</p>
+        <ul class="ticks"><li>无需账号、无订阅、无试用期</li><li>不追踪。用量数据只留在你的 Mac 上</li><li>可在工作中使用、修改、保留</li></ul>
+        <a class="btn ghost" href="https://github.com/uwussimo/vibex">在 GitHub 上点星</a>
+      </div>
+      <div class="cell honest">
+        <h3>安装之前</h3>
+        <ul>
+          <li>仅限 Mac，需 macOS 26。</li>
+          <li>模拟器需要带 iOS 运行时的 Xcode 26。</li>
+          <li>Claude Code 会帮你装好，但套餐需要你自己的。</li>
+          <li>Vibex 尚未经过公证。安装命令会处理好这一点；使用 DMG 时，macOS 会请你允许一次。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="block">
+    <div class="bar"><i></i><i></i><i></i><span>FAQ</span></div>
+    <div class="head"><h2>常见问题</h2></div>
+    <div class="faq">
+      <details><summary>它和终端里的 Claude Code 有什么不同？</summary><p>它就是终端里的 Claude Code，外加一个它能使用的工作区。Vibex 给智能体提供模拟器、浏览器、多设备测试和设计画布，给你在同一窗口里提供差异、批准、用量和服务器。Claude Code 本身没有任何改变。</p></details>
+      <details><summary>真的免费吗？</summary><p>是的。它以 MIT 许可开源，没有付费版、没有试用期，也不需要账号。你只需为已在使用的 AI 工具付费，比如 Claude Code。</p></details>
+      <details><summary>我需要改变工作方式吗？</summary><p>不需要。这就是真正的 Claude Code，所以你的 CLAUDE.md、技能、hooks 和 MCP 服务器照常工作。仓库保持原样，完整的终端随时一个标签页就到。</p></details>
+      <details><summary>我需要准备什么？</summary><p>一台 macOS 26 的 Mac，以及 Claude Code。只有使用模拟器时才需要带 iOS 模拟器运行时的 Xcode 26。“开始使用”会逐项检查，并安装它能安装的部分。</p></details>
+      <details><summary>第一次打开时会发生什么？</summary><p>设置会打开到“开始使用”。一个按钮即可安装 Claude Code、Vibex 技能、批准提醒和 <code>vibex</code> 命令，并请求通知权限。只有完全磁盘访问权限和 Xcode 需要你操作一次。然后打开一个文件夹：Claude Code 已经在它的终端里运行了。</p></details>
+      <details><summary>支持 Codex 吗？</summary><p>支持。终端可以运行任何智能体命令行工具，Vibex 会把它的 MCP 服务器和技能同时注册到 Codex 和 Claude Code。用量页也会读取 Codex 的上限。</p></details>
+      <details><summary>它能运行什么？</summary><p>来自 Xcode 或 XcodeGen 的 iOS 和 macOS 应用、带开发服务器的 Web 应用（npm、pnpm、yarn 或 bun），以及 Swift、Rust 和 Go 命令行项目。其他的照常在终端里运行。</p></details>
+      <details><summary>Vibex 支持我的语言吗？</summary><p>Vibex 支持英语、俄语、乌兹别克语、西班牙语和简体中文。它跟随你 Mac 的语言，如果不在其中就使用英语；你也可以在“设置” › “通用”中更改。</p></details>
+      <details><summary>我的代码会被发送到别处吗？</summary><p>Vibex 本身不会把你的代码发到任何地方。Claude Code 照常与 Anthropic 通信，用量数据来自本地日志。Vibex 会联系 GitHub 检查更新，在你浏览时联系 skills.sh 和 MCP 注册表。</p></details>
+      <details><summary>它怎么更新？</summary><p>Vibex 会在后台检查 GitHub 上的新版本，并在自己的窗口里提供更新；你也可以再运行一次安装命令。</p></details>
+    </div>
+  </section>
+
+  <!-- Final call -->
+  <section class="final">
+    <div class="sky small">
+      <img src="/icon.png" alt="" width="72" height="72" loading="lazy">
+      <h2>别再做智能体的眼睛了。</h2>
+      <p>粘贴一行命令。一分钟后，Claude 就能看见自己构建的东西。</p>
+      <div class="actions">
+        <button class="cmd light" type="button" data-copy="curl -fsSL https://vibex.cc/install.sh | sh"><span class="prompt">$</span><code>curl -fsSL https://vibex.cc/install.sh | sh</code><span class="copied" aria-live="polite">复制</span></button>
+      </div>
+      <p class="fine">或者<a href="https://github.com/uwussimo/vibex/releases/latest">下载 DMG</a>。</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-brand"><img src="/icon.png" alt="" width="22" height="22">Vibex<p>Mac 上的智能体开发工作区。MIT 许可。</p></div>
+    <div><h4>产品</h4><a href="#why">为什么选 Vibex</a><a href="#features">功能</a><a href="#qa">Vibex QA</a><a href="#design">Vibex Design</a><a href="https://github.com/uwussimo/vibex/releases/latest">下载</a></div>
+    <div><h4>项目</h4><a href="https://github.com/uwussimo/vibex">GitHub</a><a href="https://github.com/uwussimo/vibex/releases">版本发布</a><a href="https://github.com/uwussimo/vibex/issues">问题反馈</a><a href="/install.sh">install.sh</a></div>
+    <div class="foot-lang"><h4>语言</h4><a href="/" hreflang="en" lang="en" data-lang="en">English</a><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a><a href="/uz/" hreflang="uz" lang="uz" data-lang="uz">Oʻzbekcha</a><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="page">简体中文</a></div>
+  </footer>
+</div>
+<template id="ios-screens">
+<section class="ios" data-name="home"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <h1 class="lt">Hikes</h1>
+  <div class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>Search trails</div>
+  <p class="sec">Near Moab</p>
+  <div class="group">
+    <div class="row"><div><b>Eagle Ridge</b><small>6.8 mi · 1,940 ft · Hard</small></div><span class=v>22 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Aspen Hollow</b><small>3.2 mi · 480 ft · Easy</small></div><span class=v>38 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Fisher Towers</b><small>4.4 mi · 670 ft · Moderate</small></div><span class=v>41 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Corona Arch</b><small>2.4 mi · 440 ft · Easy</small></div><span class=v>27 min</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+  </div>
+  <p class="sec">Saved</p>
+  <div class="group">
+    <div class="row"><div><b>Delicate Arch</b><small>3.0 mi · 610 ft · Moderate</small></div><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Grandstaff Canyon</b><small>5.1 mi · 380 ft · Easy</small></div><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+  </div>
+  <nav class="tabs"><span class="on"><svg viewBox="0 0 24 24"><path d="M3 19 9 7l4 7 2-3 6 8z"/></svg>Hikes</span><span><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>Permits</span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.4 7.5-5.4s6.2 1.8 7.5 5.4"/></svg>Profile</span></nav>
+</section>
+<section class="ios" data-name="detail"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <div class="navbar"><span class="back"><svg viewBox="0 0 10 17"><path d="M8.5 1.5 1.5 8.5l7 7"/></svg>Hikes</span></div>
+  <h1 class="lt">Eagle Ridge</h1>
+  <p class="lead">Moab, Utah · Out and back</p>
+  <div class="group stats"><div><small>Distance</small><b>6.8 mi</b></div><div><small>Elevation</small><b>1,940 ft</b></div><div><small>Difficulty</small><b>Hard</b></div></div>
+  <p class="sec">About</p>
+  <div class="group text"><p>A steady climb through juniper to an open ridgeline above the Colorado River. Little shade after the first mile; start at sunrise in summer.</p></div>
+  <p class="sec">Permit</p>
+  <div class="group">
+    <div class="row"><div><b>Required May to October</b><small>$18 per hiker</small></div><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+  </div>
+  <div class="cta"><span class="pay">Book a Permit</span></div>
+</section>
+<section class="ios sheet bug" data-name="pay-bug"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <div class="navbar sheetbar"><span class="link">Cancel</span><b>Book a Permit</b><span></span></div>
+  <div class="group" style="margin-top:14px">
+    <div class="row"><div><b>Date</b></div><span class="v">Sat, Nov 7</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Entry</b></div><span class="v">Sunrise, 6:00 AM</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Hikers</b><small>$18 per hiker</small></div><span class="stepper"><i>−</i><em>2</em><i>+</i></span></div>
+  </div>
+  <div class="group">
+    <div class="row line"><span>Permit, 2 × $18</span><span>$36</span></div>
+    <div class="row line"><span>Conservation fee</span><span>$8</span></div>
+    <div class="row line"><span>Booking fee</span><span>$4</span></div>
+    <div class="row line total"><span>Total</span><span>$48</span></div>
+  </div>
+  <p class="foot-note">Free cancellation until Nov 5. Your permit goes to the Trails app and your email.</p>
+  <div class="cta"><span class="pay">Pay $48</span></div>
+</section>
+<section class="ios sheet" data-name="pay"><div class="sb"><span>9:41</span><i class="island"></i><span class="sb-r"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.2" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2"/><rect x="23.5" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+  <div class="navbar sheetbar"><span class="link">Cancel</span><b>Book a Permit</b><span></span></div>
+  <div class="group" style="margin-top:14px">
+    <div class="row"><div><b>Date</b></div><span class="v">Sat, Nov 7</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Entry</b></div><span class="v">Sunrise, 6:00 AM</span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></div>
+    <div class="row"><div><b>Hikers</b><small>$18 per hiker</small></div><span class="stepper"><i>−</i><em>2</em><i>+</i></span></div>
+  </div>
+  <div class="group">
+    <div class="row line"><span>Permit, 2 × $18</span><span>$36</span></div>
+    <div class="row line"><span>Conservation fee</span><span>$8</span></div>
+    <div class="row line"><span>Booking fee</span><span>$4</span></div>
+    <div class="row line total"><span>Total</span><span>$48</span></div>
+  </div>
+  <p class="foot-note">Free cancellation until Nov 5. Your permit goes to the Trails app and your email.</p>
+  <div class="cta"><span class="pay">Pay $48</span></div>
+</section>
+</template>
+</body>
+</html>

@@ -76,13 +76,19 @@ let words = [];
 if (statement) {
   const text = statement.textContent.trim();
   statement.textContent = '';
-  words = text.split(/\s+/).map((word, i, all) => {
+  // Words by the page's own rules, so Chinese fills in word by word too.
+  const parts = 'Segmenter' in Intl
+    ? [...new Intl.Segmenter(document.documentElement.lang, { granularity: 'word' }).segment(text)].map((s) => s.segment)
+    : text.split(/(\s+)/);
+  for (const part of parts) {
+    if (!part.trim()) { statement.append(part); continue; }
+    if (words.length && !/[\p{L}\p{N}]/u.test(part)) { words[words.length - 1].textContent += part; continue; }
     const span = document.createElement('span');
     span.className = 'w';
-    span.textContent = word + (i < all.length - 1 ? ' ' : '');
+    span.textContent = part;
     statement.append(span);
-    return span;
-  });
+    words.push(span);
+  }
   if (reduceMotion) words.forEach((w) => w.classList.add('on'));
 }
 function fill() {
@@ -115,19 +121,29 @@ if (track && !reduceMotion) {
 
 /* ---------- Copy ---------- */
 
-document.querySelectorAll('[data-copy]').forEach((button) => {
+const labels = document.body.dataset;
+document.querySelectorAll('button[data-copy]').forEach((button) => {
   const label = button.querySelector('.copied');
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(button.dataset.copy);
       button.classList.add('done');
-      label.textContent = 'Copied';
+      label.textContent = labels.copied;
     } catch {
-      label.textContent = 'Select and copy';
+      label.textContent = labels.select;
     }
-    setTimeout(() => { button.classList.remove('done'); label.textContent = 'Copy'; }, 1800);
+    setTimeout(() => { button.classList.remove('done'); label.textContent = labels.copy; }, 1800);
   });
 });
+
+/* ---------- Language: a choice from the menu is remembered, so the English page stops redirecting ---------- */
+
+document.querySelectorAll('[data-lang]').forEach((link) => {
+  link.addEventListener('click', () => { try { localStorage.setItem('vibex-lang', link.dataset.lang); } catch {} });
+});
+const menu = document.querySelector('.nav .lang');
+addEventListener('click', (event) => { if (menu?.open && !menu.contains(event.target)) menu.open = false; });
+addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
 /* ---------- Stars ---------- */
 

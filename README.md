@@ -5,21 +5,20 @@
 <h1 align="center">Vibex</h1>
 
 <p align="center">
-  A native macOS workstation for building while watching:<br>
-  <b>terminal · embedded iOS Simulator · side browser</b> in one window, driven by Claude Code over MCP.
+  The agentic development workspace for Mac:<br>
+  <b>Claude Code · a live iOS Simulator · a browser · Git · your servers</b> in one window, with 57 MCP tools so the agent can see, tap and test what it builds.
 </p>
 
-<p align="center"><a href="https://vibex.cc/">vibex.cc</a> · free and open source under the <a href="LICENSE">MIT license</a></p>
+<p align="center"><a href="https://vibex.cc/">vibex.cc</a> (English, Русский, Oʻzbekcha, Español, 简体中文) · free and open source under the <a href="LICENSE">MIT license</a></p>
 
-Laid out like VS Code: an activity bar on the far left (Terminal, Simulator and Browser; then Source Control and
-Skills; AI Usage and Setup at the bottom), a sidebar, the terminal as the main column, and one tabbed editor area on
+Laid out like VS Code: an activity bar on the far left (Terminal, Simulator and Browser; Design and QA; Files and Git;
+Skills, MCP and Servers; Usage and Settings at the bottom), a sidebar, the terminal as the main column, and one tabbed editor area on
 the right. Closing a column's last tab closes the column; its activity bar button brings it back. Run lives in the
 title bar.
 
 - **Terminal**: real PTY terminals with tabs (SwiftTerm, Metal renderer), running your own login shell. Run Claude Code here.
 - **Simulator**: the iOS Simulator rendered inside Vibex from CoreSimulator's framebuffer, with touch, keyboard and buttons. No Simulator.app window. Its editor tab appears when a device boots (from the header, Run or MCP) or from the activity bar.
 - **Browser**: WebKit tabs in the editor area. Netflix plays here; your localhost previews open in their own tabs.
-- **Claude** (⌃⇧C for a new chat): Claude Code as a native tab, no terminal needed. Replies render as Markdown, each tool call is a card you can open (screenshots show inline), and approvals, questions and plans are buttons. Attach images and files by dropping, pasting a screenshot or the + button. When Claude needs you, the Claude button shows a count, the menu bar lists it, and a notification jumps you there. Pick the model and how often it asks, stop a turn with Esc, and type `/` for commands. It is the real Claude Code, so your CLAUDE.md, skills, hooks and MCP servers all apply, and chats come back when you reopen the project.
 - **Explorer** (⇧⌘E): the project's files as a tree, like VS Code's, kept current as Claude adds and deletes files, with git-ignored ones dimmed. A click opens a file in a preview tab (the next click replaces it), a double click keeps it open. Code shows with line numbers, syntax highlighting and ⌘F, Markdown reads as a formatted page (with a Source view), images preview, and an open file reloads when it changes on disk.
 - **Source Control**: changed files in the sidebar (⌃⇧G); a file's diff opens as an editor tab, side by side or inline, with syntax highlighting.
 - **Skills**: the Claude Code skills loaded for this project and globally (⌃⇧K). Click one to read its SKILL.md as a formatted page, with its other files (scripts, references) a click away. Remove one (Undo puts it back) or browse skills.sh, preview any skill's SKILL.md before installing, and install with Project install or Global install, in the same layout `npx skills` uses.
