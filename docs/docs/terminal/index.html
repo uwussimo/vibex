@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal and Claude Code · Vibex docs</title>
+<meta name="description" content="Real terminals, with Claude Code already running.">
+<link rel="canonical" href="https://vibex.cc/docs/terminal/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibex.cc/docs/terminal/">
+<meta property="og:title" content="Terminal and Claude Code · Vibex docs">
+<meta property="og:description" content="Real terminals, with Claude Code already running.">
+<meta property="og:image" content="https://vibex.cc/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<script>(()=>{let t;try{t=localStorage.getItem('vibex-theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-Blb_VBvP.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BYC7FgL2.css">
+</head>
+<body>
+<div id="app"><link rel="preload" as="image" href="/icon.png"/><a class="skip-link" href="#main">Skip to content</a><header class="site-nav"><div class="wrap site-nav-inner"><div class="site-nav-left"><a class="brand" href="/" aria-label="Vibex"><img src="/icon.png" alt="" width="24" height="24"/><span class="brand-word">Vibex</span></a><nav class="site-nav-menu" aria-label="Main"><a class="nav-pill" href="/#features">Features</a><a class="nav-pill hide-md" href="/#why">Why Vibex</a><a class="nav-pill hide-md" href="/#design">Design</a><a class="nav-pill" href="/docs/" aria-current="page">Docs</a><a class="nav-pill" href="/changelog/">Changelog</a></nav></div><div class="site-nav-right"><div class="lang" data-lang-menu="true"><button type="button" class="icon-btn-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M1.5 8h13M8 1.5c1.8 1.8 2.6 4 2.6 6.5S9.8 12.7 8 14.5C6.2 12.7 5.4 10.5 5.4 8S6.2 3.3 8 1.5Z"></path></svg><span>EN</span></button><div class="lang-menu" role="menu"><a role="menuitem" href="/" hrefLang="en" lang="en" data-lang="en" aria-current="true">English<small>EN</small></a><a role="menuitem" href="/ru/" hrefLang="ru" lang="ru" data-lang="ru">Русский<small>RU</small></a><a role="menuitem" href="/uz/" hrefLang="uz" lang="uz" data-lang="uz">Oʻzbekcha<small>UZ</small></a><a role="menuitem" href="/es/" hrefLang="es" lang="es" data-lang="es">Español<small>ES</small></a><a role="menuitem" href="/zh/" hrefLang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文<small>中文</small></a></div></div><button type="button" class="icon-btn-pill square theme-toggle" data-theme-toggle="true" aria-label="Light or dark"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"></path></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"></path></svg></button><a class="icon-btn-pill square" href="https://github.com/uwussimo/vibex" aria-label="Star Vibex on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a><a class="btn btn-primary btn-sm" href="/#download"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3.1ZM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9Z"></path></svg><span class="nav-download-label">Download</span></a></div></div></header><main id="main" class="wrap docs"><div><button type="button" class="icon-btn-pill docs-nav-toggle" data-docs-toggle="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"></path></svg>Workspace</button><nav class="docs-side" aria-label="Docs"><div><h5>Getting started</h5><a href="/docs/">Introduction</a><a href="/docs/install/">Install</a><a href="/docs/get-started/">Get Started</a><a href="/docs/projects/">Projects and the vibex command</a><a href="/docs/the-loop/">The loop</a></div><div><h5>Workspace</h5><a href="/docs/qa/">QA</a><a href="/docs/terminal/" aria-current="page">Terminal and Claude Code</a><a href="/docs/simulator/">Simulator</a><a href="/docs/devices/">Devices</a><a href="/docs/browser/">Browser</a><a href="/docs/run/">Run</a><a href="/docs/design/">Design</a><a href="/docs/source-control/">Source control and files</a><a href="/docs/servers/">Servers</a></div><div><h5>Agents</h5><a href="/docs/mcp/">MCP server</a><a href="/docs/skills/">Skills and MCP servers</a><a href="/docs/usage/">Usage</a><a href="/docs/keep-awake/">Keep Awake</a><a href="/docs/mcp-tools/">MCP tools reference</a></div><div><h5>Reference</h5><a href="/docs/shortcuts/">Keyboard shortcuts</a><a href="/docs/settings/">Settings and languages</a><a href="/docs/faq/">FAQ and troubleshooting</a></div></nav></div><article class="docs-main"><span class="crumb">Workspace</span><h1>Terminal and Claude Code</h1><p class="lede">Real terminals, with Claude Code already running.</p><div class="prose" data-copy-label="Copy" data-copied-label="Copied"><p>The terminal is the main column. Its tabs are real PTY terminals running your own login shell, drawn on the GPU. Claude Code, Codex, Gemini CLI, Aider and anything else that runs in a terminal runs here unchanged.</p>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>⌘T</code> / <code>⌘W</code></td>
+<td>New / close tab</td>
+</tr>
+<tr>
+<td><code>⇧⌘[</code> / <code>⇧⌘]</code></td>
+<td>Previous / next tab</td>
+</tr>
+<tr>
+<td><code>⌘K</code></td>
+<td>Clear</td>
+</tr>
+<tr>
+<td><code>⌘1</code></td>
+<td>Focus the terminal</td>
+</tr>
+</tbody></table>
+<p>Sessions in Vibex&#39;s terminal get <code>TERM_PROGRAM=Vibex</code>, <code>VIBEX_PROJECT</code>, <code>VIBEX_MCP_URL</code> and <code>VIBEX_MCP_TOKEN</code>, so scripts and agents can tell they&#39;re inside Vibex.</p>
+<h2 id="when-claude-needs-you">When Claude needs you</h2>
+<p>When Claude Code in any tab is waiting for your approval or an answer:</p>
+<ul>
+<li>the tab gets an orange dot,</li>
+<li>the Terminal button shows a count,</li>
+<li>the menu bar bolt gets a dot and a <strong>Waiting for You</strong> list,</li>
+<li>and a notification goes out if you aren&#39;t looking.</li>
+</ul>
+<p>Clicking any of them takes you to that tab. This needs <strong>Approval alerts</strong> from <a href="/docs/get-started/">Get Started</a>.</p>
+<h2 id="commands-the-user-can-watch">Commands the user can watch</h2>
+<p>When Claude starts a dev server or a watcher, it uses <code>terminal_run</code>, which opens a new tab and types the command where you can see and stop it, instead of hiding it in its own background shell.</p>
+<h2 id="layouts">Layouts</h2>
+<table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Layout</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>⇧⌘B</code></td>
+<td><strong>Build</strong>: wide terminal, editor area as wide as the simulator needs</td>
+</tr>
+<tr>
+<td><code>⌥⌘W</code></td>
+<td><strong>Watch</strong>: wide editor area on the browser</td>
+</tr>
+<tr>
+<td><code>⇧⌘0</code></td>
+<td><strong>Balanced</strong>: back to your own divider</td>
+</tr>
+</tbody></table>
+<p>Claude can switch them with <code>vibex_layout</code>.</p>
+</div><div class="pager"><a href="/docs/qa/"><small>← Previous</small>QA</a><a class="next" href="/docs/simulator/"><small>Next →</small>Simulator</a></div></article><aside class="docs-toc"><h5>On this page</h5><a href="#when-claude-needs-you">When Claude needs you</a><a href="#commands-the-user-can-watch">Commands the user can watch</a><a href="#layouts">Layouts</a></aside></main><footer class="wrap footer"><div class="footer-top"><div class="footer-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="24" height="24"/><span class="brand-word">Vibex</span></a><p>The agentic development workspace for Mac. MIT licensed.</p></div><div class="footer-cols"><div class="footer-col"><h4>Product</h4><a href="/#features">Features</a><a href="/docs/">Docs</a><a href="/#download">Download</a></div><div class="footer-col"><h4>Project</h4><a href="https://github.com/uwussimo/vibex">GitHub</a><a href="/changelog/">Changelog</a><a href="https://github.com/uwussimo/vibex/issues">Issues</a></div><div class="footer-col"><h4>Language</h4><a href="/" hrefLang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="/ru/" hrefLang="ru" lang="ru" data-lang="ru">Русский</a><a href="/uz/" hrefLang="uz" lang="uz" data-lang="uz">Oʻzbekcha</a><a href="/es/" hrefLang="es" lang="es" data-lang="es">Español</a><a href="/zh/" hrefLang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></div></div></div><div class="footer-bottom">© 2026 Vibex · MIT · Effects from <a href="https://libraries.dev">Libraries.dev</a></div></footer></div>
+</body>
+</html>

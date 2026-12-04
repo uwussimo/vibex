@@ -1,17 +1,17 @@
 #!/bin/sh
-# Builds the AppIcon asset catalog and README icon from docs/icon-art.png.
+# Builds the AppIcon asset catalog and README icon from web/public/icon-art.png.
 set -eu
 cd "$(dirname "$0")/.."
 SET=Vibex/Resources/Assets.xcassets/AppIcon.appiconset
-swift scripts/render-icon.swift docs/icon-art.png docs/icon-1024.png
+swift scripts/render-icon.swift web/public/icon-art.png web/public/icon-1024.png
 mkdir -p "$SET"
 rm -f "$SET"/*.png
 for size in 16 32 128 256 512; do
-  sips -z $size $size docs/icon-1024.png --out "$SET/icon_${size}x${size}.png" >/dev/null
+  sips -z $size $size web/public/icon-1024.png --out "$SET/icon_${size}x${size}.png" >/dev/null
   double=$((size * 2))
-  sips -z $double $double docs/icon-1024.png --out "$SET/icon_${size}x${size}@2x.png" >/dev/null
+  sips -z $double $double web/public/icon-1024.png --out "$SET/icon_${size}x${size}@2x.png" >/dev/null
 done
-sips -z 256 256 docs/icon-1024.png --out docs/icon.png >/dev/null
+sips -z 256 256 web/public/icon-1024.png --out web/public/icon.png >/dev/null
 cat > "$SET/Contents.json" <<'JSON'
 {
   "images" : [

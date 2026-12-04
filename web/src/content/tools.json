@@ -1,0 +1,230 @@
+[
+ {
+  "name": "browser_tabs",
+  "description": "List the side browser's tabs with their numbers, titles and URLs. The selected tab is marked with *."
+ },
+ {
+  "name": "browser_new_tab",
+  "description": "Open a new tab (and select it). Use this instead of navigating the user's tab, which may be playing video."
+ },
+ {
+  "name": "browser_close_tab",
+  "description": "Close a tab."
+ },
+ {
+  "name": "browser_select_tab",
+  "description": "Bring a tab to the front."
+ },
+ {
+  "name": "browser_navigate",
+  "description": "Load a URL (or search text) in a tab and wait for it to finish loading."
+ },
+ {
+  "name": "browser_back",
+  "description": "Go back in a tab's history."
+ },
+ {
+  "name": "browser_forward",
+  "description": "Go forward in a tab's history."
+ },
+ {
+  "name": "browser_reload",
+  "description": "Reload a tab."
+ },
+ {
+  "name": "browser_snapshot",
+  "description": "Compact accessibility-style tree of the page: roles, names, states and element refs like [ref=e12]. Call it before clicking or typing, and again after the page changes; refs are invalidated by each snapshot."
+ },
+ {
+  "name": "browser_click",
+  "description": "Click an element by ref from browser_snapshot."
+ },
+ {
+  "name": "browser_type",
+  "description": "Type into a text field or editable element by ref. Replaces the current value. Set submit to press Enter afterwards."
+ },
+ {
+  "name": "browser_press",
+  "description": "Press a key on the focused element: Enter, Escape, Tab, Backspace, ArrowDown… or a single character."
+ },
+ {
+  "name": "browser_scroll",
+  "description": "Scroll the page (or a scrollable element by ref) by dx, dy pixels."
+ },
+ {
+  "name": "browser_text",
+  "description": "The page's visible text (innerText), for reading articles or results without a snapshot."
+ },
+ {
+  "name": "browser_screenshot",
+  "description": "JPEG screenshot of a tab, downscaled. Use when layout or images matter; prefer browser_snapshot for structure."
+ },
+ {
+  "name": "browser_evaluate",
+  "description": "Run JavaScript in the page and return the result as JSON. Promises are awaited. Powerful; prefer the ref-based tools for normal interaction."
+ },
+ {
+  "name": "browser_console",
+  "description": "Console messages and uncaught errors the tab logged (newest last)."
+ },
+ {
+  "name": "browser_requests",
+  "description": "Recent fetch/XHR requests the page made: method, URL, status, duration."
+ },
+ {
+  "name": "browser_wait",
+  "description": "Wait for milliseconds, for a CSS selector to appear, or for text to appear on the page."
+ },
+ {
+  "name": "design_screenshot",
+  "description": "See screens from Vibex Design (vibex-design/ in the project) as they really render, with a list of problems such as unreadable files, unknown tokens and icons that aren't SF Symbols. Pass a screen's name or file name for one screen; leave it out for all of them side by side."
+ },
+ {
+  "name": "design_open",
+  "description": "Open the Design tab, where the user sees vibex-design/ on a canvas and can chat about it. Returns the format to write it in, so a design can be started from any Claude session."
+ },
+ {
+  "name": "qa_devices",
+  "description": "The simulators in Vibex's Devices grid, which QA runs use: name, runtime, whether each is booted, and udid. Pass `add` to put more simulators in the grid, by name or udid; they boot."
+ },
+ {
+  "name": "qa_run",
+  "description": "Run test flows from vibex-qa/flows on every device in the grid at once, and wait for them. Returns what passed and failed, each failing step with its message, and a screenshot of each failure. Installs the app the last Run built on each device first."
+ },
+ {
+  "name": "qa_try",
+  "description": "Run a few Maestro-style steps on one device, then see its screen and every element on it with labels and ids. With no steps it only looks. For exploring the app and checking selectors before writing a flow."
+ },
+ {
+  "name": "simulator_list",
+  "description": "List available simulators with state, and which one Vibex shows."
+ },
+ {
+  "name": "simulator_info",
+  "description": "The live device: name, udid, screen size in points and pixels, slim state."
+ },
+ {
+  "name": "simulator_boot",
+  "description": "Boot a simulator (slim via simslim when enabled) and show it in Vibex. Waits until it is booted. Omit udid to boot the selected device."
+ },
+ {
+  "name": "simulator_shutdown",
+  "description": "Shut down the selected simulator."
+ },
+ {
+  "name": "simulator_screenshot",
+  "description": "JPEG of the live simulator screen, downscaled. Coordinates for simulator_tap are in points (see simulator_info), not in this image's pixels."
+ },
+ {
+  "name": "simulator_snapshot",
+  "description": "Save the current simulator screen in Vibex's screenshot history under a label (e.g. \"before\" and \"after\" a UI change), and open the Compare tab so the user can drag between them. Returns the image too."
+ },
+ {
+  "name": "simulator_screenshot_all",
+  "description": "One image of every simulator in Vibex's Devices tab, side by side (e.g. a small phone, a large phone and an iPad), to check a layout on all screen sizes at once. Opens the tab; add devices there or ask the user to."
+ },
+ {
+  "name": "simulator_tap",
+  "description": "Tap at a point (screen points, origin top-left)."
+ },
+ {
+  "name": "simulator_long_press",
+  "description": "Press and hold at a point."
+ },
+ {
+  "name": "simulator_swipe",
+  "description": "Swipe from one point to another (scrolling, paging, pull to refresh, dismiss)."
+ },
+ {
+  "name": "simulator_type",
+  "description": "Type text into the focused field (tap it first). US keyboard layout; use \\n for Return."
+ },
+ {
+  "name": "simulator_press_key",
+  "description": "Press a key: return, tab, backspace, escape, space, up, down, left, right, or a single character."
+ },
+ {
+  "name": "simulator_button",
+  "description": "Press a hardware button: home or lock."
+ },
+ {
+  "name": "simulator_describe",
+  "description": "Accessibility tree of the frontmost app: roles, labels, values, identifiers, frames in points and refs like [ref=r12]. The reliable way to find what to tap; pair with simulator_tap_element."
+ },
+ {
+  "name": "simulator_find",
+  "description": "Find elements by label (also matches value) or accessibility identifier, case-insensitive substring. Returns refs usable with simulator_tap_element."
+ },
+ {
+  "name": "simulator_tap_element",
+  "description": "Tap the centre of an element by ref (from simulator_describe/find) or by label."
+ },
+ {
+  "name": "simulator_element_at",
+  "description": "The accessibility element under a point (screen points)."
+ },
+ {
+  "name": "simulator_open_url",
+  "description": "Open a URL or deep link in the simulator."
+ },
+ {
+  "name": "simulator_install_app",
+  "description": "Install a built .app bundle (e.g. from DerivedData) on the booted simulator."
+ },
+ {
+  "name": "simulator_launch_app",
+  "description": "Launch an installed app by bundle id (restarts it if running)."
+ },
+ {
+  "name": "simulator_terminate_app",
+  "description": "Terminate a running app by bundle id."
+ },
+ {
+  "name": "simulator_list_apps",
+  "description": "Installed user apps on the booted simulator (bundle id and name)."
+ },
+ {
+  "name": "simulator_logs",
+  "description": "Unified log lines from inside the simulator for the last N seconds, filtered by bundle id or a custom NSPredicate."
+ },
+ {
+  "name": "vibex_notify",
+  "description": "Show a toast in the Vibex window (and a system notification if Vibex is in the background). Use it when a long task finishes or needs the user's attention."
+ },
+ {
+  "name": "vibex_layout",
+  "description": "Switch the window layout (terminal on the left, a tabbed editor area with browser tabs, the simulator and diffs on the right). build: wide terminal, the editor only as wide as the simulator (or a mini player) needs. watch: wide editor area showing the browser. balanced: the user's own divider position."
+ },
+ {
+  "name": "vibex_focus",
+  "description": "Give keyboard focus to a pane: terminal, simulator or browser. \"agents\" opens the AI Usage tab and returns the current Claude session's API value and reset time."
+ },
+ {
+  "name": "terminal_run",
+  "description": "Open a new terminal tab in this project's window and type a command into it, where the user can watch it and stop it. Starts in the project folder unless cwd is given. Good for dev servers and long-running processes. Returns the tab id. Does not capture output."
+ },
+ {
+  "name": "vibex_projects",
+  "description": "Projects open in Vibex windows (* marks the window this call acts on) and recent projects."
+ },
+ {
+  "name": "vibex_open_project",
+  "description": "Open a folder as a project in its own Vibex window, or bring its window to the front if it is already open."
+ },
+ {
+  "name": "vibex_run",
+  "description": "Run the project: iOS apps build for this window's simulator then install and launch; web projects start the dev server and open it in a browser tab; others run their command. Uses .vibex.json or detects from the folder. Returns once started; check vibex_run_status."
+ },
+ {
+  "name": "vibex_stop",
+  "description": "Stop the running build, app command or dev server."
+ },
+ {
+  "name": "vibex_run_status",
+  "description": "Where the current run is (building, launching, serving, failed…), its exit code and the last lines of its output. Poll this after vibex_run."
+ },
+ {
+  "name": "terminal_tabs",
+  "description": "List the terminal tabs: id, title and working directory."
+ }
+]

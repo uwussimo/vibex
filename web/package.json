@@ -1,0 +1,29 @@
+{
+  "name": "vibex-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/releases.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr --emptyOutDir && node scripts/prerender.mjs",
+    "preview": "vite preview --outDir ../docs --port 4321 --strictPort"
+  },
+  "dependencies": {
+    "border-beam": "^1.4.1",
+    "distortion-waves": "^0.1.0",
+    "liquid-gooey": "^0.2.2",
+    "marked": "^18.4.0",
+    "metal-fx": "^2.0.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "thinking-orbs": "^0.3.2",
+    "voice-glow": "^0.5.0",
+    "voice-ring": "^0.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

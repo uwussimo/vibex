@@ -86,7 +86,7 @@ macOS 26 on Apple silicon or Intel (the app and its bundled tools are universal)
 make run        # generates Vibex.xcodeproj, builds Debug, launches the app
 make test       # unit tests (Swift Testing)
 make open       # open the project in Xcode
-make icon       # re-render the app icon from docs/icon-art.png
+make icon       # re-render the app icon from web/public/icon-art.png
 make release    # Release build with bundled tools, signed, packed as build/release/Vibex-<version>.dmg
 ```
 
@@ -238,10 +238,21 @@ VibexTests/   Swift Testing suites for layout math, spring, simctl parsing, URL 
 
 ## Website
 
-The landing page at [vibex.cc](https://vibex.cc) is the static site in `docs/`, deployed to Cloudflare as a
-Worker with static assets. `wrangler.toml` holds the settings, so connecting the repo in Cloudflare (Workers & Pages →
-Create → Import a repository, deploy command `npx wrangler deploy`) deploys every push to `main` with no build step.
-`docs/_headers` sets the response headers, and `docs/install.sh` is the installer behind `curl -fsSL https://vibex.cc/install.sh | sh`.
+The landing page at [vibex.cc](https://vibex.cc) (in five languages), its docs at `/docs/` and the changelog at
+`/changelog/` are built from `web/`, a Vite + React project, into `docs/`, which Cloudflare serves as a Worker with
+static assets (`wrangler.toml`; every push to `main` deploys, with no build step on Cloudflare's side). So the built
+`docs/` is committed:
+
+```sh
+cd web && npm install
+npm run build     # fetches GitHub releases, builds, writes every page as static HTML into ../docs
+npm run preview   # serves ../docs at http://localhost:4321
+```
+
+Strings live in `web/src/i18n/{en,ru,uz,es,zh}.json`; the build fails when a language misses a key English has.
+Docs pages are Markdown in `web/src/docs/`. The animated parts are [Libraries.dev](https://libraries.dev) components
+(MIT) mounted as islands over the static HTML. `web/public/` holds what is copied as is, including `_headers` and
+`install.sh`, the installer behind `curl -fsSL https://vibex.cc/install.sh | sh`.
 
 ## License
 

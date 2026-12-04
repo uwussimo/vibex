@@ -16,8 +16,7 @@
 /og.png
   Cache-Control: public, max-age=86400
 
-/launch.mp4
-  Cache-Control: public, max-age=86400
 
-/launch-poster.jpg
-  Cache-Control: public, max-age=86400
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

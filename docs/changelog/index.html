@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog · Vibex</title>
+<meta name="description" content="Every Vibex release, straight from GitHub.">
+<link rel="canonical" href="https://vibex.cc/changelog/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vibex.cc/changelog/">
+<meta property="og:title" content="Vibex: stop being your agent’s eyes and hands">
+<meta property="og:description" content="Claude Code, a live iOS Simulator, a browser and Git in one native Mac window. Free and open source.">
+<meta property="og:image" content="https://vibex.cc/og.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfdfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<script>(()=>{let t;try{t=localStorage.getItem('vibex-theme')}catch(e){}
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/assets/index-Blb_VBvP.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BYC7FgL2.css">
+</head>
+<body>
+<div id="app"><link rel="preload" as="image" href="/icon.png"/><a class="skip-link" href="#main">Skip to content</a><header class="site-nav"><div class="wrap site-nav-inner"><div class="site-nav-left"><a class="brand" href="/" aria-label="Vibex"><img src="/icon.png" alt="" width="24" height="24"/><span class="brand-word">Vibex</span></a><nav class="site-nav-menu" aria-label="Main"><a class="nav-pill" href="/#features">Features</a><a class="nav-pill hide-md" href="/#why">Why Vibex</a><a class="nav-pill hide-md" href="/#design">Design</a><a class="nav-pill" href="/docs/">Docs</a><a class="nav-pill" href="/changelog/" aria-current="page">Changelog</a></nav></div><div class="site-nav-right"><div class="lang" data-lang-menu="true"><button type="button" class="icon-btn-pill" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"></circle><path d="M1.5 8h13M8 1.5c1.8 1.8 2.6 4 2.6 6.5S9.8 12.7 8 14.5C6.2 12.7 5.4 10.5 5.4 8S6.2 3.3 8 1.5Z"></path></svg><span>EN</span></button><div class="lang-menu" role="menu"><a role="menuitem" href="/" hrefLang="en" lang="en" data-lang="en" aria-current="true">English<small>EN</small></a><a role="menuitem" href="/ru/" hrefLang="ru" lang="ru" data-lang="ru">Русский<small>RU</small></a><a role="menuitem" href="/uz/" hrefLang="uz" lang="uz" data-lang="uz">Oʻzbekcha<small>UZ</small></a><a role="menuitem" href="/es/" hrefLang="es" lang="es" data-lang="es">Español<small>ES</small></a><a role="menuitem" href="/zh/" hrefLang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文<small>中文</small></a></div></div><button type="button" class="icon-btn-pill square theme-toggle" data-theme-toggle="true" aria-label="Light or dark"><svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1 1M12 12l1 1M3 13l1-1M12 4l1-1"></path></svg><svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7Z"></path></svg></button><a class="icon-btn-pill square" href="https://github.com/uwussimo/vibex" aria-label="Star Vibex on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg></a><a class="btn btn-primary btn-sm" href="/#download"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3.1ZM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9Z"></path></svg><span class="nav-download-label">Download</span></a></div></div></header><main id="main" class="wrap changelog"><header class="log-head"><span class="section-bar">GitHub</span><h1 class="section-title">Changelog</h1><p class="section-sub">Every Vibex release, straight from GitHub.</p></header><ol class="log"><li class="log-entry" id="v2.9.0"><div class="log-meta"><a class="log-tag" href="#v2.9.0">v2.9.0</a><time dateTime="2026-12-04T11:00:12Z">December 4, 2026</time><span class="log-latest">Latest</span></div><div class="log-body"><h2>Vibex 2.9.0</h2><div class="prose"><h2>What&#39;s new</h2>
+<ul>
+<li><strong>Vibex speaks your language.</strong> Russian, Uzbek (Latin), Spanish and Simplified Chinese join English, across menus, Settings, every pane, alerts and notifications.</li>
+<li><strong>Follows your Mac by default.</strong> Vibex uses the first of your Mac&#39;s languages it has, and English when none of them is in the list. To pick one for Vibex alone, go to Settings › General › Language and choose Relaunch Now. Your projects, terminal folders and browser tabs come back. The same choice is in System Settings › General › Language &amp; Region › Applications.</li>
+</ul>
+<p>Claude Code answers in whatever language you write to it.</p>
+</div><div class="log-actions"><div class="beam-btn" data-island="beam" data-props="{&quot;size&quot;:&quot;sm&quot;,&quot;borderRadius&quot;:26}"><a class="btn btn-primary btn-sm" href="https://github.com/uwussimo/vibex/releases/download/v2.9.0/Vibex-2.9.0.dmg"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6C4.4 4.8 3.3 5.5 2.7 6.6c-1.2 2.1-.3 5.2.9 6.9.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5 1.5-.8 2-1.7c.6-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-3.1ZM9.6 3.6c.4-.6.8-1.3.7-2.1-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2 .8.1 1.5-.4 2-.9Z"></path></svg>Download<!-- --> <!-- -->v2.9.0</a></div><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.9.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.8.0"><div class="log-meta"><a class="log-tag" href="#v2.8.0">v2.8.0</a><time dateTime="2026-11-23T13:01:39Z">November 23, 2026</time></div><div class="log-body"><h2>Vibex 2.8.0</h2><div class="prose"><h2>What&#39;s new</h2>
+<ul>
+<li><strong>Light and Dark.</strong> Choose Light, Dark or System in Settings › General. Every surface and the terminal switch live.</li>
+<li><strong>Settings replaces Setup</strong> (⌘,). <strong>Get Started</strong> checks every permission and tool and has one <strong>Set Up Everything</strong> button, so a fresh download is ready in a minute. The other sections are General (appearance, open at login, updates), Terminal (font size, start projects with Claude Code), Devices, Keep Awake, and Claude Code &amp; MCP.</li>
+<li><strong>Keep Awake.</strong> Keeps the Mac up for 15m–8h, until a time, indefinitely, or only while Claude Code is working in any Vibex terminal. You can let the display sleep or keep going with the lid closed. Use it from Settings or the menu bar, where a cup shows while it&#39;s on.</li>
+<li><strong>Terminal.</strong> Tabs now have padding. Double-click the Terminal button for a new tab.</li>
+<li><strong>Activity bar</strong> regrouped: Terminal, Simulator, Browser · Design, QA, then Files, Git · Skills, MCP, Servers, with Usage and Settings at the bottom.</li>
+<li><strong>Usage</strong> redesigned in the new design language, in both appearances.</li>
+</ul>
+<h2>Removed</h2>
+<ul>
+<li>Claude chat tabs and parallel agents. Claude Code runs in the terminal, and Design&#39;s Build This opens it in a new tab.</li>
+</ul>
+<p>Android emulator support comes in the next release.</p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.8.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.7.1"><div class="log-meta"><a class="log-tag" href="#v2.7.1">v2.7.1</a><time dateTime="2026-11-23T12:29:32Z">November 23, 2026</time></div><div class="log-body"><h2>Vibex 2.7.1</h2><div class="prose"><p><strong>Better</strong></p>
+<ul>
+<li><strong>The terminal is on paper too.</strong> It now matches the rest of the window: a light background, ink text and terminal colours tuned to stay readable. In Claude Code, run <code>/theme</code> and choose Light so its own colours suit it.</li>
+<li><strong>You can see where you are.</strong> The activity bar shows a solid icon for the section you&#39;re in and line icons for the rest.</li>
+<li><strong>Squarer corners</strong> across cards, menus, the command palette and toasts, to match vibex.cc.</li>
+<li><strong>Links are blue again</strong> in chat and on MCP servers.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.7.1"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.7.0"><div class="log-meta"><a class="log-tag" href="#v2.7.0">v2.7.0</a><time dateTime="2026-11-23T12:03:28Z">November 23, 2026</time></div><div class="log-body"><h2>Vibex 2.7.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>A new look.</strong> Vibex now matches vibex.cc: warm paper sidebars, a light sheet for your work, thin rules and black buttons. Colour is kept for meaning: green passes, red fails, orange waits. The terminal stays dark, so Claude Code reads as it should.</li>
+<li><strong>Drop files onto the terminal.</strong> Files and folders arrive as their paths, the way Terminal.app does it, so Claude Code attaches a dropped screenshot or reads a dropped file. An image dragged from a browser is saved to a temporary file first.</li>
+<li><strong>Codex gets Vibex too.</strong> Vibex adds its MCP server to <code>~/.codex/config.toml</code> and its skill to <code>~/.agents/skills</code>, so Codex can drive the simulator, browser and terminal like Claude does.</li>
+</ul>
+<p><strong>Site</strong></p>
+<ul>
+<li>vibex.cc is redesigned: one window, with a phone that shows Claude finding and fixing a bug as you scroll.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.7.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.6.2"><div class="log-meta"><a class="log-tag" href="#v2.6.2">v2.6.2</a><time dateTime="2026-11-05T16:18:04Z">November 5, 2026</time></div><div class="log-body"><h2>Vibex 2.6.2</h2><div class="prose"><p><strong>Fixed</strong></p>
+<ul>
+<li><strong>The browser stays put.</strong> Opening Design, QA or anything else on the right no longer brings the browser forward or reopens a browser tab you closed. It comes forward when you click it, or choose the Watch layout yourself.</li>
+<li><strong>QA reads a busy simulator correctly.</strong> When a simulator is too slow to report its screen, QA waits instead of reporting the button as missing, and says what happened if it still can&#39;t read it.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><strong>QA shows how a run is going and how it ended.</strong> A progress bar while it runs, then a summary with Ask Claude to Fix for the failures.</li>
+<li><strong>Problems sit next to their cause.</strong> A run that can&#39;t start says why beside the devices or the flows, and the message goes as soon as it&#39;s fixed.</li>
+<li><strong>A broken flow has a way out.</strong> Fix with Claude on its row, and clicking a flow&#39;s name opens it.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.6.2"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.6.1"><div class="log-meta"><a class="log-tag" href="#v2.6.1">v2.6.1</a><time dateTime="2026-11-05T15:20:58Z">November 5, 2026</time></div><div class="log-body"><h2>Vibex 2.6.1</h2><div class="prose"><p><strong>Fixed</strong></p>
+<ul>
+<li><strong>QA says what comes first.</strong> With no test flows yet, the toolbar offers Write Tests instead of a Run All that had nothing to run.</li>
+<li><strong>The QA agent sets up its own devices.</strong> It can add simulators to the Devices grid itself, instead of stopping to ask you to.</li>
+<li><strong>The QA agent knows what it can test.</strong> In a project without an iOS app, such as a Mac app or a website, it says so first instead of setting up simulators for nothing.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.6.1"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.6.0"><div class="log-meta"><a class="log-tag" href="#v2.6.0">v2.6.0</a><time dateTime="2026-11-05T14:58:27Z">November 5, 2026</time></div><div class="log-body"><h2>Vibex 2.6.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>QA.</strong> A new tab (⌘5) where Claude tests your app the way a user would. It writes test flows in Maestro&#39;s YAML format, runs them on every simulator in the Devices grid at once, and shows each device live as it goes.</li>
+<li><strong>Results you can read.</strong> Flows down the side, devices across. Open one to see every step, the screen after it, and why it failed, then ask Claude why.</li>
+<li><strong>Exploratory testing.</strong> Claude can tap through the app on several screen sizes looking for crashes, dead ends and broken layouts, and write up what it finds.</li>
+<li><strong>Fixes, with your approval.</strong> When the app is wrong, Claude can fix the code, asking before each edit, and run the tests again.</li>
+<li><strong>Standard devices.</strong> An empty Devices grid gets a small iPhone, a large one and an iPad in one click, creating any this Mac doesn&#39;t have.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Opening a project while a simulator is already running no longer brings the Simulator tab forward over the tab you had open.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.6.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.5.0"><div class="log-meta"><a class="log-tag" href="#v2.5.0">v2.5.0</a><time dateTime="2026-10-30T20:58:10Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.5.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>UI kit first.</strong> Designing from scratch, Claude now builds the project&#39;s kit before any page: colors, type, corner and spacing tokens, and components with variants. Screens are built from it, so changing the kit restyles the whole product.</li>
+<li><strong>Click to edit.</strong> Click any element on the canvas to change its text, icon, image, color, type, spacing or corners. Text and images stay on that one use. Style reaches every use, unless you pick Only here.</li>
+<li><strong>Layers.</strong> Select, reorder, duplicate, hide and delete elements, with undo.</li>
+<li><strong>Style panel.</strong> Change colors, font, type scale, corners and spacing in one place, and every screen follows.</li>
+<li><strong>UI Kit board.</strong> Your foundations and every component, with its variants and how many times it&#39;s used, above your screens.</li>
+<li><strong>Make UI Kit.</strong> Designs made before this can get a kit too, and only when you press the button.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Claude knows which element you&#39;ve selected, so you can ask about just that one.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.5.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.4.2"><div class="log-meta"><a class="log-tag" href="#v2.4.2">v2.4.2</a><time dateTime="2026-10-30T20:17:41Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.4.2</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>Browser tabs sleep.</strong> A tab you haven&#39;t used for 15 minutes frees its memory and shows a moon. Click it and the page comes back with its history. Tabs playing audio or video, using your camera or mic, or holding text you typed stay awake.</li>
+<li><strong>Faster reopening.</strong> Restored browser tabs wait asleep until you open them.</li>
+<li><strong>Double-click for another.</strong> Double-click a saved server for a second session on it. Double-click a tab for another like it: the same server, the same folder or the same page.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>One click on a saved server now goes to its open tab instead of opening a new connection.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Projects reopen on the browser tab you had selected, not always the first one.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.4.2"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.4.1"><div class="log-meta"><a class="log-tag" href="#v2.4.1">v2.4.1</a><time dateTime="2026-10-30T19:32:46Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.4.1</h2><div class="prose"><p><strong>Fixed</strong></p>
+<ul>
+<li><strong>Updates finish on their own.</strong> Restart to Update could sit on &quot;Updating…&quot; forever because Vibex never restarted. Now it quits when the installer is ready, the new version replaces it, and it reopens with your windows. If something goes wrong, the window says what happened and lets you try again.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><strong>Server tabs show what&#39;s running.</strong> Claude&#39;s title on a server now appears in the tab. At a plain shell prompt the tab goes back to the server&#39;s name.</li>
+<li><strong>Server tabs have a server icon,</strong> so they don&#39;t look like local terminals.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.4.1"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.4.0"><div class="log-meta"><a class="log-tag" href="#v2.4.0">v2.4.0</a><time dateTime="2026-10-30T19:03:06Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.4.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>Servers.</strong> Save your SSH servers and connect in a terminal tab with one click. Find it right under MCP in the activity bar, or press ⌃⇧S.</li>
+<li><strong>Credentials stay locked.</strong> Passwords and key passphrases live in the Keychain, and each use needs Touch ID or your login password. Hosts and usernames are the only thing written to disk, and Claude has no tool to read any of it.</li>
+<li><strong>A saved secret that stops working is removed.</strong> If a server rejects it, Vibex deletes it and asks you to type it instead.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Claude&#39;s tool cards say what it acted on.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Vibex Design: images stay inside their parent, fixed-width buttons keep their width, and small iPhones no longer show a home bar.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.4.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.3.1"><div class="log-meta"><a class="log-tag" href="#v2.3.1">v2.3.1</a><time dateTime="2026-10-30T12:23:34Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.3.1</h2><div class="prose"><p><strong>Better</strong></p>
+<ul>
+<li><strong>Vibex Design runs on Auto.</strong> Claude keeps designing without stopping to ask, and the mode shows in the composer if you want to change it.</li>
+<li><strong>A quieter Design chat.</strong> Each turn folds into one line, such as &quot;Drew 3 screens&quot;, followed by Claude&#39;s final message. Click the line to see the steps. While it works, the chat and the canvas show what&#39;s happening, such as &quot;Drawing Today…&quot;.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Claude chats no longer stay at the top or look empty until you scroll. They follow the newest content, stay put when you scroll up to read, and offer a button back down.</li>
+<li>The Design tab comes back when you reopen a project.</li>
+<li>Reloaded Design chats no longer show the note about the selected screen in your messages.</li>
+<li>Design shows a badge on its activity bar button when it needs an approval.</li>
+<li>Design&#39;s starter buttons no longer cut off their text.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.3.1"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.3.0"><div class="log-meta"><a class="log-tag" href="#v2.3.0">v2.3.0</a><time dateTime="2026-10-30T11:42:31Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.3.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>Vibex Design</strong> (⌘4). Describe an app or a site and Claude draws it on a canvas, screen by screen, in real iPhone, iPad, Android and browser frames, before anyone builds it. Designs are plain JSON in <code>vibex-design/</code> in your project, so they can be reviewed and committed. Click a screen to talk about just that one, then use <strong>Build This</strong> to hand the design to Claude, in a chat or as an agent.</li>
+<li><strong>Plan and Auto modes.</strong> Plan proposes before changing anything; Auto works on its own and stops only for risky actions. ⇧⇥ steps through the modes, and a plan can be approved straight into Auto.</li>
+<li><strong>Every command in the Claude chat.</strong> Type <code>/</code> for every command and skill with what it does, before you&#39;ve sent anything. <code>/model</code>, <code>/effort</code> and <code>/resume</code> open their own menus, <code>/clear</code> and <code>/compact</code> work, and a command that only exists in Claude Code&#39;s terminal view offers to open there. <code>@</code> adds a file, and ↑ brings back what you sent.</li>
+<li><strong>Models with their versions.</strong> Opus 5.5, Sonnet 5.5 and so on, listed by Claude Code itself, with older versions and effort in the same menu.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><strong>Agents live inside Claude.</strong> The Agent button by the composer or ⌘Return starts a message as its own agent, on its own branch. A strip above the chat shows each agent, with Review and Merge right there. The separate Agents panel is gone.</li>
+<li><strong>MCP servers show their site&#39;s favicon</strong>, found from the server&#39;s root domain, in the sidebar and the marketplace.</li>
+<li>Long Claude turns show how long they&#39;ve been running, a full conversation offers to compact itself, and an empty chat lists recent conversations to pick up.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>The browser&#39;s address bar shows the page&#39;s route, not just its domain, including on single-page apps.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.3.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.2.0"><div class="log-meta"><a class="log-tag" href="#v2.2.0">v2.2.0</a><time dateTime="2026-10-30T10:48:48Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.2.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>Claude as a native tab.</strong> Chat with Claude Code in a real Vibex tab instead of a terminal: streaming replies, tool cards, approvals, plan review, questions, a mode and model menu, and chats that come back when you reopen a project. New projects start with a chat when Claude Code is installed. ⌃⇧C opens a new one.</li>
+<li><strong>Attachments in chats.</strong> Add images and files with the <strong>+</strong> button, by dropping them on the chat, or by pasting a screenshot.</li>
+<li><strong>Parallel agents in chats.</strong> Each agent now runs as a chat in its own worktree, and the sidebar shows whether it&#39;s working or waiting. Agents accept file edits without asking, because nothing reaches your project until you merge. Commands still ask.</li>
+<li><strong>Alerts when Claude needs you.</strong> A waiting chat shows a dot on its tab, a count on the Claude button, an entry in the menu bar list and a system notification.</li>
+<li><strong>Quick open.</strong> Find project files from the command palette.</li>
+<li><strong>An update window.</strong> Updates now show what&#39;s new and the install&#39;s progress in their own window. Your first update to 2.2.0 still uses the old alert, because the version doing the updating is the one you have now.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Every section in the activity bar has a name under its icon, and the icons say more clearly what each one is.</li>
+<li>Tab strips have a list of open tabs and close commands.</li>
+<li>The Vibex skill teaches Claude a run-and-verify loop and the fastest tool for each job.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Browser and Simulator tabs ignored clicks in the middle of the window when the pane was expanded.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.2.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.1.0"><div class="log-meta"><a class="log-tag" href="#v2.1.0">v2.1.0</a><time dateTime="2026-10-30T07:44:16Z">October 30, 2026</time></div><div class="log-body"><h2>Vibex 2.1.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>Code explorer.</strong> A new Explorer sidebar (⇧⌘E) shows the project as a file tree, like VS Code. A click opens a file in a preview tab, a double click keeps it open. Code is read-only, with line numbers, syntax highlighting and find. Markdown opens as a readable page with a Source switch, images show as a preview, git-ignored files are dimmed, and everything updates live as Claude changes files.</li>
+<li><strong>Read a skill.</strong> Click an installed skill to read its <code>SKILL.md</code> as a formatted page, with the skill&#39;s other files one click away. In the skills marketplace, the eye button previews a skill from GitHub before you install it.</li>
+<li><strong>MCP server status.</strong> The sidebar shows whether each server is connected, needs sign-in, is waiting for approval or failed, with a button to open Claude Code and fix it. Servers from plugins and claude.ai are listed too.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>The skills and MCP marketplaces have two buttons side by side: <strong>Project install</strong> and <strong>Global install</strong>.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>MCP servers that need an API key or header failed to install with &quot;Invalid environment variable format&quot;.</li>
+<li>MCP servers installed for one project stayed on &quot;Pending approval&quot; and never loaded. Project install now uses Claude Code&#39;s local scope, so they load right away. Servers already in a <code>.mcp.json</code> still need approving once in Claude Code.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://vibex.cc/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.1.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v2.0.0"><div class="log-meta"><a class="log-tag" href="#v2.0.0">v2.0.0</a><time dateTime="2026-10-23T12:44:27Z">October 23, 2026</time></div><div class="log-body"><h2>Vibex 2.0.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>Approval inbox.</strong> When a Claude Code session needs your approval or asks a question, its terminal tab gets an orange dot, the menu bar lists it under Waiting for You, and a notification jumps you straight to it. Vibex adds async hooks to <code>~/.claude/settings.json</code> (backed up first); turn them off in Setup &amp; Permissions.</li>
+<li><strong>Budget alerts.</strong> Set a limit per Claude session in AI Usage, or let Vibex learn one from your past sessions. You get a notification at 80% and at 100%.</li>
+<li><strong>Parallel agents.</strong> Start several Claude attempts, each in its own git worktree and <code>vibex/&lt;name&gt;</code> branch. Review an agent&#39;s diff in Source Control, then merge it or throw it away.</li>
+<li><strong>Before and after.</strong> Every run saves a simulator screenshot, and so does the camera in the simulator header. The Compare tab shows any two with a draggable divider or side by side, and copies the pair for a PR. Claude can take one with <code>simulator_snapshot</code>.</li>
+<li><strong>Devices.</strong> Several simulators side by side in one tab, each live and touchable. Add a small phone, a large phone and an iPad in one click. Run on All installs the last app Claude built on every device, and <code>simulator_screenshot_all</code> gives Claude all of them in one image.</li>
+<li><strong>MCP servers.</strong> A new sidebar lists the MCP servers Claude Code uses, for every project and for this one. The marketplace tab shows featured servers (Playwright, GitHub, Sentry, Linear, Notion, Supabase…) and searches the official MCP registry. Installs go through <code>claude mcp add</code>, asking for any API key first.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>A dark design throughout, matching the website, with Untitled UI icons and real tool logos (from devicon and svglogos).</li>
+<li>AI Agents is now called AI Usage.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v2.0.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v1.2.4"><div class="log-meta"><a class="log-tag" href="#v1.2.4">v1.2.4</a><time dateTime="2026-10-23T11:27:51Z">October 23, 2026</time></div><div class="log-body"><h2>Vibex 1.2.4</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>Vibex skill for Claude Code.</strong> Vibex installs a <code>vibex</code> skill in <code>~/.claude/skills</code> and keeps it current, so Claude Code in every project knows how to use the simulator, browser and terminal tools. Remove it in the Skills sidebar to opt out; Setup &amp; Permissions can put it back.</li>
+<li><strong>New-tab page.</strong> New tabs list the dev servers running on your Mac (refreshed every few seconds), plus shortcuts, instead of a blank page.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Terminals start your own login shell (zsh, bash or fish), so <code>npm</code>, <code>nvm</code> and Homebrew tools work as in your regular terminal.</li>
+<li>The menu bar icon opens its menu on any click. AI Agents is an item in it.</li>
+<li>Run is gone from the window. Claude runs projects with <code>vibex_run</code>, and you can stop a run from the menu bar.</li>
+<li>Tab titles and the address bar stay in sync for every tab, including ones opened later.</li>
+<li><code>localhost</code>, LAN and <code>.test</code> addresses open over http.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li><code>npm run …</code> failed with &quot;fish: Unknown command: npm&quot; when your shell isn&#39;t fish.</li>
+<li>Pages could open a dialog by redirecting to an app link; links now open other apps only when you click them.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v1.2.4"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v1.2.1"><div class="log-meta"><a class="log-tag" href="#v1.2.1">v1.2.1</a><time dateTime="2026-10-23T10:54:40Z">October 23, 2026</time></div><div class="log-body"><h2>Vibex 1.2.1</h2><div class="prose"><p><strong>Better</strong></p>
+<ul>
+<li>Closing the last browser or terminal tab closes that column. Its activity bar button brings it back, and the choice survives a relaunch. With both closed, the window shows <strong>Nothing open</strong> with New Terminal, Simulator and Browser.</li>
+<li>The activity bar is grouped: Terminal, Simulator and Browser (⌘1–⌘3), then Source Control and Skills, with AI Agents and Setup at the bottom.</li>
+<li>Run moved to a labeled title-bar button that names what it runs (&quot;Run Habits&quot;) and turns into Stop.</li>
+<li>Updates found at launch or by Check for Updates now show a prompt with the release notes and Restart to Update.</li>
+<li>⌘T opens a terminal tab even when focus is in the sidebar.</li>
+<li>Terminal tabs show the folder name instead of an abbreviated path (&quot;claude · vibex&quot;).</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>The &quot;update available&quot; message at launch never appeared.</li>
+</ul>
+<p>Install or update: <code>curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v1.2.1"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v1.2.0"><div class="log-meta"><a class="log-tag" href="#v1.2.0">v1.2.0</a><time dateTime="2026-10-23T10:22:53Z">October 23, 2026</time></div><div class="log-body"><h2>Vibex 1.2.0</h2><div class="prose"><p><strong>New</strong></p>
+<ul>
+<li><strong>AI Agents dashboard</strong> in the menu bar and as an editor tab (⌃⇧A): Claude session and plan limits, spending at API value, trend, models, projects, 13-week activity and Codex limits. Read from local logs only.</li>
+<li><strong>Skills</strong> sidebar (⌃⇧K): manage global and project skills, and browse and install from skills.sh.</li>
+<li><strong>VS Code layout</strong>: activity bar, Source Control sidebar, terminal, and one tabbed editor area. The Simulator tab appears when a device boots.</li>
+<li><strong>Syntax highlighting</strong> in diffs, for about 20 languages.</li>
+<li>New lightning bolt icon.</li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li>Discards are undoable: edits are saved first and untracked files go to the Trash.</li>
+<li>After a commit, Push or Publish Branch is one click; git errors come with a plain explanation and a fix.</li>
+<li>The diff has a Stage button that moves on to the next file, plus Next/Previous Change (⌥⌘↓/↑).</li>
+<li>Create an iPhone simulator from the empty state when none exist.</li>
+<li>Larger click targets for row and tab buttons.</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>Side-by-side diffs showed every section after the first as blank.</li>
+</ul>
+<p>Vibex is now MIT licensed.</p>
+<p>Install or update: <code>curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh</code></p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v1.2.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v1.1.0"><div class="log-meta"><a class="log-tag" href="#v1.1.0">v1.1.0</a><time dateTime="2026-10-23T07:49:06Z">October 23, 2026</time></div><div class="log-body"><h2>Vibex 1.1.0</h2><div class="prose"><p>Source Control sidebar, menu bar extra, setup window, Google Sans, universal build, vibex command, auto-update</p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v1.1.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li><li class="log-entry" id="v1.0.0"><div class="log-meta"><a class="log-tag" href="#v1.0.0">v1.0.0</a><time dateTime="2026-10-12T11:05:26Z">October 12, 2026</time></div><div class="log-body"><h2>Vibex 1.0.0</h2><div class="prose"><p>The first release of Vibex: a native macOS workstation with a terminal, the iOS Simulator embedded in the window, and a side browser, driven by Claude Code over MCP.</p>
+<h2>Highlights</h2>
+<ul>
+<li><strong>Terminal</strong>: SwiftTerm tabs with a Metal renderer, fish by default, starting in your project folder.</li>
+<li><strong>Embedded simulator</strong>: rendered from CoreSimulator&#39;s framebuffer with touch, keyboard and hardware buttons; slim boots through simslim.</li>
+<li><strong>Browser</strong>: tabbed WebKit browser with console and network capture.</li>
+<li><strong>Projects</strong>: one window per folder, like VS Code, with tabs, device and layout remembered per project.</li>
+<li><strong>Run (⇧⌘R)</strong>: build and launch iOS apps on the window&#39;s simulator, open Mac apps, start dev servers with a preview tab, or run any command. Configure with <code>.vibex.json</code>.</li>
+<li><strong>Command palette (⇧⌘P)</strong> for commands, projects, tabs and devices.</li>
+<li><strong>Built-in MCP server</strong>: Claude Code can screenshot and tap the simulator, read its accessibility tree, drive browser tabs by element ref, and run the project. Calls from a project&#39;s terminal act on that project&#39;s window.</li>
+</ul>
+<h2>Install</h2>
+<ol>
+<li>Download <code>Vibex-1.0.0.dmg</code>, open it, drag Vibex to Applications.</li>
+<li>This build is not notarized. After the first launch is blocked, open <strong>System Settings → Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>.</li>
+</ol>
+<p>Bundled: simslim and XcodeGen (MIT). You need Xcode 26 with an iOS simulator runtime and, for MCP, Claude Code. Apple Silicon and macOS 26 only.</p>
+</div><div class="log-actions"><a class="btn btn-secondary btn-sm" href="https://github.com/uwussimo/vibex/releases/tag/v1.0.0"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>GitHub</a></div></div></li></ol><p class="log-more"><a href="https://github.com/uwussimo/vibex/releases">All releases on GitHub<!-- --> →</a></p></main><footer class="wrap footer"><div class="footer-top"><div class="footer-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="24" height="24"/><span class="brand-word">Vibex</span></a><p>The agentic development workspace for Mac. MIT licensed.</p></div><div class="footer-cols"><div class="footer-col"><h4>Product</h4><a href="/#features">Features</a><a href="/docs/">Docs</a><a href="/#download">Download</a></div><div class="footer-col"><h4>Project</h4><a href="https://github.com/uwussimo/vibex">GitHub</a><a href="/changelog/">Changelog</a><a href="https://github.com/uwussimo/vibex/issues">Issues</a></div><div class="footer-col"><h4>Language</h4><a href="/" hrefLang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="/ru/" hrefLang="ru" lang="ru" data-lang="ru">Русский</a><a href="/uz/" hrefLang="uz" lang="uz" data-lang="uz">Oʻzbekcha</a><a href="/es/" hrefLang="es" lang="es" data-lang="es">Español</a><a href="/zh/" hrefLang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></div></div></div><div class="footer-bottom">© 2026 Vibex · MIT · Effects from <a href="https://libraries.dev">Libraries.dev</a></div></footer></div>
+</body>
+</html>

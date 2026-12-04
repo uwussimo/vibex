@@ -17,3 +17,7 @@ Vibex/Resources/Icons.xcassets/
 
 # Cloudflare
 .wrangler/
+
+# Website build (web/ builds into docs/)
+web/node_modules/
+web/.ssr/
