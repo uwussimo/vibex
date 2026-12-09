@@ -106,6 +106,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         installActivityBar(in: activityBar)
         sidebar.isVisible = !sidebarItem.isCollapsed
         sourceControl.start()
+        shareGitStatusWithExplorer()
         workspace.simulatorPane.openDevices = { [weak self] in self?.showDevices(nil) }
         workspace.terminalPane.connectServer = { [weak self] id in
             guard let server = ServersModel.shared.servers.first(where: { $0.id == id }) else { return }
@@ -347,9 +348,35 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     @objc func previousChange(_ sender: Any?) { stepChange(-1) }
 
     private func stepChange(_ offset: Int) {
+        if sidebar.isShowing(.explorer) { return stepChangedFile(offset) }
         guard !sourceControl.orderedChanges.isEmpty else { NSSound.beep(); return }
         if !sidebar.isShowing(.sourceControl) { showSidebar(.sourceControl) }
         sourceControl.selectAdjacent(offset)
+    }
+
+    /// With Files showing, the same keys walk the changed files in tree order: each is revealed,
+    /// selected and opened, and a deleted one opens as its diff.
+    private func stepChangedFile(_ offset: Int) {
+        guard let url = explorer.adjacentChange(offset) else { NSSound.beep(); return }
+        explorer.reveal(url)
+        if explorer.decorations.file(explorer.relativePath(url)) == .deleted {
+            if sourceControl.isShowingProject, let change = sourceControl.change(for: url) { sourceControl.select(change) }
+        } else {
+            openFile(url, keep: false)
+        }
+    }
+
+    /// Source Control already runs `git status` whenever files change; the Explorer decorates its tree
+    /// from the same result rather than asking git again. While Source Control reviews an agent's
+    /// worktree, the Explorer falls back to its own status for the project.
+    private func shareGitStatusWithExplorer() {
+        let sourceControl = sourceControl, explorer = explorer
+        explorer.receive(sourceControl.status, repositoryRoot: sourceControl.repositoryRoot)
+        Task {
+            for await shared in Observations({ sourceControl.isShowingProject ? (sourceControl.status, sourceControl.repositoryRoot) : nil }) {
+                explorer.receive(shared?.0, repositoryRoot: shared?.1)
+            }
+        }
     }
 
     // MARK: - Command palette

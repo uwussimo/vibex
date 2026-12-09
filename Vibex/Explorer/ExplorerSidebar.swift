@@ -2,10 +2,13 @@ import AppKit
 import SwiftUI
 
 /// The Explorer sidebar, like VS Code's: the project's files as a tree. A click on a file opens it
-/// in a preview tab (replaced by the next one), a double click keeps it open.
+/// in a preview tab (replaced by the next one), a double click keeps it open. Changed files carry
+/// git's colour and letter, and folders a dot when something inside changed.
 struct ExplorerSidebar: View {
     let model: ExplorerModel
     let open: (URL, _ keep: Bool) -> Void
+    /// Opens the file's diff, when Source Control has one for it.
+    let openChanges: (URL) -> Void
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,6 +19,7 @@ struct ExplorerSidebar: View {
                     .foregroundStyle(Theme.muted)
                     .lineLimit(1)
                 Spacer()
+                changesToggle
                 ToolbarIconButton(icon: .chevronUp, help: String(localized: "Collapse Folders"), action: model.collapseAll)
                 ToolbarIconButton(icon: .folder, help: String(localized: "Show in Finder")) { NSWorkspace.shared.open(model.root) }
             }
@@ -26,20 +30,34 @@ struct ExplorerSidebar: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 0) {
                         ForEach(model.rows, id: \.node.id) { row in
+                            let decoration = model.decoration(for: row.node)
                             ExplorerRow(
                                 node: row.node,
                                 depth: row.depth,
-                                isExpanded: model.expanded.contains(row.node.url),
+                                isExpanded: model.isExpanded(row.node),
                                 isSelected: model.selection == row.node.url,
                                 isIgnored: model.isIgnored(row.node),
+                                decoration: decoration,
+                                folderDecoration: model.folderDecoration(for: row.node),
                                 relativePath: model.relativePath(row.node.url),
-                                click: { click(row.node) },
-                                doubleClick: { if !row.node.isDirectory { open(row.node.url, true) } }
+                                click: { click(row.node, decoration) },
+                                doubleClick: {
+                                    guard !row.node.isDirectory else { return }
+                                    if decoration == .deleted { openChanges(row.node.url) } else { open(row.node.url, true) }
+                                },
+                                openChanges: decoration == nil || row.node.isDirectory ? nil : { openChanges(row.node.url) }
                             )
                             .id(row.node.url)
                         }
                     }
                     .padding(.vertical, 4)
+                }
+                .overlay {
+                    if model.showsChangesOnly, model.decorations.isEmpty {
+                        Text("No changes")
+                            .font(.vibex(size: 12))
+                            .foregroundStyle(Theme.faint)
+                    }
                 }
                 .onChange(of: model.selection) { _, url in
                     guard let url else { return }
@@ -51,12 +69,43 @@ struct ExplorerSidebar: View {
         .onAppear(perform: model.start)
     }
 
-    private func click(_ node: FileNode) {
+    /// Shows only what changed. Tinted while on, so the filtered tree is never mistaken for the whole.
+    private var changesToggle: some View {
+        let count = model.decorations.count
+        let help = model.showsChangesOnly
+            ? String(localized: "Show All Files")
+            : String(localized: "Show Only Changed Files (\(count))")
+        return ToolbarIconButton(icon: .compare, help: help, isActive: model.showsChangesOnly) {
+            model.showsChangesOnly.toggle()
+        }
+        .background(
+            RoundedRectangle(cornerRadius: 3, style: .continuous)
+                .fill(Theme.wash(model.showsChangesOnly ? 0.1 : 0))
+        )
+        .accessibilityLabel(Text("Show Only Changed Files"))
+        .accessibilityAddTraits(model.showsChangesOnly ? .isSelected : [])
+    }
+
+    private func click(_ node: FileNode, _ decoration: FileDecoration?) {
         if node.isDirectory {
             model.toggle(node)
         } else {
             model.selection = node.url
-            open(node.url, false)
+            // A deleted file is only its diff now.
+            if decoration == .deleted { openChanges(node.url) } else { open(node.url, false) }
+        }
+    }
+}
+
+extension FileDecoration {
+    /// The app's palette, so the tree matches Source Control's colours in Light and Dark.
+    var color: Color {
+        switch self {
+        case .modified: Theme.orange
+        case .added, .untracked: Theme.green
+        case .deleted: Theme.red
+        case .renamed: Theme.link
+        case .conflicted: Theme.violet
         }
     }
 }
@@ -67,10 +116,18 @@ private struct ExplorerRow: View {
     let isExpanded: Bool
     let isSelected: Bool
     let isIgnored: Bool
+    let decoration: FileDecoration?
+    let folderDecoration: FileDecoration?
     let relativePath: String
     let click: () -> Void
     let doubleClick: () -> Void
+    let openChanges: (() -> Void)?
     @State private var isHovering = false
+
+    private var nameColor: Color {
+        if let decoration { return decoration.color }
+        return isSelected ? Theme.text : Theme.text.opacity(0.88)
+    }
 
     var body: some View {
         HStack(spacing: 5) {
@@ -85,10 +142,23 @@ private struct ExplorerRow: View {
             FileIcon(node: node, isExpanded: isExpanded)
             Text(node.name)
                 .font(.vibex(size: 12.5))
-                .foregroundStyle(isSelected ? Theme.text : Theme.text.opacity(0.88))
+                .foregroundStyle(nameColor)
+                .strikethrough(decoration == .deleted, color: nameColor)
                 .lineLimit(1)
                 .truncationMode(.middle)
-            Spacer(minLength: 0)
+            Spacer(minLength: 4)
+            if let decoration {
+                Text(decoration.letter)
+                    .font(.vibexCode(size: 11.5, weight: .semibold))
+                    .foregroundStyle(decoration.color)
+                    .frame(width: 12)
+            } else if let folderDecoration {
+                // Something inside changed: findable even while the folder is closed.
+                Circle()
+                    .fill(folderDecoration.color.opacity(0.85))
+                    .frame(width: 6, height: 6)
+                    .frame(width: 12)
+            }
         }
         .opacity(isIgnored ? 0.45 : 1)
         .padding(.leading, 10 + CGFloat(depth) * 14)
@@ -104,14 +174,19 @@ private struct ExplorerRow: View {
         .gesture(TapGesture(count: 2).onEnded(doubleClick).exclusively(before: TapGesture().onEnded(click)))
         .onHover { isHovering = $0 }
         .contextMenu {
-            if !node.isDirectory { Button("Open", action: doubleClick) }
-            Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([node.url]) }
-            Button("Open in Default App") { NSWorkspace.shared.open(node.url) }
+            if !node.isDirectory, decoration != .deleted { Button("Open", action: doubleClick) }
+            if let openChanges { Button("Open Changes", action: openChanges) }
+            if decoration != .deleted {
+                Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([node.url]) }
+                Button("Open in Default App") { NSWorkspace.shared.open(node.url) }
+            }
             Divider()
             Button("Copy Path") { copy(node.url.path) }
             Button("Copy Relative Path") { copy(relativePath) }
         }
-        .help(relativePath)
+        .help(decoration.map { "\(relativePath) · \($0.label)" } ?? relativePath)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(Text(decoration?.label ?? folderDecoration.map { _ in String(localized: "Contains changes") } ?? ""))
     }
 
     private func copy(_ text: String) {

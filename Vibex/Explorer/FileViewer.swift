@@ -66,6 +66,8 @@ struct FileTabView: View {
     let projectRoot: URL
     /// Opens another file in a tab (a skill's sibling files).
     let open: (URL) -> Void
+    /// Offers the file's diff when git sees it changed.
+    var sourceControl: SourceControlModel?
     @State private var content: FileContent = .loading
     @State private var showSource = false
     @State private var watcher: FileWatcher?
@@ -106,6 +108,26 @@ struct FileTabView: View {
                 .labelsHidden()
                 .fixedSize()
                 .controlSize(.small)
+            }
+            if let file = document.file, let sourceControl, sourceControl.isShowingProject, let change = sourceControl.change(for: file) {
+                Button {
+                    sourceControl.select(change)
+                } label: {
+                    HStack(spacing: 5) {
+                        Text(FileDecoration(change.kind).letter)
+                            .font(.vibexCode(size: 11, weight: .semibold))
+                            .foregroundStyle(FileDecoration(change.kind).color)
+                        Text("Open Changes")
+                            .font(.vibex(size: 12))
+                            .foregroundStyle(Theme.text)
+                    }
+                    .padding(.horizontal, 8)
+                    .frame(height: 22)
+                    .background(RoundedRectangle(cornerRadius: Theme.controlRadius, style: .continuous).fill(Theme.wash(0.08)))
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(PressFeedbackButtonStyle())
+                .help(String(localized: "Show what changed in this file (\(FileDecoration(change.kind).label))"))
             }
             if let file = document.file {
                 ToolbarIconButton(icon: .copy, help: String(localized: "Copy Path")) {

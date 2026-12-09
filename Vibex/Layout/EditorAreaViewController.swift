@@ -278,7 +278,8 @@ final class EditorAreaViewController: NSViewController {
             fileHosts[document.id] = host(FileTabView(
                 document: document,
                 projectRoot: session.project.url,
-                open: { [weak self] url in self?.openDocument(.file(url), keep: true) }
+                open: { [weak self] url in self?.openDocument(.file(url), keep: true) },
+                sourceControl: sourceControl
             ))
             fileOrder.append(document.id)
             if !keep { previewFile = document.id }
