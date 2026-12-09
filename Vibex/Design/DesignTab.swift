@@ -75,11 +75,16 @@ final class DesignModel {
         Bundle.main.url(forResource: "DesignKit", withExtension: "md").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
     }
 
+    /// Design quality and copy rules, also kept apart from the original brief.
+    static var craftBrief: String {
+        Bundle.main.url(forResource: "DesignCraft", withExtension: "md").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
+    }
+
     /// What this chat is allowed without asking: its own folder and looking at the result. Anything
     /// else, like editing the app, stops to ask.
     private static var claudeArguments: [String] {
         let brief = Bundle.main.url(forResource: "DesignBrief", withExtension: "md").flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
-        return ["--append-system-prompt", brief + kitBrief, "--allowedTools",
+        return ["--append-system-prompt", brief + kitBrief + "\n" + craftBrief, "--allowedTools",
                 "Write(./\(DesignDocument.folderName)/**)", "Edit(./\(DesignDocument.folderName)/**)", "mcp__vibex__design_screenshot"]
     }
 

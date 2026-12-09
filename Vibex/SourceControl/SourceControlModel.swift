@@ -37,6 +37,17 @@ final class SourceControlModel {
     private(set) var notice: Notice?
     /// Remotes, looked up only while the branch has no upstream (to offer Publish Branch).
     private(set) var remotes: [String] = []
+    /// Branches for the branch menu, loaded when it opens (not on every refresh).
+    private(set) var branches: [GitBranch] = []
+    private(set) var isLoadingBranches = false
+    /// True while Claude writes the commit message.
+    private(set) var isWritingMessage = false
+    /// Why the last message couldn't be written, shown under the message field.
+    var messageError: String?
+    /// Swapped in tests so they never run `claude`.
+    var messageWriter = CommitMessageWriter()
+    private var messageTask: Task<Void, Never>?
+    private var messageToken = 0
 
     /// The project's own folder.
     let projectFolder: URL
@@ -71,13 +82,36 @@ final class SourceControlModel {
         diff = nil
         highlights = [:]
         problem = nil
+        cancelMessage()
         commitMessage = ""
+        messageError = nil
+        branches = []
         dismissNotice()
         state = .loading
         start()
     }
 
-    var branchLabel: String { status.branch ?? String(localized: "Detached HEAD") }
+    var branchLabel: String { status.branch ?? status.detachedHead ?? String(localized: "Detached HEAD") }
+
+    /// The name the branch button and the window subtitle show.
+    var headTitle: String {
+        if let branch = status.branch { return branch }
+        if let branch = status.operation?.branch { return branch }
+        return status.detachedHead ?? String(localized: "Detached HEAD")
+    }
+
+    /// The line under the branch name: the upstream and how far apart they are, or why there's none.
+    var headDetail: String {
+        if status.branch == nil {
+            return status.detachedHead.map { String(localized: "Detached at \($0)") } ?? String(localized: "Detached")
+        }
+        if status.isUnborn { return String(localized: "No commits yet") }
+        guard let upstream = status.upstream else {
+            return remotes.isEmpty ? String(localized: "Local branch") : String(localized: "Not published")
+        }
+        if status.ahead == 0 && status.behind == 0 { return String(localized: "Up to date with \(upstream)") }
+        return upstream
+    }
 
     /// The top of the working tree `status` describes, once found.
     var repositoryRoot: URL? { repository?.root }
@@ -288,6 +322,7 @@ final class SourceControlModel {
     func commit() {
         let message = commitMessage.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !message.isEmpty else { return }
+        cancelMessage()
         let stageEverything = status.staged.isEmpty
         let paths = (status.unstaged + status.conflicted).map(\.path)
         let branch = branchLabel
@@ -347,6 +382,93 @@ final class SourceControlModel {
             busy = nil
             refresh()
         }
+    }
+
+    // MARK: - Branches
+
+    func loadBranches() {
+        guard let repository else { return }
+        isLoadingBranches = branches.isEmpty
+        Task {
+            do {
+                branches = try await repository.branches()
+            } catch {
+                problem = GitProblem.explain(error)
+            }
+            isLoadingBranches = false
+        }
+    }
+
+    /// Switches without forcing; git's refusal (local changes in the way) shows as a problem.
+    func switchBranch(_ branch: GitBranch) {
+        guard !branch.isCurrent else { return }
+        perform(String(localized: "Switching to \(branch.localName)…")) { try await $0.switchBranch(to: branch) } onSuccess: { [weak self] in
+            self?.branches = []
+        }
+    }
+
+    func createBranch(_ typed: String) {
+        let name = GitBranch.sanitize(typed)
+        guard !name.isEmpty else { return }
+        perform(String(localized: "Creating \(name)…")) { try await $0.createBranch(name) } onSuccess: { [weak self] in
+            self?.branches = []
+        }
+    }
+
+    func continueOperation() {
+        guard let operation = status.operation else { return }
+        perform(String(localized: "Continuing…")) { try await $0.continueOperation(operation) }
+    }
+
+    func abortOperation() {
+        guard let operation = status.operation else { return }
+        perform(String(localized: "Aborting…")) { try await $0.abortOperation(operation) }
+    }
+
+    // MARK: - Writing the commit message
+
+    /// What Commit would commit: the staged changes, or everything when nothing is staged.
+    var canWriteMessage: Bool { repository != nil && !status.isClean }
+
+    /// Asks Claude for a message describing what Commit would commit. Never commits; the message lands
+    /// in the field for review. Calling it while writing cancels.
+    func writeMessage() {
+        if isWritingMessage { return cancelMessage() }
+        guard let repository, canWriteMessage else { return }
+        let stagedOnly = !status.staged.isEmpty
+        let untracked = (status.unstaged + status.conflicted).filter { $0.kind == .untracked }.map(\.path)
+        let draft = commitMessage
+        let writer = messageWriter
+        let folder = repository.root
+        messageError = nil
+        isWritingMessage = true
+        messageToken += 1
+        let token = messageToken
+        messageTask = Task {
+            do {
+                let context = try await repository.commitContext(stagedOnly: stagedOnly, untracked: untracked)
+                let message = try await writer.message(for: context, draft: draft, in: folder)
+                try Task.checkCancellation()
+                if messageToken == token { commitMessage = message }
+            } catch is CancellationError {
+            } catch {
+                if !Task.isCancelled {
+                    messageError = error.localizedDescription
+                    Log.app.error("commit message: \(error.localizedDescription, privacy: .public)")
+                }
+            }
+            guard messageToken == token else { return }
+            isWritingMessage = false
+            messageTask = nil
+        }
+    }
+
+    /// Stops writing; the `claude` process is terminated and the field keeps what it had.
+    func cancelMessage() {
+        messageToken += 1
+        messageTask?.cancel()
+        messageTask = nil
+        isWritingMessage = false
     }
 
     // MARK: - Notices

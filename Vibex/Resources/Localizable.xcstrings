@@ -2226,6 +2226,34 @@
         }
       }
     },
+    "A branch with that name already exists." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ветка с таким именем уже есть."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya existe una rama con ese nombre."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有同名分支。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu nomli branch allaqachon bor."
+          }
+        }
+      }
+    },
     "A folder opened for the first time starts with claude running, or a shell when Claude Code isn't installed." : {
       "localizations" : {
         "ru" : {
@@ -2362,6 +2390,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "滑动需要方向，或起点和终点。"
+          }
+        }
+      }
+    },
+    "Abort" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прервать"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abortar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中止"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toʻxtatish"
+          }
+        }
+      }
+    },
+    "Aborting…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прерывание…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abortando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在中止…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toʻxtatilmoqda…"
           }
         }
       }
@@ -3562,6 +3646,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "外观"
+          }
+        }
+      }
+    },
+    "Applying patches" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Применение патчей"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplicando parches"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在应用补丁"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Patchlar qoʻllanmoqda"
           }
         }
       }
@@ -5498,6 +5610,34 @@
         }
       }
     },
+    "Check out %@, tracking %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на %@, отслеживая %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar a %@, siguiendo %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "检出 %@，跟踪 %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ga oʻtish, %@ ni kuzatib"
+          }
+        }
+      }
+    },
     "Checked how it looks" : {
       "localizations" : {
         "ru" : {
@@ -5634,6 +5774,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在检查哪些服务器可以连接…"
+          }
+        }
+      }
+    },
+    "Cherry-pick in progress" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идёт cherry-pick"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cherry-pick en curso"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cherry-pick 进行中"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cherry-pick davom etmoqda"
           }
         }
       }
@@ -6058,6 +6226,34 @@
         }
       }
     },
+    "Claude Code isn't signed in. Run claude in the terminal and log in, then try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code не выполнил вход. Запустите claude в терминале, войдите и попробуйте снова."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code no ha iniciado sesión. Ejecuta claude en la terminal, inicia sesión y vuelve a intentarlo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 尚未登录。请在终端运行 claude 并登录，然后重试。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code tizimga kirmagan. Terminalda claude ni ishga tushirib, kiring va qayta urinib koʻring."
+          }
+        }
+      }
+    },
     "Claude Code stopped unexpectedly." : {
       "localizations" : {
         "ru" : {
@@ -6138,6 +6334,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Claude Code 响应时间过长。"
+          }
+        }
+      }
+    },
+    "Claude didn't write a message. Try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude не написал сообщение. Попробуйте снова."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude no escribió ningún mensaje. Inténtalo de nuevo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 没有写出提交信息。请重试。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude xabar yozmadi. Qayta urinib koʻring."
           }
         }
       }
@@ -7824,6 +8048,34 @@
         }
       }
     },
+    "Continuing…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжение…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在继续…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Davom ettirilmoqda…"
+          }
+        }
+      }
+    },
     "Copied" : {
       "localizations" : {
         "ru" : {
@@ -8888,6 +9140,62 @@
         }
       }
     },
+    "Create a branch here and switch to it. Uncommitted changes come along." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать ветку здесь и перейти на неё. Незафиксированные изменения перенесутся."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea una rama aquí y cambia a ella. Los cambios sin confirmar se mantienen."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在此创建分支并切换过去。未提交的更改会一并带上。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shu yerda branch yaratib, unga oʻtish. Commit qilinmagan oʻzgarishlar birga oʻtadi."
+          }
+        }
+      }
+    },
+    "Create branch %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать ветку %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crear rama %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "创建分支 %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ branchini yaratish"
+          }
+        }
+      }
+    },
     "Create iPhone" : {
       "localizations" : {
         "ru" : {
@@ -9584,6 +9892,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "桌面、文稿和下载"
+          }
+        }
+      }
+    },
+    "Detached" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсоединён"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desacoplado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "游离"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajratilgan"
+          }
+        }
+      }
+    },
+    "Detached at %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсоединён на %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desacoplado en %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "游离于 %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ da ajratilgan"
           }
         }
       }
@@ -11880,6 +12244,34 @@
         }
       }
     },
+    "from %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "от %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "desde %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基于 %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dan"
+          }
+        }
+      }
+    },
     "From %@ · %@" : {
       "localizations" : {
         "ru" : {
@@ -12296,6 +12688,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Git 无法登录远程仓库。请在终端里运行一次 git push 来保存凭据。"
+          }
+        }
+      }
+    },
+    "Git doesn't allow that branch name." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git не допускает такое имя ветки."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git no admite ese nombre de rama."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git 不允许这个分支名。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Git bunday branch nomiga ruxsat bermaydi."
           }
         }
       }
@@ -14710,6 +15130,62 @@
         }
       }
     },
+    "Local" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальные"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Locales"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalliy"
+          }
+        }
+      }
+    },
+    "Local branch" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Локальная ветка"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rama local"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本地分支"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalliy branch"
+          }
+        }
+      }
+    },
     "Lock" : {
       "localizations" : {
         "ru" : {
@@ -15350,6 +15826,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "合并更改"
+          }
+        }
+      }
+    },
+    "Merge in progress" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идёт слияние"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusión en curso"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合并进行中"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merge davom etmoqda"
+          }
+        }
+      }
+    },
+    "Merging %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слияние %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fusionando %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在合并 %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ merge qilinmoqda"
           }
         }
       }
@@ -16166,6 +16698,34 @@
         }
       }
     },
+    "No branches match" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет подходящих веток"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ninguna rama coincide"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有匹配的分支"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mos branch yoʻq"
+          }
+        }
+      }
+    },
     "No bundle id" : {
       "localizations" : {
         "ru" : {
@@ -16246,6 +16806,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有命令"
+          }
+        }
+      }
+    },
+    "No commits yet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коммитов пока нет"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay commits"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "还没有提交"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hali commitlar yoʻq"
           }
         }
       }
@@ -16922,6 +17510,34 @@
         }
       }
     },
+    "Not published" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не опубликована"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin publicar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未发布"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eʼlon qilinmagan"
+          }
+        }
+      }
+    },
     "Not used here: the .mcp.json one wins" : {
       "localizations" : {
         "ru" : {
@@ -17114,6 +17730,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有正在运行的内容"
+          }
+        }
+      }
+    },
+    "Nothing to describe yet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока нечего описывать"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay nada que describir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无可描述的内容"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hozircha tasvirlanadigan narsa yoʻq"
           }
         }
       }
@@ -19890,6 +20534,118 @@
         }
       }
     },
+    "Ready to continue." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Можно продолжить."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo para continuar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以继续了。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Davom ettirish mumkin."
+          }
+        }
+      }
+    },
+    "Rebase in progress" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идёт rebase"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebase en curso"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rebase 进行中"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebase davom etmoqda"
+          }
+        }
+      }
+    },
+    "Rebasing %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebase %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haciendo rebase de %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在 rebase %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ rebase qilinmoqda"
+          }
+        }
+      }
+    },
+    "Rebasing %@ onto %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rebase %@ на %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haciendo rebase de %@ sobre %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在将 %@ rebase 到 %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ni %@ ustiga rebase qilinmoqda"
+          }
+        }
+      }
+    },
     "Recent" : {
       "localizations" : {
         "ru" : {
@@ -20478,6 +21234,34 @@
         }
       }
     },
+    "Resolve the conflicts below and stage them, then continue." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите конфликты ниже, проиндексируйте их и продолжите."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resuelve los conflictos de abajo, prepáralos y continúa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解决下方的冲突并暂存，然后继续。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyidagi konfliktlarni hal qilib, stage qiling, soʻng davom ettiring."
+          }
+        }
+      }
+    },
     "Restart to Update" : {
       "localizations" : {
         "ru" : {
@@ -20670,6 +21454,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        }
+      }
+    },
+    "Revert in progress" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Идёт revert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revert en curso"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "revert 进行中"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revert davom etmoqda"
           }
         }
       }
@@ -22774,6 +23586,34 @@
         }
       }
     },
+    "Show Remote Branches" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать удалённые ветки"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar ramas remotas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "显示远程分支"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masofaviy branchlarni koʻrsatish"
+          }
+        }
+      }
+    },
     "Show the terminal" : {
       "localizations" : {
         "ru" : {
@@ -23526,6 +24366,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "软件更新"
+          }
+        }
+      }
+    },
+    "Some files still have conflicts. Resolve them and stage them, then continue." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В некоторых файлах ещё есть конфликты. Разрешите их, проиндексируйте и продолжите."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Algunos archivos aún tienen conflictos. Resuélvelos, prepáralos y continúa."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "部分文件仍有冲突。请解决并暂存，然后继续。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baʼzi fayllarda hali konfliktlar bor. Ularni hal qilib, stage qiling, soʻng davom ettiring."
           }
         }
       }
@@ -24398,6 +25266,34 @@
         }
       }
     },
+    "Stop writing (Esc)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановить (Esc)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dejar de escribir (Esc)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "停止撰写 (Esc)"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yozishni toʻxtatish (Esc)"
+          }
+        }
+      }
+    },
     "Stopped" : {
       "localizations" : {
         "ru" : {
@@ -24594,6 +25490,34 @@
         }
       }
     },
+    "Switch or create a branch" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить или создать ветку"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar o crear una rama"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换或创建分支"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branchni almashtirish yoki yaratish"
+          }
+        }
+      }
+    },
     "Switch to %@" : {
       "localizations" : {
         "ru" : {
@@ -24618,6 +25542,118 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "切换到 %@"
+          }
+        }
+      }
+    },
+    "Switch to %@ (tracks %@)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на %@ (отслеживает %@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar a %@ (sigue %@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换到 %@（跟踪 %@）"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ga oʻtish (%@ ni kuzatadi)"
+          }
+        }
+      }
+    },
+    "Switch to or create a branch" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти на ветку или создать новую"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia a una rama o crea una"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换到分支或创建新分支"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Branchga oʻting yoki yangisini yarating"
+          }
+        }
+      }
+    },
+    "Switching to %@…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переход на %@…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiando a %@…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在切换到 %@…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ga oʻtilmoqda…"
+          }
+        }
+      }
+    },
+    "Switching would overwrite files you've changed. Commit or stash them first." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переход перезапишет изменённые вами файлы. Сначала зафиксируйте их или уберите в stash."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar sobrescribiría archivos que has modificado. Haz commit o guárdalos con stash primero."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "切换会覆盖你修改过的文件。请先提交或 stash。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻtish siz oʻzgartirgan fayllarni ustidan yozib yuboradi. Avval ularni commit yoki stash qiling."
           }
         }
       }
@@ -25122,6 +26158,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "对话已占 Claude 容量的 %lld%%。点按以压缩。"
+          }
+        }
+      }
+    },
+    "The current branch" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущая ветка"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La rama actual"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "当前分支"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joriy branch"
           }
         }
       }
@@ -25738,6 +26802,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "YAML 无法读取：%@"
+          }
+        }
+      }
+    },
+    "There are no changes to describe." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет изменений для описания."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay cambios que describir."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有可描述的更改。"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasvirlanadigan oʻzgarishlar yoʻq."
           }
         }
       }
@@ -27166,6 +28258,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未跟踪的文件会移到废纸篓。你可以在侧边栏中撤销。"
+          }
+        }
+      }
+    },
+    "Up to date with %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Совпадает с %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al día con %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "与 %@ 同步"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bilan bir xil"
           }
         }
       }
@@ -29344,6 +30464,62 @@
         }
       }
     },
+    "Write a message for all changes with Claude (⌥⌘G)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написать сообщение для всех изменений с Claude (⌥⌘G)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir un mensaje para todos los cambios con Claude (⌥⌘G)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 Claude 为所有更改撰写提交信息 (⌥⌘G)"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcha oʻzgarishlar uchun Claude bilan xabar yozish (⌥⌘G)"
+          }
+        }
+      }
+    },
+    "Write a message for the staged changes with Claude (⌥⌘G)" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Написать сообщение для проиндексированных изменений с Claude (⌥⌘G)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribir un mensaje para los cambios preparados con Claude (⌥⌘G)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 Claude 为已暂存的更改撰写提交信息 (⌥⌘G)"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stage qilingan oʻzgarishlar uchun Claude bilan xabar yozish (⌥⌘G)"
+          }
+        }
+      }
+    },
     "Write Tests for This App" : {
       "localizations" : {
         "ru" : {
@@ -29424,6 +30600,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在写入 %@…"
+          }
+        }
+      }
+    },
+    "Writing a message…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пишем сообщение…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escribiendo un mensaje…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在撰写提交信息…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xabar yozilmoqda…"
           }
         }
       }

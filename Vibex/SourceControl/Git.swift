@@ -57,6 +57,12 @@ nonisolated struct GitStatus: Equatable, Sendable {
     var staged: [GitChange] = []
     var unstaged: [GitChange] = []
     var conflicted: [GitChange] = []
+    /// The branch has no commits yet.
+    var isUnborn = false
+    /// HEAD's short hash while detached (read from the git directory, not from status).
+    var detachedHead: String?
+    /// A rebase, merge, cherry-pick or revert waiting to be continued or aborted.
+    var operation: GitOperation?
 
     var changeCount: Int { Set((staged + unstaged + conflicted).map(\.path)).count }
     var isClean: Bool { staged.isEmpty && unstaged.isEmpty && conflicted.isEmpty }
@@ -110,6 +116,7 @@ nonisolated struct GitStatus: Equatable, Sendable {
         }
         for prefix in ["No commits yet on ", "Initial commit on "] where head.hasPrefix(prefix) {
             head = String(head.dropFirst(prefix.count))
+            isUnborn = true
         }
         if let dots = head.range(of: "...") {
             branch = String(head[..<dots.lowerBound])
@@ -145,6 +152,122 @@ nonisolated enum GitError: Error, LocalizedError {
         case .notInstalled: String(localized: "Git is not installed. Install Xcode or its Command Line Tools.")
         case let .failed(message): message
         }
+    }
+}
+
+/// Something git started and left half done, read from the files it keeps in the git directory.
+nonisolated struct GitOperation: Equatable, Sendable {
+    enum Kind: Sendable { case rebase, merge, cherryPick, revert, applyMailbox }
+
+    var kind: Kind
+    /// The branch being rebased, or the branch being merged in, when git recorded it.
+    var branch: String?
+    /// The short hash a rebase replays onto.
+    var onto: String?
+
+    /// The words for `git <verb> --continue` and `--abort`.
+    var verb: String {
+        switch kind {
+        case .rebase: "rebase"
+        case .merge: "merge"
+        case .cherryPick: "cherry-pick"
+        case .revert: "revert"
+        case .applyMailbox: "am"
+        }
+    }
+
+    var title: String {
+        switch kind {
+        case .rebase:
+            if let branch, let onto { return String(localized: "Rebasing \(branch) onto \(onto)") }
+            if let branch { return String(localized: "Rebasing \(branch)") }
+            return String(localized: "Rebase in progress")
+        case .merge:
+            if let branch { return String(localized: "Merging \(branch)") }
+            return String(localized: "Merge in progress")
+        case .cherryPick: return String(localized: "Cherry-pick in progress")
+        case .revert: return String(localized: "Revert in progress")
+        case .applyMailbox: return String(localized: "Applying patches")
+        }
+    }
+
+    /// What the git directory says is in progress. Only file checks, so it's free on every refresh.
+    static func read(gitDirectory: URL) -> GitOperation? {
+        let fileManager = FileManager.default
+        func exists(_ name: String) -> Bool { fileManager.fileExists(atPath: gitDirectory.appendingPathComponent(name).path) }
+        func text(_ name: String) -> String? {
+            (try? String(contentsOf: gitDirectory.appendingPathComponent(name), encoding: .utf8))?
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        func branch(_ headName: String?) -> String? {
+            guard let headName, !headName.isEmpty, headName != "detached HEAD" else { return nil }
+            return headName.hasPrefix("refs/heads/") ? String(headName.dropFirst("refs/heads/".count)) : headName
+        }
+        for folder in ["rebase-merge", "rebase-apply"] where exists(folder) {
+            if folder == "rebase-apply", exists("rebase-apply/applying") { return GitOperation(kind: .applyMailbox) }
+            return GitOperation(
+                kind: .rebase,
+                branch: branch(text("\(folder)/head-name")),
+                onto: text("\(folder)/onto").map { String($0.prefix(7)) }
+            )
+        }
+        if exists("MERGE_HEAD") { return GitOperation(kind: .merge, branch: text("MERGE_MSG").flatMap { mergedBranch(fromMessage: $0) }) }
+        if exists("CHERRY_PICK_HEAD") { return GitOperation(kind: .cherryPick) }
+        if exists("REVERT_HEAD") { return GitOperation(kind: .revert) }
+        return nil
+    }
+
+    /// "Merge branch 'feature' into main" → feature; "Merge remote-tracking branch 'origin/x'" → origin/x.
+    static func mergedBranch(fromMessage message: String) -> String? {
+        guard let first = message.split(separator: "\n").first, first.hasPrefix("Merge "),
+              let open = first.firstIndex(of: "'") else { return nil }
+        let rest = first[first.index(after: open)...]
+        guard let close = rest.firstIndex(of: "'") else { return nil }
+        return String(rest[..<close])
+    }
+}
+
+/// One branch from `git for-each-ref`.
+nonisolated struct GitBranch: Equatable, Sendable, Identifiable {
+    /// `main`, or `origin/main` for a remote branch.
+    var name: String
+    var isRemote: Bool
+    var isCurrent: Bool
+    var date: Date?
+    var upstream: String?
+
+    var id: String { (isRemote ? "remote/" : "local/") + name }
+
+    /// The local name a remote branch would get: `origin/feature/x` → `feature/x`.
+    var localName: String {
+        guard isRemote, let slash = name.firstIndex(of: "/") else { return name }
+        return String(name[name.index(after: slash)...])
+    }
+
+    static let format = "%(refname)%00%(refname:short)%00%(committerdate:unix)%00%(upstream:short)%00%(HEAD)"
+
+    /// Lines of `for-each-ref --format=<format>`, newest first as git sorted them. Skips `origin/HEAD`.
+    static func parse(_ output: String) -> [GitBranch] {
+        output.split(separator: "\n").compactMap { line in
+            let fields = line.split(separator: "\0", omittingEmptySubsequences: false).map(String.init)
+            guard fields.count >= 5 else { return nil }
+            let isRemote = fields[0].hasPrefix("refs/remotes/")
+            guard fields[0].hasPrefix("refs/heads/") || isRemote, !(isRemote && fields[0].hasSuffix("/HEAD")) else { return nil }
+            return GitBranch(
+                name: fields[1],
+                isRemote: isRemote,
+                isCurrent: fields[4] == "*",
+                date: TimeInterval(fields[2]).map(Date.init(timeIntervalSince1970:)),
+                upstream: fields[3].isEmpty ? nil : fields[3]
+            )
+        }
+    }
+
+    /// What someone typed, made into a name git accepts: spaces become dashes, the rest is git's call.
+    static func sanitize(_ typed: String) -> String {
+        typed.trimmingCharacters(in: .whitespacesAndNewlines)
+            .split(whereSeparator: \.isWhitespace)
+            .joined(separator: "-")
     }
 }
 
@@ -230,6 +353,18 @@ nonisolated struct GitProblem: Equatable, Sendable {
         if text.contains("not possible to fast-forward") || text.contains("divergent branches") || text.contains("diverging branches") {
             return problem(String(localized: "Your branch and the remote have both moved on. Merge or rebase in the terminal."))
         }
+        if text.contains("would be overwritten by checkout") || text.contains("would be overwritten by switch") {
+            return problem(String(localized: "Switching would overwrite files you've changed. Commit or stash them first."))
+        }
+        if text.contains("already exists") && text.contains("branch") {
+            return problem(String(localized: "A branch with that name already exists."))
+        }
+        if text.contains("is not a valid branch name") {
+            return problem(String(localized: "Git doesn't allow that branch name."))
+        }
+        if text.contains("you must edit all merge conflicts") || text.contains("unmerged paths") || text.contains("fix conflicts") || text.contains("resolve all conflicts") {
+            return problem(String(localized: "Some files still have conflicts. Resolve them and stage them, then continue."))
+        }
         if text.contains("would be overwritten by merge") {
             return problem(String(localized: "Pulling would overwrite files you've changed. Commit or discard them first."))
         }
@@ -279,7 +414,95 @@ nonisolated struct GitRepository: Sendable {
     @concurrent func status() async throws -> GitStatus {
         let result = try run(["status", "--porcelain=v1", "--branch", "-z", "--untracked-files=all"])
         try result.check()
-        return GitStatus.parse(result.output)
+        var status = GitStatus.parse(result.output)
+        // The rest comes from files in the git directory: still one git process per refresh.
+        if let gitDirectory = Self.gitDirectory(of: root) {
+            status.operation = GitOperation.read(gitDirectory: gitDirectory)
+            if status.branch == nil { status.detachedHead = Self.detachedHead(in: gitDirectory) }
+        }
+        return status
+    }
+
+    /// `.git`, or where a worktree's or submodule's `.git` file points.
+    static func gitDirectory(of root: URL) -> URL? {
+        let dotGit = root.appendingPathComponent(".git")
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: dotGit.path, isDirectory: &isDirectory) else { return nil }
+        if isDirectory.boolValue { return dotGit }
+        guard let text = try? String(contentsOf: dotGit, encoding: .utf8), text.hasPrefix("gitdir: ") else { return nil }
+        let path = text.dropFirst("gitdir: ".count).trimmingCharacters(in: .whitespacesAndNewlines)
+        return path.hasPrefix("/") ? URL(fileURLWithPath: path) : root.appendingPathComponent(path).standardizedFileURL
+    }
+
+    /// The short hash in `HEAD` when it names a commit rather than a branch.
+    static func detachedHead(in gitDirectory: URL) -> String? {
+        guard let head = try? String(contentsOf: gitDirectory.appendingPathComponent("HEAD"), encoding: .utf8) else { return nil }
+        let value = head.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.hasPrefix("ref:"), value.count >= 7, value.allSatisfy(\.isHexDigit) else { return nil }
+        return String(value.prefix(7))
+    }
+
+    // MARK: - Branches
+
+    /// Local branches, then remote ones, each newest commit first.
+    @concurrent func branches() async throws -> [GitBranch] {
+        let output = try run(["for-each-ref", "--sort=-committerdate", "--format=\(GitBranch.format)", "refs/heads", "refs/remotes"]).checkedOutput()
+        let all = GitBranch.parse(output)
+        return all.filter { !$0.isRemote } + all.filter(\.isRemote)
+    }
+
+    /// Switches without `--force`: when local changes would be overwritten git refuses, and says which files.
+    @concurrent func switchBranch(to branch: GitBranch) async throws {
+        if branch.isRemote {
+            let locals = (try? run(["for-each-ref", "--format=%(refname:short)", "refs/heads"]).checkedOutput()) ?? ""
+            if locals.split(separator: "\n").contains(Substring(branch.localName)) {
+                try run(["switch", "--no-guess", branch.localName]).check()
+            } else {
+                try run(["switch", "--track", branch.name]).check()
+            }
+        } else {
+            try run(["switch", "--no-guess", branch.name]).check()
+        }
+    }
+
+    /// A new branch from HEAD, switched to; uncommitted changes come along.
+    @concurrent func createBranch(_ name: String) async throws {
+        try run(["switch", "-c", name]).check()
+    }
+
+    @concurrent func continueOperation(_ operation: GitOperation) async throws {
+        try run([operation.verb, "--continue"]).check()
+    }
+
+    @concurrent func abortOperation(_ operation: GitOperation) async throws {
+        try run([operation.verb, "--abort"]).check()
+    }
+
+    // MARK: - Commit message context
+
+    /// What Commit would commit, for writing its message: the staged diff, or with nothing staged
+    /// every change including new files (Commit stages them all first).
+    @concurrent func commitContext(stagedOnly: Bool, untracked: [String]) async throws -> CommitContext {
+        let hasHead = (try? run(["rev-parse", "--verify", "--quiet", "HEAD"]).check()) != nil
+        var base = ["diff", "--no-color", "--no-ext-diff", "-M"]
+        if stagedOnly { base.append("--cached") } else if hasHead { base.append("HEAD") }
+        let diff = try run(base, limit: Self.diffLimit)
+        try diff.check()
+        let stat = (try? run(base + ["--stat=120"]).checkedOutput()) ?? ""
+        let subjects = hasHead ? ((try? run(["log", "-n", "15", "--format=%s"]).checkedOutput()) ?? "") : ""
+        var newFiles: [CommitContext.NewFile] = []
+        if !stagedOnly {
+            for path in untracked.prefix(CommitMessagePrompt.maxNewFiles) {
+                newFiles.append(CommitContext.NewFile.read(path: path, in: root))
+            }
+        }
+        return CommitContext(
+            diff: diff.output,
+            stat: stat,
+            subjects: subjects.split(separator: "\n").map(String.init),
+            newFiles: newFiles,
+            omittedNewFiles: stagedOnly ? 0 : max(0, untracked.count - CommitMessagePrompt.maxNewFiles)
+        )
     }
 
     @concurrent func diff(for change: GitChange) async throws -> FileDiff {
@@ -484,6 +707,7 @@ nonisolated struct GitRepository: Sendable {
         environment["GIT_TERMINAL_PROMPT"] = "0"   // never hang waiting for a password
         environment["GIT_OPTIONAL_LOCKS"] = "0"    // status must not fight the user's own git commands
         environment["LC_ALL"] = "C"
+        environment["GIT_EDITOR"] = "true"         // `--continue` keeps git's message instead of opening an editor
         environment["PATH"] = Toolchain.path(appending: environment["PATH"])
         process.environment = environment
         let output = Pipe()

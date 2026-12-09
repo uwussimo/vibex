@@ -203,6 +203,7 @@ extension EnvironmentValues {
 struct DesignHitArea: ViewModifier {
     let node: DesignNode
     @Environment(\.designEditing) private var editing
+    @Environment(\.designLayoutProbe) private var probe
 
     func body(content: Content) -> some View {
         if let editing, node.kind != .spacer {
@@ -219,6 +220,8 @@ struct DesignHitArea: ViewModifier {
                 // Only says where it is: the outlines are drawn once per screen, so hovering
                 // doesn't ask every element of every screen whether it's the one.
                 .transformAnchorPreference(key: DesignElementAnchors.self, value: .bounds) { $0[node.path] = $1 }
+        } else if let probe {
+            content.background { probe.reader(for: node.path) }
         } else {
             content
         }
