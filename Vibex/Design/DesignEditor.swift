@@ -203,6 +203,7 @@ extension EnvironmentValues {
 struct DesignHitArea: ViewModifier {
     let node: DesignNode
     @Environment(\.designEditing) private var editing
+    @Environment(\.designLayoutProbe) private var probe
 
     func body(content: Content) -> some View {
         if let editing, node.kind != .spacer {
@@ -217,6 +218,8 @@ struct DesignHitArea: ViewModifier {
                     }
                 }
                 .overlay { DesignElementOutline(model: editing.model, screen: editing.screen, path: node.path).allowsHitTesting(false) }
+        } else if let probe {
+            content.background { probe.reader(for: node.path) }
         } else {
             content
         }
