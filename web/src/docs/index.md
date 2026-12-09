@@ -4,7 +4,7 @@ description: What Vibex is and how the pieces fit together.
 group: Getting started
 order: 1
 ---
-Vibex is a native Mac workspace for coding agents. It puts Claude Code in a real terminal next to a live iOS Simulator, a browser, Git, a design canvas and a QA runner, all in one window per project. Then it gives the agent **57 MCP tools** so it can run what it builds, look at it, tap it and fix what it finds.
+Vibex is a native Mac workspace for coding agents. It puts Claude Code in a real terminal next to a live iOS Simulator, a browser, Git, a design canvas and a QA runner (beta), all in one window per project. Then it gives the agent **58 MCP tools** so it can run what it builds, look at it, tap it and fix what it finds.
 
 You keep working the way you do now. It is the real Claude Code, with your `CLAUDE.md`, skills, hooks and MCP servers. Vibex adds the eyes and hands.
 

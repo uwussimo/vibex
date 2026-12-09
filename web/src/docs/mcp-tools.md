@@ -1,6 +1,6 @@
 ---
 title: MCP tools reference
-description: All 57 tools Vibex gives an agent, by group.
+description: All 58 tools Vibex gives an agent, by group.
 group: Agents
 order: 21
 tools: true

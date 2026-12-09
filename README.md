@@ -6,7 +6,7 @@
 
 <p align="center">
   The agentic development workspace for Mac:<br>
-  <b>Claude Code · a live iOS Simulator · a browser · Git · your servers</b> in one window, with 57 MCP tools so the agent can see, tap and test what it builds.
+  <b>Claude Code · a live iOS Simulator · a browser · Git · your servers</b> in one window, with 58 MCP tools so the agent can see, tap and test what it builds.
 </p>
 
 <p align="center"><a href="https://vibex.cc/">vibex.cc</a> (English, Русский, Oʻzbekcha, Español, 简体中文) · free and open source under the <a href="LICENSE">MIT license</a></p>
