@@ -15,7 +15,12 @@ enum WebViewFactory {
         configuration.preferences.isElementFullscreenEnabled = true
         configuration.preferences.isFraudulentWebsiteWarningEnabled = true
         configuration.setURLSchemeHandler(NewTabSchemeHandler.shared, forURLScheme: NewTabPage.scheme)
+        return make(configuration: configuration)
+    }
 
+    /// A web view for a configuration WebKit handed over, as for a window a page opened: that one
+    /// already carries the settings above and must be used as it is.
+    static func make(configuration: WKWebViewConfiguration) -> WKWebView {
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = true
         webView.allowsMagnification = true

@@ -29,13 +29,13 @@ enum BrowserTools {
                 return .text(try await auto().navigate(url, in: try auto().tab(args.int("tab"))))
             },
             Tool(name: "browser_back", description: "Go back in a tab's history.", inputSchema: Schema.object(tabArg)) { args in
-                let tab = try auto().tab(args.int("tab")); tab.webView.goBack(); return .text(try await auto().waitForLoad(tab, timeout: 10))
+                .text(try await auto().goBack(try auto().tab(args.int("tab"))))
             },
             Tool(name: "browser_forward", description: "Go forward in a tab's history.", inputSchema: Schema.object(tabArg)) { args in
-                let tab = try auto().tab(args.int("tab")); tab.webView.goForward(); return .text(try await auto().waitForLoad(tab, timeout: 10))
+                .text(try await auto().goForward(try auto().tab(args.int("tab"))))
             },
             Tool(name: "browser_reload", description: "Reload a tab.", inputSchema: Schema.object(tabArg)) { args in
-                let tab = try auto().tab(args.int("tab")); tab.webView.reload(); return .text(try await auto().waitForLoad(tab, timeout: 15))
+                .text(try await auto().reload(try auto().tab(args.int("tab"))))
             },
             Tool(name: "browser_snapshot", description: "Compact accessibility-style tree of the page: roles, names, states and element refs like [ref=e12]. Call it before clicking or typing, and again after the page changes; refs are invalidated by each snapshot.", inputSchema: Schema.object(tabArg)) { args in
                 .text(try await auto().snapshot(try auto().tab(args.int("tab"))))
@@ -60,6 +60,11 @@ enum BrowserTools {
             },
             Tool(name: "browser_evaluate", description: "Run JavaScript in the page and return the result as JSON. Promises are awaited. Powerful; prefer the ref-based tools for normal interaction.", inputSchema: Schema.object(["js": Schema.string("JavaScript expression or statements")].merging(tabArg) { a, _ in a }, required: ["js"])) { args in
                 .text(try await auto().run(javaScript: try args.requireString("js"), in: try auto().tab(args.int("tab"))))
+            },
+            Tool(name: "browser_dialog", description: "Answer the alert, confirm, prompt or camera/microphone request a page is showing. While one is open the page is paused and other browser tools report it instead of running. accept is OK/Allow, dismiss is Cancel/Don't Allow.", inputSchema: Schema.object(["action": Schema.string("accept or dismiss"), "text": Schema.string("Text to answer a prompt with (accept only)")].merging(tabArg) { a, _ in a }, required: ["action"])) { args in
+                let action = try args.requireString("action")
+                guard action == "accept" || action == "dismiss" else { throw ToolError("action must be accept or dismiss") }
+                return .text(try auto().answerDialog(accept: action == "accept", text: args.string("text"), in: try auto().tab(args.int("tab"))))
             },
             Tool(name: "browser_console", description: "Console messages and uncaught errors the tab logged (newest last).", inputSchema: Schema.object(["clear": Schema.boolean("Clear the buffer after reading"), "level": Schema.string("Only this level: log, info, warn, error")].merging(tabArg) { a, _ in a })) { args in
                 let tab = try auto().tab(args.int("tab"))

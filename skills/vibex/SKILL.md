@@ -77,6 +77,8 @@ happened.
 - Pass `clear: true` to `browser_console` and `browser_requests` before reproducing a bug, so that what you
   read next comes from your reproduction.
 - `browser_evaluate` runs JavaScript when nothing else fits. Prefer refs for anything the user would do.
+- A page showing `alert()`, `confirm()` or `prompt()` is paused, and browser tools say so instead of running.
+  Answer it with `browser_dialog {action: "accept" | "dismiss", text}`.
 
 ## Designing before building
 
