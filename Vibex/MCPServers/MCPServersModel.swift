@@ -2,251 +2,341 @@ import Foundation
 import Observation
 import os
 
-/// An MCP server Claude Code is set up to use.
-nonisolated struct InstalledMCPServer: Identifiable, Equatable, Sendable {
-    /// Claude Code's scopes: every project (user), this project shared through `.mcp.json` (project),
-    /// or this project on this Mac only (local).
-    enum Scope: String, Sendable, CaseIterable { case user, project, local }
-
-    var name: String
-    var scope: Scope
-    /// The command or URL, for the row's second line.
-    var detail: String
-    /// Where Claude Code gets a server that isn't in its config files ("Plugin", "claude.ai"); Vibex can't remove those.
-    var origin: String?
-    var id: String { "\(origin ?? scope.rawValue)|\(name)" }
-    /// "plugin:figma:figma" → "figma"
-    var displayName: String {
-        if name.hasPrefix("plugin:") { return name.split(separator: ":").last.map(String.init) ?? name }
-        if name.hasPrefix("claude.ai ") { return String(name.dropFirst("claude.ai ".count)) }
-        return name
-    }
-    /// Vibex's own server, which Vibex manages.
-    var isVibex: Bool { name == "vibex" }
-}
-
-/// Whether Claude Code can actually use a server, from `claude mcp list`.
-nonisolated enum MCPHealth: Equatable, Sendable {
-    case connected
-    /// A remote server that signs in with OAuth: `/mcp` in Claude Code does it.
-    case needsSignIn
-    /// A `.mcp.json` server Claude Code hasn't been allowed to start in this project yet.
-    case waitingForApproval
-    case failed
-
-    /// "clickup: https://mcp.clickup.com/mcp (HTTP) - ✔ Connected" → ("clickup", target, .connected)
-    static func parse(_ output: String) -> [(name: String, target: String, health: MCPHealth)] {
-        output.split(separator: "\n").compactMap { line in
-            guard let colon = line.range(of: ": "), let dash = line.range(of: " - ", options: .backwards), colon.upperBound <= dash.lowerBound else { return nil }
-            let name = String(line[..<colon.lowerBound])
-            let target = String(line[colon.upperBound..<dash.lowerBound]).replacingOccurrences(of: " (HTTP)", with: "").replacingOccurrences(of: " (SSE)", with: "")
-            let status = line[dash.upperBound...].lowercased()
-            let health: MCPHealth = status.contains("connected") && !status.contains("failed") ? .connected
-                : status.contains("auth") ? .needsSignIn
-                : status.contains("approval") ? .waitingForApproval
-                : .failed
-            return (name, target, health)
-        }
-    }
-}
-
-/// Reads Claude Code's MCP config and changes it with the `claude` CLI, so installs land exactly
-/// where Claude Code expects them.
-nonisolated enum MCPServersStore {
-    static var claudeJSON: URL { FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".claude.json") }
-
-    static func installed(project: URL, claudeJSON: URL = claudeJSON) -> [InstalledMCPServer] {
-        var servers: [InstalledMCPServer] = []
-        let config = (try? Data(contentsOf: claudeJSON)).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] } ?? [:]
-        servers += list(config["mcpServers"], scope: .user)
-        let projects = config["projects"] as? [String: Any] ?? [:]
-        servers += list((projects[project.path] as? [String: Any])?["mcpServers"], scope: .local)
-        let shared = (try? Data(contentsOf: project.appendingPathComponent(".mcp.json"))).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
-        servers += list(shared?["mcpServers"], scope: .project)
-        return servers
-    }
-
-    private static func list(_ value: Any?, scope: InstalledMCPServer.Scope) -> [InstalledMCPServer] {
-        guard let servers = value as? [String: Any] else { return [] }
-        return servers.compactMap { name, raw in
-            let entry = raw as? [String: Any] ?? [:]
-            let detail: String
-            if let url = entry["url"] as? String {
-                detail = url
-            } else {
-                let command = entry["command"] as? String ?? ""
-                let arguments = (entry["args"] as? [String] ?? []).joined(separator: " ")
-                detail = [command, arguments].filter { !$0.isEmpty }.joined(separator: " ")
-            }
-            return InstalledMCPServer(name: name, scope: scope, detail: detail, origin: nil)
-        }
-        .sorted { $0.name < $1.name }
-    }
-
-    /// `claude mcp list` in the project folder: every server Claude Code would load there, including
-    /// plugins' and claude.ai's, with whether it connects. Takes a few seconds; it starts each one.
-    @concurrent static func health(in folder: URL) async -> [(name: String, target: String, health: MCPHealth)] {
-        guard let output = try? await claudeOutput(["mcp", "list"], in: folder) else { return [] }
-        return MCPHealth.parse(output)
-    }
-
-    /// Runs `claude <arguments>` in the project folder (project scope writes `.mcp.json` there).
-    @concurrent static func claude(_ arguments: [String], in folder: URL) async throws {
-        _ = try await claudeOutput(arguments, in: folder)
-    }
-
-    @concurrent private static func claudeOutput(_ arguments: [String], in folder: URL) async throws -> String {
-        guard let binary = ClaudeCodeRegistrar.findClaude() else {
-            throw GitError.failed(String(localized: "Claude Code isn't installed. Install it from Settings › Get Started."))
-        }
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: binary)
-        process.arguments = arguments
-        process.currentDirectoryURL = folder
-        process.environment = ClaudeCodeRegistrar.environment(forBinary: binary)
-        let errors = Pipe()
-        let output = Pipe()
-        process.standardError = errors
-        process.standardOutput = output
-        process.standardInput = FileHandle.nullDevice
-        try process.run()
-        // Read before waiting, so a full pipe can't stall the process.
-        let out = output.fileHandleForReading.readDataToEndOfFile()
-        let err = errors.fileHandleForReading.readDataToEndOfFile()
-        process.waitUntilExit()
-        guard process.terminationStatus == 0 else {
-            let message = String(decoding: err, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines)
-            throw GitError.failed(message.isEmpty ? "claude exited with \(process.terminationStatus)" : message)
-        }
-        return String(decoding: out, as: UTF8.self)
-    }
-}
-
-/// The MCP sidebar and marketplace: what's installed, featured servers, and registry search.
+/// The MCP sidebar and marketplace: what's installed, whether it connects, featured servers, and
+/// registry search. Reads Claude Code's files off the main actor and changes them only through
+/// `claude mcp`, then reads them again, so what it shows is what Claude Code has.
 @Observable
 final class MCPServersModel {
+    /// A server being added, removed or put back, by `InstalledMCPServer.id` or spec name.
+    enum Activity: Equatable { case installing, removing }
+
+    /// A short-lived message above the list.
+    enum Notice: Equatable {
+        /// Removed, with what it takes to put it back.
+        case removed(InstalledMCPServer)
+    }
+
+    struct PendingInstall: Equatable {
+        var spec: MCPServerSpec
+        var scope: InstalledMCPServer.Scope
+    }
+
+    // Config
     private(set) var installed: [InstalledMCPServer] = []
-    /// From `claude mcp list`, by server name; empty until the first check finishes.
+    /// False until the config has been read once, so the sidebar can tell "loading" from "none".
+    private(set) var hasLoaded = false
+    /// `~/.claude.json` couldn't be read; the last good list stays on screen.
+    private(set) var configProblem: String?
+    /// Names in more than one scope, by row id: the scope that wins instead.
+    private(set) var shadowedBy: [String: InstalledMCPServer.Scope] = [:]
+
+    // Health, from `claude mcp list`
     private(set) var health: [String: MCPHealth] = [:]
     /// Servers Claude Code gets from plugins and claude.ai rather than its config files.
     private(set) var external: [InstalledMCPServer] = []
     private(set) var isCheckingHealth = false
+    private(set) var healthCheckedAt: Date?
+    private(set) var healthProblem: String?
+
+    // Actions
+    private(set) var activity: [String: Activity] = [:]
+    private(set) var notice: Notice?
+    /// The last install or remove that failed.
+    var actionProblem: String?
+    /// The server waiting on API keys or tokens before it can be installed.
+    var pendingInstall: PendingInstall?
+
+    // Search
+    var query = "" {
+        didSet { if query != oldValue { scheduleSearch() } }
+    }
     private(set) var results: [MCPServerSpec] = []
     private(set) var isSearching = false
-    private(set) var installing: Set<String> = []
-    var query = "" {
-        didSet { scheduleSearch() }
-    }
-    var problem: String?
-    /// The server waiting on API keys or tokens before it can be installed.
-    var pendingInstall: (spec: MCPServerSpec, scope: InstalledMCPServer.Scope)?
+    private(set) var searchProblem: String?
+
     let featured = MCPFeatured.servers
     let folder: URL
-    private var searchTask: Task<Void, Never>?
+    var projectName: String { folder.lastPathComponent }
+    /// Types a command into a new terminal tab in this project; set by the window.
+    @ObservationIgnored var runInTerminal: ((String) -> Void)?
+
+    @ObservationIgnored private var searchTask: Task<Void, Never>?
+    @ObservationIgnored private var reloadTask: Task<Void, Never>?
+    @ObservationIgnored private var healthTask: Task<Void, Never>?
+    @ObservationIgnored private var noticeTask: Task<Void, Never>?
+    /// A health check was asked for while one ran; its answer may predate the change.
+    @ObservationIgnored private var healthIsStale = false
+    /// `claude mcp list` starts every server, so opening the panel doesn't re-run it more often than this.
+    static let healthInterval: TimeInterval = 60
 
     init(folder: URL) {
         self.folder = folder
     }
 
+    // MARK: Reading
+
+    /// Re-reads the config (cheap) and checks connections if the last check is old.
     func refresh() {
+        reload()
+        checkHealth(force: false)
+    }
+
+    /// The refresh button and every change: re-read and check connections now.
+    func refreshNow() {
+        reload()
+        checkHealth(force: true)
+    }
+
+    private func reload() {
+        reloadTask?.cancel()
         let folder = folder
-        Task {
-            let list = await Self.read(folder)
+        reloadTask = Task {
+            let result = await Self.read(folder)
+            guard !Task.isCancelled else { return }
+            apply(result)
+        }
+    }
+
+    /// Waits for a fresh read, for actions that need to see their own result.
+    private func reloadAndWait() async {
+        reloadTask?.cancel()
+        apply(await Self.read(folder))
+    }
+
+    private func apply(_ result: Result<[InstalledMCPServer], MCPServersStore.Failure>) {
+        hasLoaded = true
+        switch result {
+        case let .success(list):
+            configProblem = nil
             if list != installed { installed = list }
-            await checkHealth()
+            shadowedBy = MCPServersStore.shadowed(in: list)
+            external = Self.external(from: lastReports, installed: list)
+        case let .failure(failure):
+            configProblem = failure.localizedDescription
         }
     }
 
-    private func checkHealth() async {
-        guard !isCheckingHealth else { return }
+    @concurrent private static func read(_ folder: URL) async -> Result<[InstalledMCPServer], MCPServersStore.Failure> {
+        do {
+            return .success(try MCPServersStore.installed(project: folder))
+        } catch let failure as MCPServersStore.Failure {
+            return .failure(failure)
+        } catch {
+            return .failure(.failed(error.localizedDescription))
+        }
+    }
+
+    @ObservationIgnored private var lastReports: [MCPHealthReport] = []
+
+    private func checkHealth(force: Bool) {
+        if isCheckingHealth {
+            if force { healthIsStale = true }
+            return
+        }
+        if !force, let healthCheckedAt, Date().timeIntervalSince(healthCheckedAt) < Self.healthInterval { return }
         isCheckingHealth = true
-        defer { isCheckingHealth = false }
-        let results = await MCPServersStore.health(in: folder)
-        guard !results.isEmpty else { return }
-        health = Dictionary(results.map { ($0.name, $0.health) }, uniquingKeysWith: { first, _ in first })
-        let configured = Set(installed.map(\.name))
-        external = results.filter { !configured.contains($0.name) }.map {
-            InstalledMCPServer(name: $0.name, scope: .user, detail: $0.target, origin: $0.name.hasPrefix("plugin:") ? "Plugin" : $0.name.hasPrefix("claude.ai") ? "claude.ai" : "Claude Code")
+        healthIsStale = false
+        let folder = folder
+        healthTask = Task {
+            do {
+                let reports = try await MCPServersStore.health(in: folder)
+                lastReports = reports
+                health = Dictionary(reports.map { ($0.name, $0.health) }, uniquingKeysWith: { first, _ in first })
+                external = Self.external(from: reports, installed: installed)
+                healthProblem = nil
+                healthCheckedAt = Date()
+            } catch is CancellationError {
+            } catch {
+                healthProblem = error.localizedDescription
+                healthCheckedAt = Date()
+            }
+            isCheckingHealth = false
+            if healthIsStale { checkHealth(force: true) }
         }
     }
 
-    @concurrent private static func read(_ folder: URL) async -> [InstalledMCPServer] {
-        MCPServersStore.installed(project: folder)
+    /// Servers `claude mcp list` reports that aren't in the config files Vibex reads.
+    static func external(from reports: [MCPHealthReport], installed: [InstalledMCPServer]) -> [InstalledMCPServer] {
+        let configured = Set(installed.map(\.name))
+        return reports.filter { !configured.contains($0.name) }.map { report in
+            let origin = report.name.hasPrefix("plugin:") ? String(localized: "Plugin")
+                : report.name.hasPrefix("claude.ai ") ? "claude.ai"
+                : "Claude Code"
+            return InstalledMCPServer(name: report.name, scope: .user, detail: report.target, origin: origin)
+        }
     }
 
-    func isInstalled(_ spec: MCPServerSpec) -> Bool { installedScope(of: spec) != nil }
-
-    /// Where it's installed, preferring the global install when it's in both.
-    func installedScope(of spec: MCPServerSpec) -> InstalledMCPServer.Scope? {
-        let scopes = installed.filter { $0.name == spec.name }.map(\.scope)
-        return scopes.contains(.user) ? .user : scopes.first
+    func health(of server: InstalledMCPServer) -> MCPHealth? {
+        shadowedBy[server.id] == nil ? health[server.name] : nil
     }
+
+    /// Something to do in Claude Code before some server works.
+    var attentionCount: Int {
+        (installed + external).filter { health(of: $0)?.needsAttention == true }.count
+    }
+
+    // MARK: Marketplace state
+
+    /// The scopes a catalog entry is installed in, by name (Claude Code's key in every scope).
+    func installedScopes(of spec: MCPServerSpec) -> Set<InstalledMCPServer.Scope> {
+        Set(installed.filter { $0.name == spec.name && $0.inheritedFrom == nil }.map(\.scope))
+    }
+
+    func isInstalling(_ spec: MCPServerSpec) -> Bool { activity[spec.name] == .installing }
+
+    func installedServer(for spec: MCPServerSpec) -> InstalledMCPServer? {
+        installed.filter { $0.name == spec.name }.max { $0.scope.precedence < $1.scope.precedence }
+    }
+
+    /// The trimmed query, or nil when it's too short to search.
+    var searchText: String? {
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return text.count >= 2 ? text : nil
+    }
+
+    /// Featured servers that match the query, shown above the registry's results.
+    var featuredMatches: [MCPServerSpec] {
+        guard let text = searchText else { return featured }
+        return featured.filter { $0.matches(text) }
+    }
+
+    /// The registry's results, without the ones already shown as featured.
+    var registryResults: [MCPServerSpec] {
+        let featuredNames = Set(featuredMatches.map(\.name))
+        return results.filter { !featuredNames.contains($0.name) }
+    }
+
+    // MARK: Changing
 
     /// Installs straight away, or asks for the fields it needs first.
     func install(_ spec: MCPServerSpec, scope: InstalledMCPServer.Scope) {
         if spec.inputs.contains(where: \.isRequired) {
-            pendingInstall = (spec, scope)
+            pendingInstall = PendingInstall(spec: spec, scope: scope)
         } else {
             install(spec, scope: scope, values: [:])
         }
     }
 
     func install(_ spec: MCPServerSpec, scope: InstalledMCPServer.Scope, values: [String: String]) {
+        guard activity[spec.name] == nil else { return }
         pendingInstall = nil
-        installing.insert(spec.name)
-        problem = nil
+        activity[spec.name] = .installing
+        actionProblem = nil
         let folder = folder
         Task {
             do {
                 try await MCPServersStore.claude(spec.addArguments(scope: scope.rawValue, values: values), in: folder)
-                Log.app.info("installed MCP server \(spec.name, privacy: .public) (\(scope.rawValue, privacy: .public))")
+                Log.mcp.info("installed MCP server \(spec.name, privacy: .public) (\(scope.rawValue, privacy: .public))")
             } catch {
-                problem = error.localizedDescription
+                actionProblem = String(localized: "Couldn't install \(spec.title): \(error.localizedDescription)")
             }
-            installing.remove(spec.name)
-            refresh()
+            await reloadAndWait()
+            activity[spec.name] = nil
+            checkHealth(force: true)
         }
     }
 
     func remove(_ server: InstalledMCPServer) {
-        guard !server.isVibex else { return }
-        problem = nil
+        guard server.canRemove, activity[server.id] == nil else { return }
+        activity[server.id] = .removing
+        actionProblem = nil
         let folder = folder
         Task {
             do {
                 try await MCPServersStore.claude(["mcp", "remove", server.name, "--scope", server.scope.rawValue], in: folder)
+                Log.mcp.info("removed MCP server \(server.name, privacy: .public) (\(server.scope.rawValue, privacy: .public))")
+                if server.json != nil { show(.removed(server)) }
             } catch {
-                problem = error.localizedDescription
+                actionProblem = String(localized: "Couldn't remove \(server.displayName): \(error.localizedDescription)")
             }
-            refresh()
+            await reloadAndWait()
+            activity[server.id] = nil
+            checkHealth(force: true)
         }
     }
 
+    /// Puts a removed server back exactly as it was, keys and all.
+    func undoRemove() {
+        guard case let .removed(server)? = notice, let json = server.json else { return }
+        dismissNotice()
+        activity[server.id] = .installing
+        actionProblem = nil
+        let folder = folder
+        Task {
+            do {
+                try await MCPServersStore.claude(["mcp", "add-json", server.name, json, "--scope", server.scope.rawValue], in: folder)
+            } catch {
+                actionProblem = String(localized: "Couldn't put \(server.displayName) back: \(error.localizedDescription)")
+            }
+            await reloadAndWait()
+            activity[server.id] = nil
+            checkHealth(force: true)
+        }
+    }
+
+    func dismissNotice() {
+        noticeTask?.cancel()
+        notice = nil
+    }
+
+    private func show(_ notice: Notice) {
+        self.notice = notice
+        noticeTask?.cancel()
+        noticeTask = Task {
+            try? await Task.sleep(for: .seconds(12))
+            guard !Task.isCancelled else { return }
+            self.notice = nil
+        }
+    }
+
+    /// Signs in to a remote server in a terminal tab: `claude mcp login` opens the browser and waits
+    /// for the redirect. Checks again afterwards, when the user comes back.
+    func signIn(_ server: InstalledMCPServer) {
+        runInTerminal?("claude mcp login " + TerminalPaneViewController.shellQuoted(server.name))
+        healthCheckedAt = nil
+    }
+
+    /// Claude Code asks to approve a project's `.mcp.json` servers when it starts in the folder.
+    func openClaudeToApprove() {
+        runInTerminal?("claude")
+        healthCheckedAt = nil
+    }
+
+    var canRunInTerminal: Bool { runInTerminal != nil }
+
+    // MARK: Search
+
     private func scheduleSearch() {
         searchTask?.cancel()
-        let text = query.trimmingCharacters(in: .whitespaces)
-        guard text.count >= 2 else {
+        guard let text = searchText else {
             results = []
             isSearching = false
+            searchProblem = nil
             return
         }
         isSearching = true
         searchTask = Task {
-            try? await Task.sleep(for: .milliseconds(350))
+            try? await Task.sleep(for: .milliseconds(300))
             guard !Task.isCancelled else { return }
             do {
                 let found = try await MCPRegistry.search(text)
                 guard !Task.isCancelled else { return }
                 results = found
-                problem = nil
+                searchProblem = nil
             } catch {
                 guard !Task.isCancelled else { return }
                 results = []
-                problem = error.localizedDescription
+                searchProblem = error.localizedDescription
             }
             isSearching = false
         }
     }
 
     func retrySearch() { scheduleSearch() }
+}
+
+extension MCPServerSpec {
+    nonisolated func matches(_ text: String) -> Bool {
+        [name, title, summary].contains { $0.localizedStandardContains(text) }
+    }
 }

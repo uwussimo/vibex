@@ -30,34 +30,6 @@
         }
       }
     },
-    " · needs a key" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : " · нужен ключ"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : " · kalit kerak"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : " · necesita una clave"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : " · 需要密钥"
-          }
-        }
-      }
-    },
     "$" : {
       "localizations" : {
         "ru" : {
@@ -82,62 +54,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "$"
-          }
-        }
-      }
-    },
-    "%@\nOpen Claude Code and type /mcp to sign in." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\nОткройте Claude Code и введите /mcp, чтобы войти."
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\nClaude Code’ni oching va kirish uchun /mcp deb yozing."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\nAbre Claude Code y escribe /mcp para iniciar sesión."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\n打开 Claude Code 并输入 /mcp 登录。"
-          }
-        }
-      }
-    },
-    "%@\nOpen Claude Code to approve it." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\nОткройте Claude Code, чтобы подтвердить."
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\nTasdiqlash uchun Claude Code’ni oching."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\nAbre Claude Code para aprobarlo."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@\n打开 Claude Code 进行批准。"
           }
         }
       }
@@ -3510,6 +3426,34 @@
         }
       }
     },
+    "Approve" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердить"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tasdiqlash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aprobar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "批准"
+          }
+        }
+      }
+    },
     "Ask" : {
       "localizations" : {
         "ru" : {
@@ -5470,6 +5414,34 @@
         }
       }
     },
+    "Checking which servers connect" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверяем, какие серверы подключаются"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qaysi serverlar ulanishi tekshirilmoqda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprobando qué servidores se conectan"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在检查哪些服务器可以连接"
+          }
+        }
+      }
+    },
     "Checking which servers connect…" : {
       "localizations" : {
         "ru" : {
@@ -5918,34 +5890,6 @@
         }
       }
     },
-    "Claude Code keeps these in its own config." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code хранит их в собственной конфигурации."
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code bularni oʻz konfiguratsiyasida saqlaydi."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code los guarda en su propia configuración."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code 把这些保存在自己的配置中。"
-          }
-        }
-      }
-    },
     "Claude Code stopped unexpectedly." : {
       "localizations" : {
         "ru" : {
@@ -5998,6 +5942,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "会话需要你批准时，Claude Code 会告诉 Vibex，标签页、菜单栏和通知都会显示出来。"
+          }
+        }
+      }
+    },
+    "Claude Code took too long to answer." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code слишком долго не отвечал."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code juda uzoq javob bermadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code tardó demasiado en responder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 响应时间过长。"
           }
         }
       }
@@ -6676,6 +6648,34 @@
         }
       }
     },
+    "Clear search" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить поиск"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qidiruvni tozalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar búsqueda"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除搜索"
+          }
+        }
+      }
+    },
     "Clear Terminal" : {
       "localizations" : {
         "ru" : {
@@ -7036,6 +7036,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "颜色"
+          }
+        }
+      }
+    },
+    "Command" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команда"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buyruq"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comando"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命令"
           }
         }
       }
@@ -7404,6 +7432,34 @@
         }
       }
     },
+    "Connected" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключён"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulangan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conectado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已连接"
+          }
+        }
+      }
+    },
     "Connecting to %@" : {
       "localizations" : {
         "ru" : {
@@ -7684,6 +7740,62 @@
         }
       }
     },
+    "Copy Command" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать команду"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buyruqni nusxalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar comando"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝命令"
+          }
+        }
+      }
+    },
+    "Copy Command or URL" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать команду или URL"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buyruq yoki URL’ni nusxalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar comando o URL"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝命令或 URL"
+          }
+        }
+      }
+    },
     "Copy Config" : {
       "localizations" : {
         "ru" : {
@@ -7736,6 +7848,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制 MCP 配置"
+          }
+        }
+      }
+    },
+    "Copy Name" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать имя"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nomni nusxalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar nombre"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝名称"
           }
         }
       }
@@ -7904,6 +8044,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制 SSH 命令"
+          }
+        }
+      }
+    },
+    "Copy URL" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать URL"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "URL’ni nusxalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar URL"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝 URL"
           }
         }
       }
@@ -8216,6 +8384,62 @@
         }
       }
     },
+    "Couldn't install %@: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось установить %1$@: %2$@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ oʻrnatilmadi: %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo instalar %1$@: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法安装 %1$@：%2$@"
+          }
+        }
+      }
+    },
+    "Couldn't put %@ back: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось вернуть %1$@: %2$@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ qaytarilmadi: %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo restaurar %1$@: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法恢复 %1$@：%2$@"
+          }
+        }
+      }
+    },
     "Couldn't reach skills.sh. Check your connection and try again." : {
       "localizations" : {
         "ru" : {
@@ -8300,6 +8524,34 @@
         }
       }
     },
+    "Couldn't read %@. Claude Code may be writing it; try again in a moment." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать %@. Возможно, Claude Code сейчас его записывает; попробуйте чуть позже."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ oʻqilmadi. Claude Code uni hozir yozayotgan boʻlishi mumkin; birozdan keyin qayta urinib koʻring."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo leer %@. Puede que Claude Code lo esté escribiendo; inténtalo de nuevo en un momento."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 %@。Claude Code 可能正在写入它，请稍后再试。"
+          }
+        }
+      }
+    },
     "Couldn't read the file." : {
       "localizations" : {
         "ru" : {
@@ -8352,6 +8604,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法读取屏幕。"
+          }
+        }
+      }
+    },
+    "Couldn't remove %@: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось удалить %1$@: %2$@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ olib tashlanmadi: %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo quitar %1$@: %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法移除 %1$@：%2$@"
           }
         }
       }
@@ -10424,7 +10704,7 @@
         }
       }
     },
-    "Every project" : {
+    "Every Project" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -11264,6 +11544,62 @@
         }
       }
     },
+    "For %@ only. Claude Code keeps these in its own config." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только для %@. Claude Code хранит это в своей конфигурации."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faqat %@ uchun. Claude Code bularni oʻz sozlamalarida saqlaydi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo para %@. Claude Code los guarda en su propia configuración."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅用于 %@。Claude Code 会将这些保存在自己的配置中。"
+          }
+        }
+      }
+    },
+    "For every project. Claude Code keeps these in its own config." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для всех проектов. Claude Code хранит это в своей конфигурации."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcha loyihalar uchun. Claude Code bularni oʻz sozlamalarida saqlaydi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para todos los proyectos. Claude Code los guarda en su propia configuración."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用于所有项目。Claude Code 会将这些保存在自己的配置中。"
+          }
+        }
+      }
+    },
     "Forget Saved Password" : {
       "localizations" : {
         "ru" : {
@@ -11376,7 +11712,63 @@
         }
       }
     },
-    "From plugins and claude.ai" : {
+    "From %@. Edit that file to change it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Из %@. Чтобы изменить, отредактируйте этот файл."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ faylidan. Oʻzgartirish uchun shu faylni tahrirlang."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %@. Edita ese archivo para cambiarlo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自 %@。要更改，请编辑该文件。"
+          }
+        }
+      }
+    },
+    "From %@/.mcp.json" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Из %@/.mcp.json"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@/.mcp.json faylidan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De %@/.mcp.json"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来自 %@/.mcp.json"
+          }
+        }
+      }
+    },
+    "From Plugins and claude.ai" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -11387,7 +11779,7 @@
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plaginlar va claude.ai dan"
+            "value" : "Plaginlar va claude.ai’dan"
           }
         },
         "es" : {
@@ -11432,7 +11824,7 @@
         }
       }
     },
-    "From the MCP registry" : {
+    "From the MCP Registry" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -12608,6 +13000,34 @@
         }
       }
     },
+    "Install for %@ only, on this Mac" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить только для %@, на этом Mac"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faqat %@ uchun, shu Mac’da oʻrnatish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar solo para %@, en este Mac"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅为 %@ 安装，仅限此 Mac"
+          }
+        }
+      }
+    },
     "Install for every project" : {
       "localizations" : {
         "ru" : {
@@ -12632,34 +13052,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "为所有项目安装"
-          }
-        }
-      }
-    },
-    "Install for this project only" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Установить только для этого проекта"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Faqat shu loyiha uchun oʻrnatish"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Instalar solo para este proyecto"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "仅为此项目安装"
           }
         }
       }
@@ -14598,6 +14990,34 @@
         }
       }
     },
+    "MCP Registry" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Реестр MCP"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP reyestri"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registro MCP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 注册表"
+          }
+        }
+      }
+    },
     "MCP server stopped" : {
       "localizations" : {
         "ru" : {
@@ -15070,6 +15490,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名称"
+          }
+        }
+      }
+    },
+    "Needs a key" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нужен ключ"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalit kerak"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Necesita una clave"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要密钥"
           }
         }
       }
@@ -16166,34 +16614,6 @@
         }
       }
     },
-    "None yet" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пока нет"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hali yoʻq"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aún ninguna"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "暂无"
-          }
-        }
-      }
-    },
     "None yet." : {
       "localizations" : {
         "ru" : {
@@ -16278,6 +16698,118 @@
         }
       }
     },
+    "Not checked: this folder isn't trusted yet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не проверен: этой папке ещё не доверяют"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekshirilmadi: bu papkaga hali ishonilmagan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin comprobar: aún no se confía en esta carpeta"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未检查：尚未信任此文件夹"
+          }
+        }
+      }
+    },
+    "Not used here: the .mcp.json one wins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь не используется: приоритет у версии из .mcp.json"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu yerda ishlatilmaydi: .mcp.json’dagisi ustun"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se usa aquí: tiene prioridad el de .mcp.json"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此处未使用：.mcp.json 中的优先"
+          }
+        }
+      }
+    },
+    "Not used here: the global one wins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь не используется: приоритет у глобальной версии"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu yerda ishlatilmaydi: global oʻrnatilgani ustun"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se usa aquí: tiene prioridad el global"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此处未使用：全局的优先"
+          }
+        }
+      }
+    },
+    "Not used here: this project's own install wins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Здесь не используется: приоритет у установки этого проекта"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu yerda ishlatilmaydi: shu loyihaning oʻz oʻrnatmasi ustun"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se usa aquí: tiene prioridad la instalación de este proyecto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此处未使用：此项目自己的安装优先"
+          }
+        }
+      }
+    },
     "Notes" : {
       "localizations" : {
         "ru" : {
@@ -16302,6 +16834,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "备注"
+          }
+        }
+      }
+    },
+    "Nothing else in the MCP registry matches “%@”." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Больше ничего в реестре MCP не подходит под «%@»."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP reyestrida “%@” boʻyicha boshqa hech narsa topilmadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada más en el registro MCP coincide con «%@»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 注册表中没有其他与“%@”匹配的内容。"
           }
         }
       }
@@ -16470,6 +17030,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "关"
+          }
+        }
+      }
+    },
+    "Off for this project" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключен для этого проекта"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shu loyiha uchun oʻchirilgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado en este proyecto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已在此项目中关闭"
           }
         }
       }
@@ -16950,30 +17538,30 @@
         }
       }
     },
-    "Open Claude Code" : {
+    "Open Claude Code here; it asks to approve this project's .mcp.json servers." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыть Claude Code"
+            "value" : "Откройте здесь Claude Code — он предложит подтвердить серверы из .mcp.json этого проекта."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Code’ni ochish"
+            "value" : "Claude Code’ni shu yerda oching; u loyihaning .mcp.json serverlarini tasdiqlashni soʻraydi."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abrir Claude Code"
+            "value" : "Abre Claude Code aquí; te pedirá aprobar los servidores del .mcp.json de este proyecto."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开 Claude Code"
+            "value" : "在此打开 Claude Code；它会请你批准此项目 .mcp.json 中的服务器。"
           }
         }
       }
@@ -17870,6 +18458,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "计划模式：Claude 先提出方案，再做任何更改"
+          }
+        }
+      }
+    },
+    "Plugin" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плагин"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plagin"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plugin"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插件"
           }
         }
       }
@@ -18938,6 +19554,34 @@
         }
       }
     },
+    "Reading Claude Code's config…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Читаем конфигурацию Claude Code…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code sozlamalari oʻqilmoqda…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo la configuración de Claude Code…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在读取 Claude Code 的配置…"
+          }
+        }
+      }
+    },
     "Reading the project…" : {
       "localizations" : {
         "ru" : {
@@ -19386,30 +20030,30 @@
         }
       }
     },
-    "Remove from Claude Code" : {
+    "Remove from Claude Code (Undo is available)" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Удалить из Claude Code"
+            "value" : "Удалить из Claude Code (можно отменить)"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Claude Code’dan olib tashlash"
+            "value" : "Claude Code’dan olib tashlash (bekor qilish mumkin)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quitar de Claude Code"
+            "value" : "Quitar de Claude Code (se puede deshacer)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从 Claude Code 中移除"
+            "value" : "从 Claude Code 中移除（可撤销）"
           }
         }
       }
@@ -19914,6 +20558,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "全部运行"
+          }
+        }
+      }
+    },
+    "Run claude mcp login in a terminal tab; it opens your browser." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустить claude mcp login во вкладке терминала; откроется браузер."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminal varagʻida claude mcp login’ni ishga tushirish; brauzer ochiladi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ejecuta claude mcp login en una pestaña del terminal; abrirá tu navegador."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在终端标签页中运行 claude mcp login；它会打开你的浏览器。"
           }
         }
       }
@@ -20870,6 +21542,62 @@
         }
       }
     },
+    "Searching" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qidirilmoqda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在搜索"
+          }
+        }
+      }
+    },
+    "Searching the MCP registry" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск в реестре MCP"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP reyestridan qidirilmoqda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando en el registro MCP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在搜索 MCP 注册表"
+          }
+        }
+      }
+    },
     "See %@" : {
       "localizations" : {
         "ru" : {
@@ -21118,6 +21846,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "服务器"
+          }
+        }
+      }
+    },
+    "Servers installed for %@ load only here." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Серверы, установленные для %@, загружаются только здесь."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ uchun oʻrnatilgan serverlar faqat shu yerda yuklanadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los servidores instalados para %@ solo se cargan aquí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "为 %@ 安装的服务器只在这里加载。"
+          }
+        }
+      }
+    },
+    "Servers installed globally load in every project." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Глобально установленные серверы загружаются во всех проектах."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global oʻrnatilgan serverlar barcha loyihalarda yuklanadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los servidores instalados globalmente se cargan en todos los proyectos."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全局安装的服务器会在所有项目中加载。"
           }
         }
       }
@@ -21570,6 +22354,34 @@
         }
       }
     },
+    "Show .mcp.json in Finder" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать .mcp.json в Finder"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ".mcp.json’ni Finder’da koʻrsatish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar .mcp.json en el Finder"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在访达中显示 .mcp.json"
+          }
+        }
+      }
+    },
     "Show All" : {
       "localizations" : {
         "ru" : {
@@ -21986,6 +22798,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "并排显示至少需要 %lld 点宽；更窄时以合并视图显示差异。"
+          }
+        }
+      }
+    },
+    "Sign In" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar sesión"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "登录"
+          }
+        }
+      }
+    },
+    "Sign In Again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти снова"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qayta kirish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a iniciar sesión"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新登录"
           }
         }
       }
@@ -22434,62 +23302,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "软件更新"
-          }
-        }
-      }
-    },
-    "Some servers need you to sign in or approve them. Open Claude Code here and type /mcp." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Некоторым серверам нужен вход или подтверждение. Откройте здесь Claude Code и введите /mcp."
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baʼzi serverlarga kirish yoki tasdiq kerak. Bu yerda Claude Code’ni oching va /mcp deb yozing."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algunos servidores necesitan que inicies sesión o los apruebes. Abre Claude Code aquí y escribe /mcp."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有些服务器需要你登录或批准。在这里打开 Claude Code 并输入 /mcp。"
-          }
-        }
-      }
-    },
-    "Some servers need you to sign in. Open Claude Code here and type /mcp." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Некоторым серверам нужен вход. Откройте здесь Claude Code и введите /mcp."
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Baʼzi serverlarga kirish kerak. Bu yerda Claude Code’ni oching va /mcp deb yozing."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Algunos servidores necesitan que inicies sesión. Abre Claude Code aquí y escribe /mcp."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "有些服务器需要你登录。在这里打开 Claude Code 并输入 /mcp。"
           }
         }
       }
@@ -24986,34 +25798,6 @@
         }
       }
     },
-    "This project" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Этот проект"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shu loyiha"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este proyecto"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此项目"
-          }
-        }
-      }
-    },
     "This Project" : {
       "localizations" : {
         "ru" : {
@@ -25038,34 +25822,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "此项目"
-          }
-        }
-      }
-    },
-    "This project's .mcp.json has servers Claude Code hasn't approved yet. Open Claude Code here to approve them." : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "В .mcp.json этого проекта есть серверы, которые Claude Code ещё не подтвердил. Откройте здесь Claude Code, чтобы подтвердить их."
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bu loyihaning .mcp.json faylida Claude Code hali tasdiqlamagan serverlar bor. Tasdiqlash uchun bu yerda Claude Code’ni oching."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El .mcp.json de este proyecto tiene servidores que Claude Code aún no ha aprobado. Abre Claude Code aquí para aprobarlos."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "此项目的 .mcp.json 中有 Claude Code 尚未批准的服务器。在这里打开 Claude Code 进行批准。"
           }
         }
       }
@@ -25294,6 +26050,34 @@
         }
       }
     },
+    "Try a product name, like postgres or slack." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробуйте название продукта, например postgres или slack."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahsulot nomini kiriting, masalan postgres yoki slack."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prueba con el nombre de un producto, como postgres o slack."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "试试产品名称，例如 postgres 或 slack。"
+          }
+        }
+      }
+    },
     "Try Again" : {
       "localizations" : {
         "ru" : {
@@ -25346,6 +26130,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开启"
+          }
+        }
+      }
+    },
+    "Turned down for this project" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отклонён для этого проекта"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shu loyiha uchun rad etilgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechazado en este proyecto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已在此项目中拒绝"
           }
         }
       }
@@ -27468,30 +28280,30 @@
         }
       }
     },
-    "Vibex's own server; it registers itself" : {
+    "Vibex's own server; Vibex registers it." : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Собственный сервер Vibex; регистрируется сам"
+            "value" : "Собственный сервер Vibex; Vibex регистрирует его сам."
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vibex’ning oʻz serveri; oʻzini oʻzi roʻyxatdan oʻtkazadi"
+            "value" : "Vibex’ning oʻz serveri; uni Vibex oʻzi roʻyxatdan oʻtkazadi."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El servidor propio de Vibex; se registra solo"
+            "value" : "El servidor propio de Vibex; Vibex lo registra."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vibex 自己的服务器；会自行注册"
+            "value" : "Vibex 自己的服务器；由 Vibex 注册。"
           }
         }
       }

@@ -37,7 +37,7 @@ import Testing
         ]}
         """
         let specs = MCPRegistry.parse(Data(json.utf8))
-        #expect(specs.map(\.name) == ["weather-mcp", "remote"])
+        #expect(specs.map(\.name) == ["weather-mcp", "example"])
         #expect(specs[0].kind == .stdio(command: ["npx", "-y", "@acme/weather@2.1.0"], environment: [MCPInputField(name: "API_KEY", summary: "Key", isSecret: true, isRequired: true)]))
         #expect(specs[0].homepage?.absoluteString == "https://github.com/acme/weather")
         #expect(specs[1].title == "Remote One")
@@ -45,20 +45,22 @@ import Testing
     }
 
     @Test func `installed servers come from every scope`() throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let folder = try MCPTestFolder.make()
         defer { try? FileManager.default.removeItem(at: folder) }
         let claudeJSON = folder.appendingPathComponent("claude.json")
         let config: [String: Any] = [
             "mcpServers": ["vibex": ["type": "http", "url": "http://127.0.0.1:5150/mcp"], "playwright": ["command": "npx", "args": ["@playwright/mcp"]]],
-            "projects": [folder.path: ["mcpServers": ["db": ["command": "uvx", "args": ["pg"]]]]],
+            "projects": [MCPServersStore.realPath(folder.path): ["mcpServers": ["db": ["command": "uvx", "args": ["pg"]]]]],
         ]
         try JSONSerialization.data(withJSONObject: config).write(to: claudeJSON)
         try Data(#"{"mcpServers": {"linear": {"type": "http", "url": "https://mcp.linear.app/mcp"}}}"#.utf8).write(to: folder.appendingPathComponent(".mcp.json"))
-        let servers = MCPServersStore.installed(project: folder, claudeJSON: claudeJSON)
+        let servers = try MCPServersStore.installed(project: folder, claudeJSON: claudeJSON)
         #expect(servers.map(\.id) == ["user|playwright", "user|vibex", "local|db", "project|linear"])
         #expect(servers[0].detail == "npx @playwright/mcp")
-        #expect(servers[1].isVibex)
+        #expect(servers[1].isVibex && !servers[1].canRemove)
+        #expect(servers[3].inheritedFrom == nil && servers[3].canRemove)
+        // The entry comes back verbatim for Undo.
+        #expect(servers[2].json == #"{"args":["pg"],"command":"uvx"}"#)
     }
 
     @Test func `claude mcp list output becomes health`() {
@@ -70,11 +72,24 @@ import Testing
         clickup: https://mcp.clickup.com/mcp (HTTP) - ✔ Connected
         weather: npx -y @acme/weather - ⏸ Pending approval (run `claude` to approve)
         broken: npx -y nothing-here - ✗ Failed to connect
+        loc: echo hi - ✘ Failed to connect — CONNECTION_CLOSED: Connection closed
+        wt: echo hi - ✘ Failed to connect — Not connected
+        dash: node server.js - --port 3 - ✔ Connected
+        outer: echo  - ⏸ Pending approval (run `claude` to approve)
+        off: npx off - ⊘ Disabled for this project (re-enable via /mcp)
+        no: npx no - Rejected (see disabledMcpjsonServers in settings)
+        new: npx new - - Not checked (folder not trusted; run `claude` here)
         """
-        let rows = MCPHealth.parse(output)
-        #expect(rows.map(\.name) == ["claude.ai Claude Docs", "plugin:posthog:posthog", "clickup", "weather", "broken"])
-        #expect(rows.map(\.health) == [.connected, .needsSignIn, .connected, .waitingForApproval, .failed])
+        let rows = MCPHealthReport.parse(output)
+        #expect(rows.map(\.name) == ["claude.ai Claude Docs", "plugin:posthog:posthog", "clickup", "weather", "broken", "loc", "wt", "dash", "outer", "off", "no", "new"])
+        #expect(rows.map(\.health) == [
+            .connected, .needsSignIn, .connected, .waitingForApproval, .failed(nil),
+            .failed("CONNECTION_CLOSED: Connection closed"), .failed("Not connected"), .connected,
+            .waitingForApproval, .disabled, .rejected, .notChecked,
+        ])
         #expect(rows[2].target == "https://mcp.clickup.com/mcp")
+        #expect(rows[7].target == "node server.js - --port 3")
+        #expect(rows[8].target == "echo")
         #expect(InstalledMCPServer(name: "plugin:posthog:posthog", scope: .user, detail: "", origin: "Plugin").displayName == "posthog")
         #expect(InstalledMCPServer(name: "claude.ai Claude Docs", scope: .user, detail: "", origin: "claude.ai").displayName == "Claude Docs")
     }
@@ -82,33 +97,172 @@ import Testing
     @Test func `names and logos`() {
         #expect(MCPServerSpec.shortName("io.github.microsoft/playwright-mcp") == "playwright-mcp")
         #expect(MCPServerSpec.shortName("com.Example/My Server!") == "my-server")
+        #expect(MCPServerSpec.shortName("com.stripe/mcp") == "stripe")
+        #expect(MCPServerSpec.shortName("io.github.acme/mcp-server") == "acme")
         #expect(BrandLogo.forServer("chrome-devtools") == .chrome)
         #expect(BrandLogo.forServer("postgres-mcp") == .postgresql)
         #expect(BrandLogo.forServer("context7") == nil)
     }
 
-    /// The real CLI: project scope only writes the temp folder's .mcp.json.
-    @Test func `installs and removes through claude`() async throws {
+    /// The real CLI, with its config in a scratch folder (`CLAUDE_CONFIG_DIR`), never the user's.
+    @Test func `installs, removes and restores through claude`() async throws {
         guard ClaudeCodeRegistrar.findClaude() != nil else { return }
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let folder = try MCPTestFolder.make()
         defer { try? FileManager.default.removeItem(at: folder) }
+        let configDirectory = folder.appendingPathComponent("config")
+        try FileManager.default.createDirectory(at: configDirectory, withIntermediateDirectories: true)
+        let environment = ["CLAUDE_CONFIG_DIR": configDirectory.path]
+        let claudeJSON = configDirectory.appendingPathComponent(".claude.json")
+        let project = folder.appendingPathComponent("project")
+        try FileManager.default.createDirectory(at: project, withIntermediateDirectories: true)
+
         let spec = MCPFeatured.servers.first { $0.name == "sentry" }!
-        try await MCPServersStore.claude(spec.addArguments(scope: "project", values: [:]), in: folder)
+        try await MCPServersStore.claude(spec.addArguments(scope: "project", values: [:]), in: project, environment: environment)
         // Keys and headers used to swallow the name ("Invalid environment variable format").
         let keyed = MCPServerSpec(name: "weather", title: "", summary: "", kind: .stdio(command: ["npx", "-y", "weather-mcp"], environment: [
             MCPInputField(name: "API_KEY", isSecret: true, isRequired: true),
         ]), homepage: nil)
-        try await MCPServersStore.claude(keyed.addArguments(scope: "project", values: ["API_KEY": "abc"]), in: folder)
+        try await MCPServersStore.claude(keyed.addArguments(scope: "local", values: ["API_KEY": "abc"]), in: project, environment: environment)
         let github = MCPFeatured.servers.first { $0.name == "github" }!
-        try await MCPServersStore.claude(github.addArguments(scope: "project", values: ["Authorization": "x"]), in: folder)
-        #expect(MCPServersStore.installed(project: folder, claudeJSON: folder.appendingPathComponent("none.json")).map(\.id) == ["project|github", "project|sentry", "project|weather"])
-        let config = try String(contentsOf: folder.appendingPathComponent(".mcp.json"), encoding: .utf8)
-        #expect(config.contains("\"API_KEY\": \"abc\""))
-        #expect(config.contains("Bearer x"))
-        for name in ["github", "weather"] { try await MCPServersStore.claude(["mcp", "remove", name, "--scope", "project"], in: folder) }
-        try await MCPServersStore.claude(["mcp", "remove", "sentry", "--scope", "project"], in: folder)
-        #expect(MCPServersStore.installed(project: folder, claudeJSON: folder.appendingPathComponent("none.json")).isEmpty)
+        try await MCPServersStore.claude(github.addArguments(scope: "user", values: ["Authorization": "x"]), in: project, environment: environment)
+
+        var servers = try MCPServersStore.installed(project: project, claudeJSON: claudeJSON)
+        #expect(servers.map(\.id) == ["user|github", "local|weather", "project|sentry"])
+        let config = try String(contentsOf: project.appendingPathComponent(".mcp.json"), encoding: .utf8)
+        #expect(config.contains("mcp.sentry.dev"))
+
+        // Remove, then put back exactly as it was, the way Undo does.
+        let weather = try #require(servers.first { $0.name == "weather" })
+        try await MCPServersStore.claude(["mcp", "remove", "weather", "--scope", "local"], in: project, environment: environment)
+        #expect(try MCPServersStore.installed(project: project, claudeJSON: claudeJSON).map(\.id) == ["user|github", "project|sentry"])
+        try await MCPServersStore.claude(["mcp", "add-json", "weather", try #require(weather.json), "--scope", "local"], in: project, environment: environment)
+        servers = try MCPServersStore.installed(project: project, claudeJSON: claudeJSON)
+        #expect(servers.first { $0.name == "weather" }?.json == weather.json)
+    }
+}
+
+enum MCPTestFolder {
+    static func make() throws -> URL {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("mcp-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+}
+
+/// How Vibex reads Claude Code's config files, matched against what the CLI does.
+@MainActor @Suite struct MCPConfigTests {
+    private let root: URL
+
+    init() throws {
+        root = try MCPTestFolder.make()
+    }
+
+    private func write(_ text: String, to path: String) throws {
+        let url = root.appendingPathComponent(path)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try Data(text.utf8).write(to: url)
+    }
+
+    private func makeFolder(_ path: String) throws {
+        try FileManager.default.createDirectory(at: root.appendingPathComponent(path), withIntermediateDirectories: true)
+    }
+
+    private var real: String { MCPServersStore.realPath(root.path) }
+
+    /// Claude Code files local servers under the git root, and a worktree's under its main checkout,
+    /// with symlinks resolved (`/var` → `/private/var`).
+    @Test func `local servers are keyed by the canonical git root`() throws {
+        defer { try? FileManager.default.removeItem(at: root) }
+        let gitDir = "repo/" + ".git"
+        try makeFolder(gitDir + "/worktrees/wt")
+        try makeFolder("repo/app/sub")
+        try makeFolder("plain")
+        try write("gitdir: \(real)/\(gitDir)/worktrees/wt\n", to: "wt/" + ".git")
+        try write("../..\n", to: gitDir + "/worktrees/wt/commondir")
+
+        #expect(MCPServersStore.projectKey(for: root.appendingPathComponent("repo/app/sub")) == "\(real)/repo")
+        #expect(MCPServersStore.projectKey(for: root.appendingPathComponent("wt")) == "\(real)/repo")
+        #expect(MCPServersStore.projectKey(for: root.appendingPathComponent("plain")) == "\(real)/plain")
+
+        let config: [String: Any] = ["projects": ["\(real)/repo": ["mcpServers": ["db": ["command": "uvx"]]]]]
+        try JSONSerialization.data(withJSONObject: config).write(to: root.appendingPathComponent("claude.json"))
+        let servers = try MCPServersStore.installed(project: root.appendingPathComponent("wt"), claudeJSON: root.appendingPathComponent("claude.json"))
+        #expect(servers.map(\.id) == ["local|db"])
+    }
+
+    /// `.mcp.json` counts from the folder up to `/`; the closest file wins a name, and ones above the
+    /// project can't be removed with `claude mcp remove`.
+    @Test func `mcp json is read from parent folders, closest first`() throws {
+        defer { try? FileManager.default.removeItem(at: root) }
+        try write(#"{"mcpServers": {"outer": {"command": "echo"}, "shared": {"command": "cat"}}}"#, to: ".mcp.json")
+        try write(#"{"mcpServers": {"shared": {"command": "echo", "args": ["near"]}}}"#, to: "project/.mcp.json")
+        let servers = try MCPServersStore.installed(project: root.appendingPathComponent("project"), claudeJSON: root.appendingPathComponent("none.json"))
+        let shared = try #require(servers.first { $0.name == "shared" })
+        let outer = try #require(servers.first { $0.name == "outer" })
+        #expect(servers.filter { $0.name == "shared" }.count == 1)
+        #expect(shared.detail == "echo near" && shared.inheritedFrom == nil && shared.canRemove)
+        #expect(outer.inheritedFrom?.path == "\(real)/.mcp.json" && !outer.canRemove)
+    }
+
+    /// A half-written ~/.claude.json must not read as "nothing installed".
+    @Test func `an unreadable config throws instead of reading as empty`() throws {
+        defer { try? FileManager.default.removeItem(at: root) }
+        try write(#"{"mcpServers": {"a": "#, to: "claude.json")
+        #expect(throws: MCPServersStore.Failure.self) {
+            try MCPServersStore.installed(project: root, claudeJSON: root.appendingPathComponent("claude.json"))
+        }
+        #expect(try MCPServersStore.installed(project: root, claudeJSON: root.appendingPathComponent("missing.json")).isEmpty)
+    }
+
+    @Test func `the higher scope wins a shared name`() {
+        defer { try? FileManager.default.removeItem(at: root) }
+        let servers = [
+            InstalledMCPServer(name: "db", scope: .user, detail: ""),
+            InstalledMCPServer(name: "db", scope: .local, detail: ""),
+            InstalledMCPServer(name: "db", scope: .project, detail: ""),
+            InstalledMCPServer(name: "solo", scope: .user, detail: ""),
+        ]
+        #expect(MCPServersStore.shadowed(in: servers) == ["user|db": .local, "project|db": .local])
+    }
+
+    @Test func `servers claude reports but the files don't are external`() {
+        defer { try? FileManager.default.removeItem(at: root) }
+        let reports = [
+            MCPHealthReport(name: "clickup", target: "https://mcp.clickup.com/mcp", health: .connected),
+            MCPHealthReport(name: "plugin:figma:figma", target: "https://mcp.figma.com/mcp", health: .connected),
+            MCPHealthReport(name: "claude.ai Tilmoch", target: "https://mcp.tilmoch.ai/mcp", health: .needsSignIn),
+        ]
+        let external = MCPServersModel.external(from: reports, installed: [InstalledMCPServer(name: "clickup", scope: .user, detail: "")])
+        #expect(external.map(\.id) == ["Plugin|plugin:figma:figma", "claude.ai|claude.ai Tilmoch"])
+        #expect(external.allSatisfy { !$0.canRemove })
+    }
+
+    @Test func `search shows matching featured servers once`() {
+        defer { try? FileManager.default.removeItem(at: root) }
+        let model = MCPServersModel(folder: root)
+        model.query = " g "
+        #expect(model.searchText == nil)
+        #expect(model.featuredMatches.count == MCPFeatured.servers.count)
+        model.query = "github"
+        #expect(model.featuredMatches.map(\.name) == ["github"])
+        #expect(model.registryResults.isEmpty)
+        model.query = ""
+    }
+
+    /// Output goes to files, so a chatty child can't fill a pipe and hang; a stuck one is stopped.
+    @Test func `child processes can't stall or hang`() async throws {
+        defer { try? FileManager.default.removeItem(at: root) }
+        let loud = try await ChildProcess.run(
+            executable: "/bin/sh", arguments: ["-c", "head -c 300000 /dev/zero | tr '\\0' x >&2; echo done"],
+            directory: root, environment: [:], timeout: .seconds(20)
+        )
+        #expect(loud.status == 0 && loud.output == "done\n" && loud.error.count == 300_000)
+        let clock = ContinuousClock()
+        let start = clock.now
+        await #expect(throws: MCPServersStore.Failure.timedOut) {
+            _ = try await ChildProcess.run(executable: "/bin/sleep", arguments: ["30"], directory: root, environment: [:], timeout: .milliseconds(300))
+        }
+        #expect(clock.now - start < .seconds(10))
     }
 }
 
