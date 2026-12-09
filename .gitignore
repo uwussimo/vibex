@@ -21,3 +21,4 @@ Vibex/Resources/Icons.xcassets/
 # Website build (web/ builds into docs/)
 web/node_modules/
 web/.ssr/
+.claude/worktrees/

@@ -22,7 +22,8 @@ final class BrowserAutomation {
     func describeTabs() -> String {
         pane.tabs.map { tab in
             let marker = tab.id == pane.selectedID ? "*" : " "
-            return "\(marker) #\(tab.number)  \(tab.title)  \(tab.url?.absoluteString ?? "")\(tab.isAsleep ? "  (asleep; wakes when used)" : "")"
+            let dialog = tab.ui.current.map { "  (\($0.kindName) dialog open; see browser_dialog)" } ?? ""
+            return "\(marker) #\(tab.number)  \(tab.title)  \(tab.url?.absoluteString ?? "")\(tab.isAsleep ? "  (asleep; wakes when used)" : "")\(dialog)"
         }.joined(separator: "\n")
     }
 
@@ -33,6 +34,75 @@ final class BrowserAutomation {
     func close(_ tab: BrowserTab) { pane.close(tab.id) }
     func select(_ tab: BrowserTab) { pane.select(tab.id) }
 
+    // MARK: - Dialogs
+
+    /// A page that shows alert(), confirm() or prompt() stops running until it's answered, and so does
+    /// any script WebKit is evaluating in it. Page work therefore races the tab's dialogs: when one
+    /// opens, the tool returns at once and says so, and browser_dialog answers it. The script WebKit
+    /// was running finishes in the background once the page resumes; its result is dropped.
+    struct DialogOpen: Error, LocalizedError {
+        let description: String
+        var errorDescription: String? { description }
+    }
+
+    private final class Race<Value> {
+        var result: Result<Value, any Error>?
+        var continuation: CheckedContinuation<Void, Never>?
+
+        func finish(_ result: Result<Value, any Error>) {
+            guard self.result == nil else { return }
+            self.result = result
+            continuation?.resume()
+            continuation = nil
+        }
+    }
+
+    func racingDialogs<Value>(in tab: BrowserTab, _ work: @escaping () async throws -> Value) async throws -> Value {
+        if let dialog = tab.ui.current { throw DialogOpen(description: dialog.automationDescription) }
+        let race = Race<Value>()
+        Task {
+            do { race.finish(.success(try await work())) } catch { race.finish(.failure(error)) }
+        }
+        let watcher = Task {
+            while !Task.isCancelled, race.result == nil {
+                if let dialog = tab.ui.current {
+                    race.finish(.failure(DialogOpen(description: dialog.automationDescription)))
+                    return
+                }
+                try? await Task.sleep(for: .milliseconds(50))
+            }
+        }
+        if race.result == nil {
+            await withCheckedContinuation { race.continuation = $0 }
+        }
+        watcher.cancel()
+        return try race.result!.get()
+    }
+
+    /// Answers the tab's open dialog, as the user would with OK or Cancel.
+    func answerDialog(accept: Bool, text: String?, in tab: BrowserTab) throws -> String {
+        guard let dialog = tab.ui.current else { throw ToolError("no dialog is open in tab #\(tab.number)") }
+        if accept {
+            if let text, case .prompt = dialog.kind { dialog.text = text }
+            dialog.accept()
+        } else {
+            dialog.respond(.dismiss)
+        }
+        var reply = "\(accept ? "Accepted" : "Dismissed") the \(dialog.kindName) dialog\(dialog.message.isEmpty ? "" : " “\(dialog.message.prefix(200))”")."
+        if let next = tab.ui.current { reply += " Another is open: " + next.automationDescription }
+        return reply
+    }
+
+    /// Click, type and press did their part when the page opened a dialog in response: that is a
+    /// result, not a failure.
+    private func reportingDialog(_ action: String, _ work: () async throws -> String) async throws -> String {
+        do {
+            return try await work()
+        } catch let open as DialogOpen {
+            return "\(action). \(open.description)"
+        }
+    }
+
     // MARK: - Page interaction
 
     @discardableResult
@@ -40,7 +110,9 @@ final class BrowserAutomation {
         do {
             let web = tab.webView
             await tab.finishWaking()
-            return try await web.evaluateJavaScript(script)
+            return try await racingDialogs(in: tab) { try await web.evaluateJavaScript(script) }
+        } catch let open as DialogOpen {
+            throw open
         } catch {
             throw ToolError("JavaScript failed: \(error.localizedDescription)")
         }
@@ -60,7 +132,12 @@ final class BrowserAutomation {
     func click(ref: String, in tab: BrowserTab) async throws -> String {
         try await ensureActions(tab)
         let before = tab.url
-        let result = try await evaluate("window.__vibex.click(\(Self.literal(ref)))", in: tab) as? String ?? "clicked"
+        let result: String
+        do {
+            result = try await evaluate("window.__vibex.click(\(Self.literal(ref)))", in: tab) as? String ?? "clicked"
+        } catch let open as DialogOpen {
+            return "clicked. \(open.description)"
+        }
         // Give a navigation a moment to start, then settle, so the reply says where the page is now.
         try? await Task.sleep(for: .milliseconds(250))
         if tab.isLoading || tab.url != before {
@@ -71,12 +148,16 @@ final class BrowserAutomation {
 
     func type(ref: String, text: String, submit: Bool, in tab: BrowserTab) async throws -> String {
         try await ensureActions(tab)
-        return try await evaluate("window.__vibex.type(\(Self.literal(ref)), \(Self.literal(text)), \(submit))", in: tab) as? String ?? "typed"
+        return try await reportingDialog("typed") {
+            try await evaluate("window.__vibex.type(\(Self.literal(ref)), \(Self.literal(text)), \(submit))", in: tab) as? String ?? "typed"
+        }
     }
 
     func press(key: String, in tab: BrowserTab) async throws -> String {
         try await ensureActions(tab)
-        return try await evaluate("window.__vibex.press(\(Self.literal(key)))", in: tab) as? String ?? "pressed"
+        return try await reportingDialog("pressed") {
+            try await evaluate("window.__vibex.press(\(Self.literal(key)))", in: tab) as? String ?? "pressed"
+        }
     }
 
     func scroll(ref: String?, dx: Double, dy: Double, in tab: BrowserTab) async throws -> String {
@@ -107,12 +188,29 @@ final class BrowserAutomation {
         do {
             let web = tab.webView
             await tab.finishWaking()
-            result = try await web.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page)
+            result = try await racingDialogs(in: tab) { try await web.callAsyncJavaScript(body, arguments: [:], in: nil, contentWorld: .page) }
+        } catch let open as DialogOpen {
+            throw open
         } catch {
             throw ToolError("JavaScript failed: \(error.localizedDescription)")
         }
         let text = result as? String ?? String(describing: result ?? "null")
         return String(text.prefix(60_000))
+    }
+
+    func goBack(_ tab: BrowserTab) async throws -> String {
+        tab.goBack()
+        return try await waitForLoad(tab, timeout: 10)
+    }
+
+    func goForward(_ tab: BrowserTab) async throws -> String {
+        tab.goForward()
+        return try await waitForLoad(tab, timeout: 10)
+    }
+
+    func reload(_ tab: BrowserTab) async throws -> String {
+        tab.reload()
+        return try await waitForLoad(tab, timeout: 15)
     }
 
     func navigate(_ url: URL, in tab: BrowserTab) async throws -> String {
@@ -158,7 +256,9 @@ final class BrowserAutomation {
         do {
             let web = tab.webView
             await tab.finishWaking()
-            image = try await web.takeSnapshot(configuration: configuration)
+            image = try await racingDialogs(in: tab) { try await web.takeSnapshot(configuration: configuration) }
+        } catch let open as DialogOpen {
+            throw open
         } catch {
             throw ToolError("snapshot failed: \(error.localizedDescription)")
         }

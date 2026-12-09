@@ -118,7 +118,7 @@ enum MCPInstructions {
 
     Simulator tools act on the embedded device. Coordinates are in screen points (see simulator_info for the size); simulator_screenshot returns the live screen as an image. Prefer simulator_describe + simulator_tap_element (by label) over raw coordinates when the UI has accessibility labels. After tapping, swiping or typing, call simulator_screenshot or simulator_describe to see the result; actions do not return screenshots themselves.
 
-    Browser tools act on the side browser's tabs. Call browser_snapshot to get a compact tree of the page with element refs like e12, then browser_click / browser_type with that ref. Use browser_screenshot only when layout matters. browser_console and browser_requests show what the page logged. Netflix may be playing on another tab; open your own tab with browser_new_tab instead of navigating the user's.
+    Browser tools act on the side browser's tabs. Call browser_snapshot to get a compact tree of the page with element refs like e12, then browser_click / browser_type with that ref. Use browser_screenshot only when layout matters. browser_console and browser_requests show what the page logged. A page showing alert(), confirm() or prompt() is paused, and the browser tools say so: answer it with browser_dialog. Netflix may be playing on another tab; open your own tab with browser_new_tab instead of navigating the user's.
 
     Workspace tools change what the user sees: vibex_layout, vibex_focus, vibex_notify (toast) and terminal_run (opens a terminal tab and types a command the user can watch and stop).
 

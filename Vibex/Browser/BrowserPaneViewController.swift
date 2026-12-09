@@ -16,6 +16,9 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
     /// A tab became the selected one (by click, by a link opening a new tab, or by Run).
     var onSelect: (UUID) -> Void = { _ in }
     private let container = ThemedLayerView(fill: Theme.NS.background)
+    /// The selected tab's alert, confirm, prompt or permission request, drawn over its page.
+    private let dialogHost = NSHostingView(rootView: WebDialogView(dialog: nil))
+    private var shownDialogID: UUID?
     private var hasRestored = false
 
     var selectedTab: BrowserTab? { tabs.first { $0.id == selectedID } }
@@ -34,8 +37,8 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
         root.wantsLayer = true
 
         let toolbarActions = BrowserToolbarActions(
-            back: { [weak self] in self?.webView?.goBack() },
-            forward: { [weak self] in self?.webView?.goForward() },
+            back: { [weak self] in self?.selectedTab?.goBack() },
+            forward: { [weak self] in self?.selectedTab?.goForward() },
             reloadOrStop: { [weak self] in self?.reloadOrStop() },
             home: { [weak self] in self?.load(WebViewFactory.homeURL) },
             navigate: { [weak self] text in self?.navigate(to: text) },
@@ -46,8 +49,13 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
         toolbar.translatesAutoresizingMaskIntoConstraints = false
         container.translatesAutoresizingMaskIntoConstraints = false
 
+        dialogHost.sizingOptions = []
+        dialogHost.translatesAutoresizingMaskIntoConstraints = false
+        dialogHost.isHidden = true
+
         root.addSubview(toolbar)
         root.addSubview(container)
+        root.addSubview(dialogHost)
         NSLayoutConstraint.activate([
             toolbar.topAnchor.constraint(equalTo: root.topAnchor),
             toolbar.leadingAnchor.constraint(equalTo: root.leadingAnchor),
@@ -57,6 +65,10 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
             container.leadingAnchor.constraint(equalTo: root.leadingAnchor),
             container.trailingAnchor.constraint(equalTo: root.trailingAnchor),
             container.bottomAnchor.constraint(equalTo: root.bottomAnchor),
+            dialogHost.topAnchor.constraint(equalTo: container.topAnchor),
+            dialogHost.leadingAnchor.constraint(equalTo: container.leadingAnchor),
+            dialogHost.trailingAnchor.constraint(equalTo: container.trailingAnchor),
+            dialogHost.bottomAnchor.constraint(equalTo: container.bottomAnchor),
         ])
         view = root
     }
@@ -73,8 +85,7 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
     func openTab(url: URL?, select shouldSelect: Bool = true, asleep: Bool = false) -> BrowserTab {
         if session.state.browserClosed == true { session.update { $0.browserClosed = false } }
         let tab = BrowserTab(asleepAt: asleep ? url : nil)
-        tab.navigationDelegate = self
-        tab.uiDelegate = self
+        wire(tab)
         tabs.append(tab)
         observe(tab)
         if !tab.isAsleep {
@@ -83,6 +94,28 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
         if shouldSelect { select(tab.id) } else { syncStrip() }
         persistTabs()
         return tab
+    }
+
+    private func wire(_ tab: BrowserTab) {
+        tab.navigationDelegate = self
+        tab.ui.openWindow = { [weak self] configuration, _ in self?.openWindow(with: configuration) }
+        tab.ui.closeWindow = { [weak self, weak tab] in
+            guard let self, let tab else { return }
+            close(tab.id)
+        }
+    }
+
+    /// A page opened a window (window.open, a target=_blank link): it becomes a new tab, selected,
+    /// still connected to the page that opened it, as sign-in popups need.
+    private func openWindow(with configuration: WKWebViewConfiguration) -> WKWebView {
+        if session.state.browserClosed == true { session.update { $0.browserClosed = false } }
+        let tab = BrowserTab(openedWith: configuration)
+        wire(tab)
+        tabs.append(tab)
+        observe(tab)
+        select(tab.id)
+        persistTabs()
+        return tab.webView
     }
 
     func select(_ id: UUID) {
@@ -99,6 +132,7 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
         }
         syncStrip()
         syncToolbar()
+        syncDialog()
         persistTabs()
         onSelect(id)
     }
@@ -112,6 +146,7 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
             selectedID = nil
             session.update { $0.browserClosed = true }
             syncStrip()
+            syncDialog()
             persistTabs()
             return
         }
@@ -197,6 +232,7 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
             _ = tab.canGoForward
             _ = tab.isSecure
             _ = tab.isAsleep
+            _ = tab.ui.current
         } onChange: { [weak self, weak tab] in
             Task { @MainActor in self?.tabDidChange(tab) }
         }
@@ -205,9 +241,28 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
     private func tabDidChange(_ tab: BrowserTab?) {
         guard let tab, tabs.contains(where: { $0 === tab }) else { return }
         syncStrip()
-        if tab.id == selectedID { syncToolbar() }
+        if tab.id == selectedID {
+            syncToolbar()
+            syncDialog()
+        }
         persistTabs()
         observe(tab)
+    }
+
+    /// Shows the selected tab's waiting dialog over its page, or takes it away. A background tab's
+    /// dialog waits until the tab is shown; the page stays paused meanwhile.
+    private func syncDialog() {
+        guard isViewLoaded else { return }
+        let dialog = selectedTab?.ui.current
+        guard dialog?.id != shownDialogID else { return }
+        let responder = view.window?.firstResponder
+        // Only take the keyboard from the browser itself, never from the terminal beside it.
+        let browserHasFocus = responder === view.window || (responder as? NSView)?.isDescendant(of: view) == true
+        let dialogHadFocus = shownDialogID != nil && (responder as? NSView)?.isDescendant(of: dialogHost) == true
+        shownDialogID = dialog?.id
+        dialogHost.rootView = WebDialogView(dialog: dialog, takesFocus: browserHasFocus)
+        dialogHost.isHidden = dialog == nil
+        if dialog == nil, dialogHadFocus { focusWebView() }
     }
 
     // MARK: - Navigation
@@ -223,7 +278,7 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
 
     private func reloadOrStop() {
         guard let webView else { return }
-        if webView.isLoading { webView.stopLoading() } else { webView.reload() }
+        if webView.isLoading { webView.stopLoading() } else { selectedTab?.reload() }
     }
 
     func focusWebView() {
@@ -257,9 +312,9 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
         toolbarModel.focusRequest += 1
     }
 
-    @objc func reloadPage(_ sender: Any?) { webView?.reload() }
-    @objc func goBack(_ sender: Any?) { webView?.goBack() }
-    @objc func goForward(_ sender: Any?) { webView?.goForward() }
+    @objc func reloadPage(_ sender: Any?) { selectedTab?.reload() }
+    @objc func goBack(_ sender: Any?) { selectedTab?.goBack() }
+    @objc func goForward(_ sender: Any?) { selectedTab?.goForward() }
     @objc func goHome(_ sender: Any?) { load(WebViewFactory.homeURL) }
 
     func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
@@ -280,28 +335,25 @@ extension BrowserPaneViewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = navigationAction.request.url, let scheme = url.scheme else { return .allow }
         // Vibex serves its own new-tab page; only other schemes (mailto:, apps) go to macOS.
-        if ["http", "https", "about", "blob", "data", NewTabPage.scheme].contains(scheme) { return .allow }
+        if ["http", "https", "about", "blob", "data", NewTabPage.scheme].contains(scheme) {
+            // Leaving the page: whatever it is still asking is answered "Cancel".
+            if navigationAction.targetFrame?.isMainFrame == true { tab(for: webView)?.ui.cancelAll() }
+            return .allow
+        }
         // Hand app links to macOS only when the user clicked one, so a page can't pop up dialogs on its own.
         if navigationAction.navigationType == .linkActivated { NSWorkspace.shared.open(url) }
         return .cancel
     }
 
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        tab(for: webView)?.ui.pageDidChange()
+    }
+
+    private func tab(for webView: WKWebView) -> BrowserTab? {
+        tabs.first { $0.owns(webView) }
+    }
+
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
         Log.browser.error("navigation failed: \(error.localizedDescription, privacy: .public)")
-    }
-}
-
-extension BrowserPaneViewController: WKUIDelegate {
-    /// Links that want a new window open a new tab.
-    func webView(
-        _ webView: WKWebView,
-        createWebViewWith configuration: WKWebViewConfiguration,
-        for navigationAction: WKNavigationAction,
-        windowFeatures: WKWindowFeatures
-    ) -> WKWebView? {
-        if navigationAction.targetFrame == nil, let url = navigationAction.request.url {
-            openTab(url: url)
-        }
-        return nil
     }
 }

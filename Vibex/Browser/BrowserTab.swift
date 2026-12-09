@@ -35,9 +35,9 @@ final class BrowserTab: NSObject {
     weak var navigationDelegate: WKNavigationDelegate? {
         didSet { liveWebView?.navigationDelegate = navigationDelegate }
     }
-    weak var uiDelegate: WKUIDelegate? {
-        didSet { liveWebView?.uiDelegate = uiDelegate }
-    }
+    /// Alerts, confirms, prompts, file pickers, permission requests and windows the page opens.
+    /// Owned by the tab, so every web view it ever makes (woken or opened as a popup) answers them.
+    let ui = BrowserUIDelegate()
 
     nonisolated(unsafe) private static var nextNumber = 1
 
@@ -83,20 +83,45 @@ final class BrowserTab: NSObject {
         }
     }
 
-    private func makeWebView() {
+    /// A tab for a window the page opened (window.open, target=_blank). WebKit loads the page into
+    /// it itself, and keeps window.opener pointing at the page that opened it.
+    init(openedWith configuration: WKWebViewConfiguration) {
+        number = Self.nextNumber
+        Self.nextNumber += 1
+        super.init()
+        makeWebView(configuration: configuration)
+    }
+
+    private func makeWebView(configuration: WKWebViewConfiguration? = nil) {
+        // Its own content controller, so what the popup logs lands in this tab, not its opener.
         let controller = WKUserContentController()
         controller.addUserScript(WKUserScript(source: BrowserScripts.capture, injectionTime: .atDocumentStart, forMainFrameOnly: false))
-        let web = WebViewFactory.make(contentController: controller)
+        let web: WKWebView
+        if let configuration {
+            configuration.userContentController = controller
+            web = WebViewFactory.make(configuration: configuration)
+        } else {
+            web = WebViewFactory.make(contentController: controller)
+        }
         for name in ["vibexConsole", "vibexNetwork", "vibexMedia", "vibexInput"] { controller.add(self, name: name) }
         web.navigationDelegate = navigationDelegate
-        web.uiDelegate = uiDelegate
+        web.uiDelegate = ui
         liveWebView = web
         observe()
     }
 
     func tearDown() {
+        ui.cancelAll()
         releaseWebView()
     }
+
+    /// Whether this tab's web view is that one, without waking the tab.
+    func owns(_ webView: WKWebView) -> Bool { liveWebView === webView }
+
+    /// Leaving the page answers whatever it's still asking, so WebKit is never left waiting.
+    func goBack() { ui.cancelAll(); webView.goBack() }
+    func goForward() { ui.cancelAll(); webView.goForward() }
+    func reload() { ui.cancelAll(); webView.reload() }
 
     private func releaseWebView() {
         liveWebView?.configuration.userContentController.removeAllScriptMessageHandlers()
@@ -114,6 +139,8 @@ final class BrowserTab: NSObject {
     /// Sleeping must cost the user nothing they'd notice: not a video, a call or something half typed.
     func canSleep(at now: Date = .now) -> Bool {
         guard let liveWebView, url != nil, !isLoading, !hasUserInput else { return false }
+        // A page waiting on an answer would lose its question.
+        guard ui.dialogs.isEmpty, !ui.isChoosingFiles else { return false }
         guard liveWebView.cameraCaptureState == .none, liveWebView.microphoneCaptureState == .none else { return false }
         if let lastMedia, now.timeIntervalSince(lastMedia) < Self.mediaLimit { return false }
         return now.timeIntervalSince(lastUsed) >= Self.idleLimit
@@ -121,6 +148,7 @@ final class BrowserTab: NSObject {
 
     func sleep() {
         guard let liveWebView else { return }
+        ui.cancelAll()
         sleepState = liveWebView.interactionState
         releaseWebView()
         isAsleep = true
@@ -165,6 +193,7 @@ final class BrowserTab: NSObject {
     }
 
     func load(_ url: URL) {
+        ui.cancelAll()
         webView.load(URLRequest(url: url))
     }
 

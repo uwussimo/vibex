@@ -76,6 +76,10 @@
   "description": "Wait for milliseconds, for a CSS selector to appear, or for text to appear on the page."
  },
  {
+  "name": "browser_dialog",
+  "description": "Answer the alert, confirm, prompt or camera/microphone request a page is showing. While one is open the page is paused and other browser tools report it instead of running. accept is OK/Allow, dismiss is Cancel/Don't Allow."
+ },
+ {
   "name": "design_screenshot",
   "description": "See screens from Vibex Design (vibex-design/ in the project) as they really render, with a list of problems such as unreadable files, unknown tokens and icons that aren't SF Symbols. Pass a screen's name or file name for one screen; leave it out for all of them side by side."
  },
