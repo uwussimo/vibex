@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.11.0",
+  "name": "Vibex 2.11.0",
+  "date": "2026-12-09T10:12:54Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.11.0",
+  "body": "## What's new\n\n- **A rebuilt MCP tab.** It now shows the servers Claude Code really uses: servers set for a project opened from a subfolder or a worktree, and `.mcp.json` files in parent folders. Each server has a status dot, with **Sign In** or **Approve** buttons when it needs you. Removing one can be undone for 12 seconds. The marketplace is a single list with project and global install buttons. Opening the tab no longer restarts every server, and a broken config no longer looks like \"nothing installed\".\n- **Files shows what changed.** Changed files get git colours and letters (M, A, U, D, R, C), and folders with changes inside get a dot. A header button shows only changed files, **⌥⌘↓ / ⌥⌘↑** step through them, and **Open Changes** opens the diff.\n- **Alerts, confirms and prompts in the browser.** Pages can now show `alert()`, `confirm()` and `prompt()`. Pop-ups open as tabs, file-upload buttons open a file picker, and sites ask before using the camera or microphone. Claude gets a `browser_dialog` tool, and its browser tools no longer hang on a page with a dialog open.\n- **QA is now a beta feature.** It's off by default. Turn it on in Settings › General › Beta Features to bring back the QA tab, ⌘5 and Claude's `qa_*` tools.",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.11.0/Vibex-2.11.0.dmg"
+ },
+ {
   "tag": "v2.10.0",
   "name": "Vibex 2.10.0",
   "date": "2026-12-09T09:38:43Z",
