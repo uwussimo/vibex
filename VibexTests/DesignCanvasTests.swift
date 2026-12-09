@@ -74,6 +74,47 @@ import Testing
         #expect(close(board.convert(expected, to: root), view.convert(expected, to: content)))
     }
 
+    /// The board drawn on screen starts where the camera says. A board bigger than the canvas (any
+    /// real design) once got centred by the hosting view, which put every screen off screen.
+    @Test func `a board bigger than the canvas is drawn where the camera puts it`() async throws {
+        let (model, view, _) = try canvasView(screens: 24)
+        let canvas = model.canvas
+        // Two fits in a row, as when screens arrive while the first is still gliding.
+        canvas.fit()
+        canvas.fit()
+        try await Task.sleep(for: .seconds(1.2))
+        #expect(canvas.contentSize.width > view.bounds.width || canvas.contentSize.height > view.bounds.height)
+        #expect(canvas.rendered == canvas.camera)
+        #expect(!view.isTransformed)
+
+        func boardOrigin() throws -> CGPoint {
+            let board = try #require(view.board.layer)
+            var minX = CGFloat.infinity, minY = CGFloat.infinity
+            func walk(_ layer: CALayer) {
+                for sub in layer.sublayers ?? [] where sub.contents != nil || !(sub.sublayers ?? []).isEmpty {
+                    let frame = sub.convert(sub.bounds, to: board)
+                    if sub.contents != nil { minX = min(minX, frame.minX); minY = min(minY, frame.minY) }
+                    walk(sub)
+                }
+            }
+            walk(board)
+            return CGPoint(x: minX, y: minY)
+        }
+        let origin = try boardOrigin()
+        #expect(abs(origin.x - canvas.offset.width) < 4, "board drawn at x \(origin.x), camera at \(canvas.offset.width)")
+        #expect(abs(origin.y - canvas.offset.height) < 4, "board drawn at y \(origin.y), camera at \(canvas.offset.height)")
+
+        // And after moving around and resting.
+        canvas.pan(by: CGSize(width: -120, height: -300))
+        view.settle()
+        view.board.layoutSubtreeIfNeeded()
+        view.window?.contentView?.displayIfNeeded()
+        CATransaction.flush()
+        let moved = try boardOrigin()
+        #expect(abs(moved.x - canvas.offset.width) < 4)
+        #expect(abs(moved.y - canvas.offset.height) < 4)
+    }
+
     @Test func `the picture is redrawn before it blurs or runs out`() {
         let size = CGSize(width: 1000, height: 800)
         #expect(!DesignCanvasView.needsRedraw(.identity, in: size))

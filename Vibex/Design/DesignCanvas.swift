@@ -475,6 +475,10 @@ private struct DesignBoardLayer: View {
             }
             .scaleEffect(camera.zoom, anchor: .topLeading)
             .offset(camera.offset)
+            // The board is usually bigger than the canvas. Laid out at its own size it would make
+            // the hosting view centre it, shifting every screen by half the overflow, off screen.
+            // A zero-size frame pinned to the top-left keeps the camera the only thing placing it.
+            .frame(width: 0, height: 0, alignment: .topLeading)
     }
 }
 
