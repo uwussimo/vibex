@@ -456,7 +456,7 @@ final class EditorAreaViewController: NSViewController {
             items.append(EditorTabsModel.Item(tab: .qa, title: "QA", icon: .beaker))
         }
         if mcpHost != nil {
-            items.append(EditorTabsModel.Item(tab: .mcp, title: String(localized: "MCP Servers"), icon: .server))
+            items.append(EditorTabsModel.Item(tab: .mcp, title: String(localized: "MCP & Plugins"), icon: .server))
         }
         for id in fileOrder {
             guard let document = fileDocuments[id] else { continue }

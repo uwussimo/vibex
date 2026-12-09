@@ -43,16 +43,35 @@ struct MCPServersSidebar: View {
             }
             .scrollIndicators(.automatic)
             Rectangle().fill(Theme.line).frame(height: 1)
-            Button(action: browse) {
-                Label {
-                    Text("Browse MCP Servers")
-                } icon: {
-                    IconView(.search, size: 13)
+            VStack(spacing: 8) {
+                Button {
+                    model.section = .servers
+                    browse()
+                } label: {
+                    Label {
+                        Text("Browse MCP Servers")
+                    } icon: {
+                        IconView(.search, size: 13)
+                    }
+                    .font(.vibex(size: 12.5, weight: .medium))
+                    .frame(maxWidth: .infinity)
                 }
-                .font(.vibex(size: 12.5, weight: .medium))
-                .frame(maxWidth: .infinity)
+                .buttonStyle(.primary)
+                Button {
+                    model.section = .plugins
+                    browse()
+                } label: {
+                    Label {
+                        Text("Browse Plugins")
+                    } icon: {
+                        IconView(.puzzle, size: 13)
+                    }
+                    .font(.vibex(size: 12.5, weight: .medium))
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .help("Claude's plugin directory: skills, commands, agents and MCP servers in one install")
             }
-            .buttonStyle(.primary)
             .controlSize(.regular)
             .padding(12)
         }
