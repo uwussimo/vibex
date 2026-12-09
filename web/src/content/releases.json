@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.12.2",
+  "name": "Vibex 2.12.2",
+  "date": "2026-12-09T13:14:29Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.2",
+  "body": "## Fixed\n\n- **Smooth pinch-zoom on the Design canvas.** Zooming no longer redraws the board while your fingers are on the trackpad. The board scales on the GPU and sharpens once when you lift them. In our test, the slowest event in a pinch from fit to 100% dropped from 518 ms to under 1 ms. Screens far out of view now stay ready, so zooming back out doesn't rebuild them, and each screen is drawn in a single Metal pass.",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.2/Vibex-2.12.2.dmg"
+ },
+ {
   "tag": "v2.12.1",
   "name": "Vibex 2.12.1",
   "date": "2026-12-09T12:42:08Z",
