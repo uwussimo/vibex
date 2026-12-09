@@ -109,11 +109,28 @@ enum MainMenu {
         menu.addItem(withTitle: String(localized: "Focus Simulator"), action: #selector(WorkspaceSplitViewController.focusSimulator(_:)), keyEquivalent: "2")
         menu.addItem(withTitle: String(localized: "Focus Browser"), action: #selector(WorkspaceSplitViewController.focusBrowser(_:)), keyEquivalent: "3")
         menu.addItem(withTitle: String(localized: "Design"), action: #selector(MainWindowController.showDesign(_:)), keyEquivalent: "4")
-        menu.addItem(withTitle: String(localized: "QA"), action: #selector(MainWindowController.showQA(_:)), keyEquivalent: "5")
+        let qa = menu.addItem(withTitle: String(localized: "QA"), action: #selector(MainWindowController.showQA(_:)), keyEquivalent: "5")
+        showQAItem(qa, isOn: BetaFeatures.shared.qa)
         menu.addItem(.separator())
         let fullScreen = menu.addItem(withTitle: String(localized: "Enter Full Screen"), action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
         fullScreen.keyEquivalentModifierMask = [.command, .control]
         return item(menu)
+    }
+
+    /// Shows or hides the beta features' items after a switch changes in Settings.
+    static func applyBetaFeatures(_ features: BetaFeatures = .shared, to mainMenu: NSMenu? = NSApp.mainMenu) {
+        for menu in mainMenu?.items.compactMap(\.submenu) ?? [] {
+            for item in menu.items where item.action == #selector(MainWindowController.showQA(_:)) {
+                showQAItem(item, isOn: features.qa)
+            }
+        }
+    }
+
+    /// A feature that is off has no menu item and no shortcut: ⌘5 stays unused while QA is off
+    /// (hidden items take no key equivalents; the key is cleared too, to be sure).
+    private static func showQAItem(_ item: NSMenuItem, isOn: Bool) {
+        item.isHidden = !isOn
+        item.keyEquivalent = isOn ? "5" : ""
     }
 
     private static func browserMenu() -> NSMenuItem {

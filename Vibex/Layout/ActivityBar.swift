@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The thin icon column on the far left, as in VS Code. Grouped by what a button opens, then chunked:
-/// panes (Terminal, Simulator, Browser in ⌘1–⌘3 order · Design, QA), a hairline, sidebar views
+/// panes (Terminal, Simulator, Browser in ⌘1–⌘3 order · Design, and QA when its beta switch is on), a hairline, sidebar views
 /// (Files, Git · Skills, MCP, Servers), and AI Usage and Settings at the bottom. The terminal, where
 /// the work happens, comes first.
 struct ActivityBar: View {
@@ -53,14 +53,17 @@ struct ActivityBar: View {
                 attention: tabs.designNeedsAttention ? 1 : 0,
                 action: actions.showDesign
             )
-            ActivityButton(
-                icon: .beaker,
-                label: "QA",
-                help: String(localized: "QA: Claude tests the app on several simulators at once (⌘5)"),
-                isSelected: isEditorShowing(.qa),
-                attention: tabs.qaNeedsAttention ? 1 : 0,
-                action: actions.showQA
-            )
+            // A beta feature: only there once turned on in Settings › General › Beta Features.
+            if BetaFeatures.shared.qa {
+                ActivityButton(
+                    icon: .beaker,
+                    label: "QA",
+                    help: String(localized: "QA: Claude tests the app on several simulators at once (⌘5)"),
+                    isSelected: isEditorShowing(.qa),
+                    attention: tabs.qaNeedsAttention ? 1 : 0,
+                    action: actions.showQA
+                )
+            }
             groupDivider
             ActivityButton(
                 icon: .files,

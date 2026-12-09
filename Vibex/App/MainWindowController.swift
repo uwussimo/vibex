@@ -247,12 +247,24 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
 
     private var qaModel: QAModel?
 
+    /// QA is a beta feature: ⌘5, the activity bar and MCP tools reach it only while it is on.
     @objc func showQA(_ sender: Any?) {
+        guard BetaFeatures.shared.qa else { return }
         workspace.apply(mode: .watch, animated: true)
         openQATab()
     }
 
+    /// QA was turned off in Settings: its tab closes and its chat and runs stop.
+    func applyBetaFeatures() {
+        guard !BetaFeatures.shared.qa else { return }
+        if workspace.editor.tabs.items.contains(where: { $0.tab == .qa }) { workspace.editor.close(.qa) }
+        qaModel?.stop()
+        qaModel = nil
+        workspace.editor.tabs.qaNeedsAttention = false
+    }
+
     private func openQATab() {
+        guard BetaFeatures.shared.qa else { return }
         let model = workspace.editor.tabs.items.contains { $0.tab == .qa } ? qaModel : nil
         let qa = model ?? makeQAModel()
         qaModel = qa

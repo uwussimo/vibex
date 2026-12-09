@@ -4350,6 +4350,34 @@
         }
       }
     },
+    "Beta Features" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бета-функции"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta imkoniyatlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciones beta"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beta 功能"
+          }
+        }
+      }
+    },
     "Binary file" : {
       "localizations" : {
         "ru" : {
@@ -6252,6 +6280,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已达到 Claude 会话上限"
+          }
+        }
+      }
+    },
+    "Claude tests the app on several simulators at once. Adds QA to the activity bar (⌘5) and its qa_ tools to Claude Code." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude тестирует приложение сразу на нескольких симуляторах. Добавляет QA в панель действий (⌘5) и инструменты qa_ в Claude Code."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude ilovani bir vaqtda bir nechta simulyatorda sinaydi. Faollik paneliga QA (⌘5) va Claude Code uchun qa_ vositalarini qoʻshadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude prueba la app en varios simuladores a la vez. Añade QA a la barra de actividad (⌘5) y sus herramientas qa_ a Claude Code."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 同时在多个模拟器上测试 App。在活动栏中添加 QA（⌘5），并为 Claude Code 添加 qa_ 工具。"
           }
         }
       }
@@ -10420,6 +10476,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "退出代码 %d"
+          }
+        }
+      }
+    },
+    "Experimental: these may not work well yet. Turned off, a feature disappears from the activity bar, the menus and Claude's tools." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспериментальные: пока могут работать нестабильно. Выключенная функция пропадает из панели действий, меню и инструментов Claude."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tajribaviy: hozircha yaxshi ishlamasligi mumkin. Oʻchirilgan imkoniyat faollik panelidan, menyulardan va Claude vositalaridan yoʻqoladi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Experimentales: puede que aún no funcionen bien. Desactivada, una función desaparece de la barra de actividad, los menús y las herramientas de Claude."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实验性功能：可能还不太稳定。关闭后，该功能会从活动栏、菜单和 Claude 的工具中消失。"
           }
         }
       }

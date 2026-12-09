@@ -171,7 +171,7 @@ final class EditorAreaViewController: NSViewController {
         observeSimulator()
         observeDiff()
         rebuildItems()
-        switch session.state.editorTab {
+        switch BetaFeatures.shared.restorableEditorTab(session.state.editorTab) {
         case "agents": openAgents()
         case "skills": openSkillsMarketplace()
         case "design": restoreDesign()

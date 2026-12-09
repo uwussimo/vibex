@@ -93,6 +93,8 @@ extension Dictionary where Key == String, Value == Any {
 
 final class ToolRegistry {
     private(set) var tools: [Tool] = []
+    /// Tools behind a switch (a beta feature): each gate says why its tool can't run, or nil when it can.
+    private var gates: [String: () -> String?] = [:]
 
     func register(_ tool: Tool) {
         tools.removeAll { $0.name == tool.name }
@@ -103,7 +105,23 @@ final class ToolRegistry {
         list.forEach(register)
     }
 
+    /// Registers tools that are listed and callable only while `unavailableReason` returns nil.
+    func register(_ list: [Tool], unavailableReason: @escaping () -> String?) {
+        list.forEach(register)
+        for tool in list { gates[tool.name] = unavailableReason }
+    }
+
     func tool(named name: String) -> Tool? {
         tools.first { $0.name == name }
+    }
+
+    /// What tools/list shows: every tool whose switch is on.
+    var available: [Tool] {
+        tools.filter { unavailableReason(for: $0.name) == nil }
+    }
+
+    /// Why the named tool can't run right now, or nil when it can.
+    func unavailableReason(for name: String) -> String? {
+        gates[name]?()
     }
 }

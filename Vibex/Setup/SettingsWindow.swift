@@ -343,6 +343,7 @@ private struct GeneralPage: View {
     @State private var appearance = AppearanceChoice.current
     @State private var opensAtLogin = SMAppService.mainApp.status == .enabled
     @State private var loginMessage: String?
+    @Bindable private var beta = BetaFeatures.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
@@ -391,6 +392,11 @@ private struct GeneralPage: View {
             SettingsGroup(title: String(localized: "Updates")) {
                 SettingsRow(title: String(localized: "Vibex checks for updates on its own"), caption: String(localized: "You choose when to install one.")) {
                     Button("Check Now") { NSApp.sendAction(#selector(AppDelegate.checkForUpdates(_:)), to: nil, from: nil) }
+                }
+            }
+            SettingsGroup(title: String(localized: "Beta Features"), footer: String(localized: "Experimental: these may not work well yet. Turned off, a feature disappears from the activity bar, the menus and Claude's tools.")) {
+                SettingsRow(title: "QA", caption: String(localized: "Claude tests the app on several simulators at once. Adds QA to the activity bar (⌘5) and its qa_ tools to Claude Code.")) {
+                    Toggle("", isOn: $beta.qa).labelsHidden().toggleStyle(.switch)
                 }
             }
         }

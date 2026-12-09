@@ -63,10 +63,12 @@ final class MCPServer {
         case "ping":
             return [:] as JSONObject
         case "tools/list":
-            return ["tools": registry.tools.map(\.listing)] as JSONObject
+            return ["tools": registry.available.map(\.listing)] as JSONObject
         case "tools/call":
             let name = try request.params.requireStringOrFailure("name")
             guard let tool = registry.tool(named: name) else { throw JSONRPC.Failure.invalidParams("unknown tool \(name)") }
+            // A tool whose beta feature is off says where to turn it on, rather than "unknown tool".
+            if let reason = registry.unavailableReason(for: name) { return ToolResult.error("\(name): \(reason)").json }
             let arguments = request.params["arguments"] as? JSONObject ?? [:]
             Log.mcp.info("tool \(name, privacy: .public)")
             do {

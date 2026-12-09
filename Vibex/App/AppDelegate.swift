@@ -17,6 +17,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // System, Light or Dark, as chosen in Settings.
         AppearanceChoice.current.apply()
         NSApp.mainMenu = MainMenu.build()
+        // A beta switch in Settings takes effect at once: menu items, and the tabs already open.
+        NotificationCenter.default.addObserver(forName: BetaFeatures.changed, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated {
+                MainMenu.applyBetaFeatures()
+                WindowManager.shared.windows.forEach { $0.applyBetaFeatures() }
+            }
+        }
     }
 
     /// Unit tests run inside the app; they must not open windows, bind the MCP port or touch Claude Code's config.
@@ -33,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         windows.updater = updater
         mcp.registry.register(WorkspaceTools.make())
         mcp.registry.register(DesignTools.make())
-        mcp.registry.register(QATools.make())
+        mcp.registry.register(QATools.make()) { BetaFeatures.shared.qaUnavailableReason }
         mcp.registry.register(BrowserTools.make())
         mcp.registry.register(SimulatorTools.make())
         mcp.start()
