@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.12.0",
+  "name": "Vibex 2.12.0",
+  "date": "2026-12-09T11:40:23Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.0",
+  "body": "## What's new\n\n- **A faster Design canvas.** Panning and pinching no longer redraw every screen; in our test, a pan step went from 24 ms to under 1 ms. When Claude saves a file, only that screen reloads. New shortcuts: ⇧1 fits everything, ⌘0 goes to 100%, ⌘+ and ⌘- zoom in steps, and a two-finger double-tap switches between 100% and fit.\n- **Better designs from Claude.** The design agent follows concrete rules for type, spacing and colour, and writes button labels and headlines specific to your product instead of generic copy. Its screenshot check now flags low-contrast text, tap targets under 44 pt, clipped or overlapping elements, off-grid spacing, more than one primary button on a screen, and filler copy.\n- **Plugins.** Browse and search Claude's plugin directory in the MCP tab. Filter by reviewed, by Anthropic, MCP servers, skills and commands. Each plugin shows what it adds and how much of Claude's context it uses, and you can install, turn on, turn off and uninstall it there.\n- **Split views that size themselves.** The simulator opens exactly as wide as its device and keeps that width when you resize the window, and Vibex remembers your pane sizes for each project. Double-click a divider to reset it. ⇧⌘↩ maximizes a pane, ⌃⌘← and ⌃⌘→ move the divider, and ⌥⌘0 resets all pane sizes.\n- **Your branch, front and centre.** The Git tab shows the current branch at the top, with how far you are ahead of or behind the remote. Click it to search, switch or create branches. A rebase or merge in progress gets Continue and Abort buttons. The ✨ button (⌥⌘G) writes a commit message from your changes, in the style of your recent commits. You review it before committing.",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.0/Vibex-2.12.0.dmg"
+ },
+ {
   "tag": "v2.11.0",
   "name": "Vibex 2.11.0",
   "date": "2026-12-09T10:12:54Z",
