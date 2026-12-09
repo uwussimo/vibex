@@ -23,7 +23,26 @@ final class ExplorerModel {
     var selection: URL?
     /// Every tracked or unignored file, relative to the root, for quick open in the palette.
     private(set) var fileIndex: [String] = []
+    /// What git says changed, mapped onto the tree.
+    private(set) var decorations = GitDecorations()
+    /// Shows only changed files and the folders above them.
+    var showsChangesOnly = false
+    /// Folders closed while showing only changes; every other one stays open.
+    private(set) var collapsedChanges: Set<URL> = []
+    /// Set while Source Control watches this same checkout and hands over its status, so one
+    /// `git status` per change serves both sidebars. Otherwise the Explorer asks git itself.
+    private(set) var receivesStatus = false
     private var watcher: FileWatcher?
+    private var pendingStatus: StatusSnapshot?
+    private var decorating: Task<Void, Never>?
+    private var ownRepository: GitRepository?
+    private var statusTask: Task<Void, Never>?
+    private var statusQueued = false
+
+    private struct StatusSnapshot {
+        var status: GitStatus
+        var repositoryRoot: URL?
+    }
 
     /// Never worth showing.
     nonisolated static let hidden: Set<String> = [".git", ".DS_Store"]
@@ -36,6 +55,7 @@ final class ExplorerModel {
         guard watcher == nil else { return }
         load(root)
         refreshIgnored()
+        refreshOwnStatus()
         watcher = FileWatcher(path: root.path, latency: 0.4) { [weak self] in self?.reloadLoaded() }
     }
 
@@ -44,8 +64,10 @@ final class ExplorerModel {
         watcher = nil
     }
 
-    /// The rows the sidebar shows: every node under an expanded folder, depth first.
+    /// The rows the sidebar shows: every node under an expanded folder, depth first; or, while
+    /// showing only changes, the changed files under their folders.
     var rows: [(node: FileNode, depth: Int)] {
+        if showsChangesOnly { return changedRows }
         var result: [(FileNode, Int)] = []
         func walk(_ folder: URL, _ depth: Int) {
             for node in children[folder] ?? [] {
@@ -59,6 +81,10 @@ final class ExplorerModel {
 
     func toggle(_ node: FileNode) {
         guard node.isDirectory else { return }
+        if showsChangesOnly {
+            if collapsedChanges.contains(node.url) { collapsedChanges.remove(node.url) } else { collapsedChanges.insert(node.url) }
+            return
+        }
         if expanded.contains(node.url) {
             expanded.remove(node.url)
         } else {
@@ -67,7 +93,18 @@ final class ExplorerModel {
         }
     }
 
-    func collapseAll() { expanded = [] }
+    func collapseAll() {
+        if showsChangesOnly {
+            collapsedChanges = Set(decorations.folders.keys.map { root.appendingPathComponent($0).standardizedFileURL })
+        } else {
+            expanded = []
+        }
+    }
+
+    /// Whether a folder row shows as open.
+    func isExpanded(_ node: FileNode) -> Bool {
+        showsChangesOnly ? !collapsedChanges.contains(node.url) : expanded.contains(node.url)
+    }
 
     /// Opens every folder down to `url` and selects it, e.g. for a file opened from elsewhere.
     func reveal(_ url: URL) {
@@ -81,9 +118,120 @@ final class ExplorerModel {
         }
         for folder in chain.reversed() {
             expanded.insert(folder)
+            collapsedChanges.remove(folder)
             if children[folder] == nil { load(folder) }
         }
         selection = url
+    }
+
+    // MARK: - Git decorations
+
+    func decoration(for node: FileNode) -> FileDecoration? {
+        decorations.file(relativePath(node.url))
+    }
+
+    /// The strongest change inside a folder, for the dot that finds changes in collapsed folders.
+    func folderDecoration(for node: FileNode) -> FileDecoration? {
+        node.isDirectory ? decorations.folder(relativePath(node.url)) : nil
+    }
+
+    /// Changed files and their folders, in tree order. Deleted files show here too, so their diff
+    /// is a click away even though they're gone from disk.
+    private var changedRows: [(node: FileNode, depth: Int)] {
+        var result: [(FileNode, Int)] = []
+        var opened: [Substring] = []
+        var hiddenBelow: Int?
+        for path in decorations.ordered {
+            let parts = path.split(separator: "/")
+            var shared = 0
+            while shared < min(opened.count, parts.count - 1), opened[shared] == parts[shared] { shared += 1 }
+            opened.removeSubrange(shared...)
+            if let depth = hiddenBelow, depth >= shared { hiddenBelow = nil }
+            for depth in shared..<parts.count {
+                let isLeaf = depth == parts.count - 1
+                let relative = parts[...depth].joined(separator: "/")
+                let node = FileNode(
+                    url: root.appendingPathComponent(relative).standardizedFileURL,
+                    name: String(parts[depth]),
+                    isDirectory: !isLeaf || decorations.directories.contains(relative)
+                )
+                if hiddenBelow == nil { result.append((node, depth)) }
+                if !isLeaf {
+                    opened.append(parts[depth])
+                    if hiddenBelow == nil, collapsedChanges.contains(node.url) { hiddenBelow = depth }
+                }
+            }
+        }
+        return result
+    }
+
+    /// The changed file after (or before) the selection in tree order, wrapping at the ends; from no
+    /// selection, the first (or last). Nil when nothing changed.
+    func adjacentChange(_ offset: Int) -> URL? {
+        let paths = decorations.ordered.filter { !decorations.directories.contains($0) }
+        guard !paths.isEmpty else { return nil }
+        let step = offset > 0 ? 1 : -1
+        let index: Int
+        if let current = selection.map(relativePath) {
+            if let exact = paths.firstIndex(of: current) {
+                index = (exact + step + paths.count) % paths.count
+            } else {
+                // The selection isn't a change: go to the nearest change after (or before) it.
+                let after = paths.firstIndex { GitDecorations.treeOrder(current, $0) } ?? paths.count
+                index = step > 0 ? after % paths.count : (after - 1 + paths.count) % paths.count
+            }
+        } else {
+            index = step > 0 ? 0 : paths.count - 1
+        }
+        return root.appendingPathComponent(paths[index]).standardizedFileURL
+    }
+
+    /// Source Control's status for this checkout, or nil when it shows another one (an agent's
+    /// worktree) and the Explorer has to ask git itself.
+    func receive(_ status: GitStatus?, repositoryRoot: URL?) {
+        if let status {
+            receivesStatus = true
+            decorate(StatusSnapshot(status: status, repositoryRoot: repositoryRoot))
+        } else {
+            receivesStatus = false
+            refreshOwnStatus()
+        }
+    }
+
+    /// Maps statuses one at a time off the main actor; one that lands meanwhile replaces any waiting.
+    private func decorate(_ snapshot: StatusSnapshot) {
+        pendingStatus = snapshot
+        guard decorating == nil else { return }
+        let root = root
+        decorating = Task {
+            while let next = pendingStatus {
+                pendingStatus = nil
+                let made = await GitDecorations.make(status: next.status, repositoryRoot: next.repositoryRoot, root: root)
+                if made != decorations { decorations = made }
+            }
+            decorating = nil
+        }
+    }
+
+    /// One `git status` for the whole tree, never one per file, and one at a time: changes that land
+    /// meanwhile get one more pass. Runs only while nobody shares their status.
+    private func refreshOwnStatus() {
+        guard !receivesStatus else { return }
+        guard statusTask == nil else {
+            statusQueued = true
+            return
+        }
+        let root = root
+        statusTask = Task {
+            if ownRepository == nil { ownRepository = await GitRepository.find(containing: root) }
+            let status = (try? await ownRepository?.status()) ?? GitStatus()
+            if !receivesStatus { decorate(StatusSnapshot(status: status, repositoryRoot: ownRepository?.root)) }
+            statusTask = nil
+            if statusQueued {
+                statusQueued = false
+                refreshOwnStatus()
+            }
+        }
     }
 
     func isIgnored(_ node: FileNode) -> Bool {
@@ -112,6 +260,7 @@ final class ExplorerModel {
             }
         }
         refreshIgnored()
+        refreshOwnStatus()
     }
 
     nonisolated static func list(_ folder: URL) -> [FileNode] {

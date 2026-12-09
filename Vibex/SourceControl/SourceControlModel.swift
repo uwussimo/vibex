@@ -79,6 +79,21 @@ final class SourceControlModel {
 
     var branchLabel: String { status.branch ?? String(localized: "Detached HEAD") }
 
+    /// The top of the working tree `status` describes, once found.
+    var repositoryRoot: URL? { repository?.root }
+
+    /// True unless an agent's worktree is being reviewed.
+    var isShowingProject: Bool { folder.standardizedFileURL == projectFolder.standardizedFileURL }
+
+    /// The change for a file on disk, preferring what's in the working tree over what's staged, so
+    /// its diff shows the latest edits.
+    func change(for file: URL) -> GitChange? {
+        // The folder, not the file, since a deleted file's path can't have its symlinks resolved.
+        guard let repositoryRoot, let prefix = GitDecorations.prefix(of: file.deletingLastPathComponent(), in: repositoryRoot) else { return nil }
+        let path = prefix + file.lastPathComponent
+        return (status.conflicted + status.unstaged + status.staged).first { $0.path == path || $0.path == path + "/" }
+    }
+
     /// Begins watching. Called when the window opens; cheap enough to run for every project.
     func start() {
         guard watcher == nil else { return }

@@ -33,7 +33,9 @@ struct SidebarView: View {
         Group {
             switch sidebar.panel {
             case .explorer:
-                ExplorerSidebar(model: explorer, open: openFile)
+                ExplorerSidebar(model: explorer, open: openFile) { url in
+                    if sourceControl.isShowingProject, let change = sourceControl.change(for: url) { sourceControl.select(change) }
+                }
             case .sourceControl:
                 SourceControlSidebar(model: sourceControl, window: window)
             case .skills:
