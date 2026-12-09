@@ -112,6 +112,7 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         sidebar.isVisible = !sidebarItem.isCollapsed
         sourceControl.start()
         shareGitStatusWithExplorer()
+        showBranchInTitle()
         workspace.simulatorPane.openDevices = { [weak self] in self?.showDevices(nil) }
         workspace.terminalPane.connectServer = { [weak self] id in
             guard let server = ServersModel.shared.servers.first(where: { $0.id == id }) else { return }
@@ -385,6 +386,16 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
         Task {
             for await shared in Observations({ sourceControl.isShowingProject ? (sourceControl.status, sourceControl.repositoryRoot) : nil }) {
                 explorer.receive(shared?.0, repositoryRoot: shared?.1)
+            }
+        }
+    }
+
+    /// The project's branch under the window title, kept current by the same status refresh.
+    private func showBranchInTitle() {
+        let sourceControl = sourceControl
+        Task { [weak window] in
+            for await subtitle in Observations({ sourceControl.isShowingProject && sourceControl.state == .ready ? sourceControl.headTitle : "" }) {
+                if window?.subtitle != subtitle { window?.subtitle = subtitle }
             }
         }
     }
