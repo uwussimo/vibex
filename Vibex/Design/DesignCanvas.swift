@@ -105,12 +105,15 @@ final class DesignCanvasModel {
         updateCulling()
     }
 
-    /// A viewport's worth all around what's in view stays drawn, so a pan reveals screens that are
-    /// already there. Screens past that cost nothing until the canvas comes near.
+    /// How much past the view, as a share of it, stays drawn. Half a view on each side lets a pan
+    /// reveal screens that are already there, while drawing again after a pinch stays cheap.
+    nonisolated static let cullMargin = 0.5
+
+    /// Screens past the margin cost nothing until the canvas comes near: they're plain cards.
     func updateCulling() {
         guard viewport.width > 0, viewport.height > 0 else { return }
         let visible = camera.visibleRect(in: viewport)
-        let near = visible.insetBy(dx: -visible.width, dy: -visible.height)
+        let near = visible.insetBy(dx: -visible.width * Self.cullMargin, dy: -visible.height * Self.cullMargin)
         let far = Set(screenFrames.filter { !$0.value.intersects(near) }.keys)
         if far != culled { culled = far }
     }
@@ -133,6 +136,9 @@ final class DesignCanvasView: NSView {
     private let dots = DesignDotsView()
     private var settleTimer: Timer?
     private var isAnimating = false
+    /// Fingers are on the trackpad (or its momentum is running). Until they lift, the board is only
+    /// moved and scaled as a picture, since drawing it again mid-pinch is what made zooming stutter.
+    var isGesturing = false
 
     override var isFlipped: Bool { true }
 
@@ -188,25 +194,35 @@ final class DesignCanvasView: NSView {
         let transform = canvas.rendered.transform(to: canvas.camera)
         setStageTransform(transform)
         dots.update(camera: canvas.camera)
-        if window == nil || Self.needsRedraw(transform, in: bounds.size) {
+        if window == nil || Self.needsRedraw(transform, in: bounds.size, gesturing: isGesturing) {
             settle()
         } else {
-            // Redrawing at every step of a gesture is what made it lag: wait until it rests.
-            settleTimer = Timer.scheduledTimer(withTimeInterval: 0.12, repeats: false) { [weak self] _ in
-                MainActor.assumeIsolated { self?.settle() }
+            // Redrawing at every step of a gesture is what made it lag: wait until it rests. A
+            // trackpad says when it ends; the longer wait is only in case that never arrives.
+            settleTimer = Timer.scheduledTimer(withTimeInterval: isGesturing ? 0.6 : 0.12, repeats: false) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.isGesturing = false
+                    self?.settle()
+                }
             }
         }
     }
 
     /// Whether the drawn board can no longer stand in: zoomed in so far it would blur, or moved so
     /// far that the part drawn around the view runs out.
-    nonisolated static func needsRedraw(_ transform: CGAffineTransform, in viewport: CGSize) -> Bool {
+    ///
+    /// While a pinch is under way it waits for the fingers to lift unless the picture is far gone,
+    /// because drawing every screen again at a new scale is the slow part (hundreds of ms).
+    nonisolated static func needsRedraw(_ transform: CGAffineTransform, in viewport: CGSize, gesturing: Bool = false) -> Bool {
         guard viewport.width > 0, viewport.height > 0 else { return true }
         let scale = transform.a
+        let zoomed = abs(scale - 1) > 0.02
+        if gesturing && zoomed { return scale > 8 || scale < 1.0 / 8 }
         if scale > 2.5 || scale < 0.4 { return true }
         // What's in view now, where it was when the board was drawn.
         let seen = CGRect(origin: .zero, size: viewport).applying(transform.inverted())
-        let drawn = CGRect(origin: .zero, size: viewport).insetBy(dx: -viewport.width * 0.85, dy: -viewport.height * 0.85)
+        let margin = DesignCanvasModel.cullMargin * 0.85
+        let drawn = CGRect(origin: .zero, size: viewport).insetBy(dx: -viewport.width * margin, dy: -viewport.height * margin)
         return !drawn.contains(seen)
     }
 
@@ -395,8 +411,33 @@ final class DesignBoardHostingView: NSHostingView<DesignCanvasSurface> {
         return nil
     }
 
+    /// Follows the trackpad's phases so the board is drawn sharp once, when the fingers lift (or
+    /// the momentum stops), never in the middle. A mouse wheel has no phases and settles on a timer.
+    private func track(_ event: NSEvent) {
+        guard let canvasView else { return }
+        let active: NSEvent.Phase = [.began, .changed, .mayBegin]
+        if !event.phase.intersection(active).isEmpty || !event.momentumPhase.intersection(active).isEmpty {
+            canvasView.isGesturing = true
+        }
+    }
+
+    private func finish(_ event: NSEvent) {
+        guard let canvasView else { return }
+        let done: NSEvent.Phase = [.ended, .cancelled]
+        // A scroll that ends may still hand over to momentum, which brings its own events; the
+        // short timer settles it if none come.
+        if !event.momentumPhase.intersection(done).isEmpty || (event.type == .magnify && !event.phase.intersection(done).isEmpty) {
+            canvasView.isGesturing = false
+            canvasView.settle()
+        } else if !event.phase.intersection(done).isEmpty {
+            canvasView.isGesturing = false
+        }
+    }
+
     override func scrollWheel(with event: NSEvent) {
         guard let canvas = design?.canvas else { return super.scrollWheel(with: event) }
+        track(event)
+        defer { finish(event) }
         if event.modifierFlags.contains(.command) {
             canvas.zoom(by: exp(event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.01 : 0.08)), around: flipped(event))
         } else {
@@ -408,7 +449,9 @@ final class DesignBoardHostingView: NSHostingView<DesignCanvasSurface> {
 
     override func magnify(with event: NSEvent) {
         guard let canvas = design?.canvas else { return super.magnify(with: event) }
+        track(event)
         canvas.zoom(by: 1 + event.magnification, around: flipped(event))
+        finish(event)
     }
 
     /// A two-finger double tap goes between 100% and everything.
@@ -561,14 +604,20 @@ struct DesignFrame: View, Equatable {
             Group {
                 if let error = screen.error {
                     failure(error)
-                } else if isCulled, let size = model.canvas.screenFrames[screen.id]?.size {
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .fill(Theme.card)
-                        .frame(width: size.width, height: size.height)
                 } else {
+                    // A screen far out of view stays built and laid out, only not drawn: building it
+                    // again from its JSON when it came back was the slow part of zooming out.
                     DesignScreenView(screen: screen, theme: theme)
                         .environment(\.designEditing, DesignEditing(model: model, screen: screen.id))
+                        // One Metal pass per screen instead of a layer for every text and shape.
+                        .drawingGroup()
                         .designOutlines(model: model, screen: screen.id)
+                        .opacity(isCulled ? 0 : 1)
+                        .background {
+                            if isCulled {
+                                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous).fill(Theme.card)
+                            }
+                        }
                 }
             }
             .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named(DesignBoard.space)) }) { [model, id = screen.id] frame in

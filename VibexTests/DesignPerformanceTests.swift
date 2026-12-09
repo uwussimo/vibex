@@ -113,6 +113,33 @@ import Testing
             host.settle()
             flush()
         }
+        // A real pinch from fit to 100% and back, fingers down for all 180 events, then lifted.
+        // The board must not be drawn again mid-gesture (each of those was a visible hitch).
+        model.canvas.fit(animated: false); host.settle(); flush()
+        let before = model.canvas.rendered
+        let factor = pow(1.0 / model.canvas.zoom, 1.0 / 90)
+        var worst = Duration.zero
+        host.isGesturing = true
+        for step in 0..<180 {
+            let took = ContinuousClock().measure {
+                model.canvas.zoom(by: step < 90 ? factor : 1 / factor, around: CGPoint(x: 700, y: 450))
+                flush()
+            }
+            worst = max(worst, took)
+        }
+        let midGesture = model.canvas.rendered != before
+        host.isGesturing = false
+        // Ending on 100%, the expensive case: sharp text for what's in view.
+        model.canvas.zoom(to: 1, around: CGPoint(x: 700, y: 450))
+        let lift = ContinuousClock().measure { host.settle(); flush() }
+        // And lifting back at fit, where every screen is in view: the costliest sharpen.
+        model.canvas.zoom(to: 1.0 / 3, around: CGPoint(x: 700, y: 450)); host.settle(); flush()
+        model.canvas.fit(animated: false)
+        let liftAtFit = ContinuousClock().measure { host.settle(); flush() }
+        print("⏱ sharpen at fit on lift: \(liftAtFit.formatted(.units(allowed: [.milliseconds], width: .narrow, fractionalPart: .show(length: 1))))")
+        print("⏱ real pinch: worst event \(worst.formatted(.units(allowed: [.milliseconds], width: .narrow, fractionalPart: .show(length: 1)))), drawn again mid-gesture: \(midGesture), sharpen at 100% on lift \(lift.formatted(.units(allowed: [.milliseconds], width: .narrow, fractionalPart: .show(length: 1))))")
+        #expect(!midGesture)
+        #expect(worst < .milliseconds(50))
         var index = 0
         let hover = Self.time("hover change", repeat: 60) {
             index += 1
