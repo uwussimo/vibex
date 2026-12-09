@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.10.0",
+  "name": "Vibex 2.10.0",
+  "date": "2026-12-09T09:38:43Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.10.0",
+  "body": "## What's new\n\n- **Your keyboard works in the simulator.** Click the device and it has your keyboard, with a ring around it, until you click somewhere else. Capitals and symbols type now (Shift, Option, Control and Caps Lock reach the device), and **⌘V pastes your Mac's clipboard** into the app, in any language, emoji included.\n- **Trackpad gestures.** Scroll with two fingers and the content follows, then flings when you lift. Pinch and rotate around the pointer, double-tap with two fingers to zoom, or ⌥-drag to pinch with a mouse.\n- **A real iPhone around the screen.** All-screen iPhones sit in the frame from vibex.cc: titanium edge, buttons and the Dynamic Island. Click the side button to lock the device.\n- **Set Up Everything shows it's working.** In Settings › Get Started, a light runs around the card while Vibex sets things up for you.",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.10.0/Vibex-2.10.0.dmg"
+ },
+ {
   "tag": "v2.9.1",
   "name": "Vibex 2.9.1",
   "date": "2026-12-09T07:56:11Z",
