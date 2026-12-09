@@ -17,7 +17,12 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     private(set) lazy var browserAutomation = BrowserAutomation(pane: workspace.browserPane)
     private(set) lazy var runner = Runner(window: self)
     private(set) lazy var deviceMatrix = DeviceMatrixModel(session: session)
-    private(set) lazy var mcpServers = MCPServersModel(folder: session.project.url)
+    private(set) lazy var mcpServers: MCPServersModel = {
+        let model = MCPServersModel(folder: session.project.url)
+        // Sign-in and approval happen in Claude Code, in a terminal tab the user can watch.
+        model.runInTerminal = { [weak self] command in self?.runInProjectTerminal(command) }
+        return model
+    }()
     private(set) lazy var explorer = ExplorerModel(root: session.project.url)
 
     var project: Project { session.project }
@@ -316,7 +321,12 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     }
 
     func openClaudeCode() {
-        let id = workspace.terminalPane.runCommandInNewTab("claude", directory: session.project.path)
+        runInProjectTerminal("claude")
+    }
+
+    /// Types a command into a new terminal tab in the project folder and shows it.
+    func runInProjectTerminal(_ command: String) {
+        let id = workspace.terminalPane.runCommandInNewTab(command, directory: session.project.path)
         workspace.showTerminalTab(id)
     }
 

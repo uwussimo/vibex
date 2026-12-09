@@ -47,7 +47,13 @@ nonisolated struct MCPServerSpec: Equatable, Sendable, Identifiable {
 
     var kindLabel: String {
         switch kind {
-        case let .stdio(command, _): command.first == "npx" ? "npm" : (command.first ?? "command")
+        case let .stdio(command, _):
+            switch command.first {
+            case "npx": "npm"
+            case "uvx": "PyPI"
+            case let first?: first
+            case nil: String(localized: "Command")
+            }
         case .remote: String(localized: "Remote")
         }
     }
@@ -81,12 +87,26 @@ nonisolated struct MCPServerSpec: Equatable, Sendable, Identifiable {
         return result
     }
 
-    /// "io.github.microsoft/playwright-mcp" → "playwright-mcp"
+    /// "io.github.microsoft/playwright-mcp" → "playwright-mcp". A generic last part says nothing, so
+    /// the namespace names it instead: "com.stripe/mcp" → "stripe", "io.github.acme/mcp-server" → "acme".
     static func shortName(_ registryName: String) -> String {
-        let last = registryName.split(separator: "/").last.map(String.init) ?? registryName
-        let cleaned = last.lowercased().map { $0.isLetter || $0.isNumber || $0 == "-" ? $0 : "-" }
-        return String(cleaned).trimmingCharacters(in: CharacterSet(charactersIn: "-"))
+        let parts = registryName.split(separator: "/").map(String.init)
+        var last = parts.last ?? registryName
+        if parts.count > 1, genericNames.contains(clean(last)), let owner = parts.first?.split(separator: ".").last.map(String.init), !clean(owner).isEmpty {
+            last = owner
+        }
+        return clean(last)
     }
+
+    /// Lowercase letters, digits and single dashes, the way Claude Code names are usually written.
+    private static func clean(_ text: String) -> String {
+        let mapped = String(text.lowercased().map { $0.isLetter || $0.isNumber || $0 == "-" ? $0 : "-" })
+        return mapped.split(separator: "-", omittingEmptySubsequences: true).joined(separator: "-")
+    }
+
+    private static let genericNames: Set = ["mcp", "server", "mcp-server", "mcpserver", "remote", "remote-mcp", "mcp-remote"]
+
+    var isRemote: Bool { if case .remote = kind { true } else { false } }
 }
 
 /// Well-known servers that work without the registry, so the marketplace is useful when it's slow.
