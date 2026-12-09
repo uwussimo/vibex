@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.9.1",
+  "name": "Vibex 2.9.1",
+  "date": "2026-12-09T07:56:11Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.9.1",
+  "body": "## Fixed\n\n- **No more crash right after launch.** Vibex 2.9.0 could quit a few seconds after opening, while it checked whether Keep Awake's lid-closed mode was on. That check now runs in the background, so launch can't trip over it.",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.9.1/Vibex-2.9.1.dmg"
+ },
+ {
   "tag": "v2.9.0",
   "name": "Vibex 2.9.0",
   "date": "2026-12-04T11:00:12Z",
