@@ -94,7 +94,7 @@ compare the running app with `design_screenshot`.
 
 - `terminal_run` opens a terminal tab with a command the user can see and stop. Dev servers and watchers go
   here, not in your own background shell. `terminal_tabs` lists them.
-- `vibex_layout`: `build` (you wide, editor sized to the simulator), `watch` (browser wide), `balanced`.
+- `vibex_layout`: `mode` `build` (you wide, editor sized to the simulator), `watch` (browser wide), `balanced`; `action` `maximize` (with `pane`), `restore`, `reset` (simulator back to its device width), `swap`. With no arguments it reports the panes and their widths.
 - `vibex_focus` brings forward `terminal`, `simulator`, `browser` or `agents` (AI Usage, which also returns
   this Claude session's API value and when it resets).
 - `vibex_notify` when something long finishes: a toast, or a system notification when Vibex is in the

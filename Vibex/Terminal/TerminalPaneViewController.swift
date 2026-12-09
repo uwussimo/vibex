@@ -41,6 +41,8 @@ final class TerminalPaneViewController: NSViewController {
     private var clickMonitor: Any?
     /// Tabs were opened or closed (the workspace collapses the column when none are left).
     var onTabsChange: () -> Void = {}
+    /// The terminal's sizing never changes; SizedPane asks for it.
+    var onSizingChange: () -> Void = {}
     /// Opens another session on a saved server; set by the window, which owns connecting.
     var connectServer: (UUID) -> Void = { _ in }
     var isEmpty: Bool { tabs.isEmpty }
@@ -533,4 +535,9 @@ private final class AppearanceObservingView: ThemedLayerView {
         super.viewDidChangeEffectiveAppearance()
         onAppearanceChange()
     }
+}
+
+/// Text reflows to any width, so the terminal takes the window's slack first.
+extension TerminalPaneViewController: SizedPane {
+    var sizing: PaneSizing { PaneSizing(id: "terminal", minimum: 420, elasticity: .primary) }
 }

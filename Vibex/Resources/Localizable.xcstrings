@@ -16854,6 +16854,34 @@
         }
       }
     },
+    "Maximize Pane" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Развернуть панель"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panelni kattalashtirish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maximizar panel"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最大化窗格"
+          }
+        }
+      }
+    },
     "MCP & Plugins" : {
       "localizations" : {
         "ru" : {
@@ -17578,6 +17606,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "安装最多"
+          }
+        }
+      }
+    },
+    "Move Divider Left" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сдвинуть разделитель влево"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajratgichni chapga surish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover divisor a la izquierda"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分隔线左移"
+          }
+        }
+      }
+    },
+    "Move Divider Right" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сдвинуть разделитель вправо"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajratgichni oʻngga surish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mover divisor a la derecha"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分隔线右移"
           }
         }
       }
@@ -23042,6 +23126,34 @@
         }
       }
     },
+    "Reset Pane Sizes" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить размеры панелей"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panel oʻlchamlarini tiklash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restablecer tamaños de paneles"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置窗格大小"
+          }
+        }
+      }
+    },
     "Reset to Kit" : {
       "localizations" : {
         "ru" : {
@@ -23150,6 +23262,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新启动以更新"
+          }
+        }
+      }
+    },
+    "Restore Panes" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вернуть панели"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panellarni qaytarish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurar paneles"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢复窗格"
           }
         }
       }
@@ -27658,6 +27798,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "样式：颜色、字体和圆角"
+          }
+        }
+      }
+    },
+    "Swap Panes" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поменять панели местами"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panellar oʻrnini almashtirish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intercambiar paneles"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交换窗格"
           }
         }
       }

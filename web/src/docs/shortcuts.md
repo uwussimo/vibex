@@ -29,6 +29,9 @@ order: 1
 | ⌃⇧S | Servers |
 | ⌃⇧A | Usage |
 | ⇧⌘B / ⌥⌘W / ⇧⌘0 | Build / Watch / Balanced layout |
+| ⇧⌘↩ | Maximize the focused pane / restore |
+| ⌃⌘← / ⌃⌘→ | Move the divider |
+| ⌥⌘0 | Reset pane sizes |
 | ⌃⌘F | Full screen |
 | ⌘, | Settings |
 

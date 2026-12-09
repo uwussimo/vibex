@@ -102,5 +102,64 @@ import Testing
         try await Task.sleep(for: .seconds(0.3))
         if case .browser = editor.tabs.selected {} else { Issue.record("Watch from the menu should show the browser, got \(String(describing: editor.tabs.selected))") }
     }
+
+    @Test func `maximize, restore, swap, keyboard steps and reset`() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("vibex-arrange-\(UUID().uuidString)")
+        let folder = root.appendingPathComponent("app")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let store = ProjectStore(directory: root.appendingPathComponent("state"))
+        let project = Project(url: folder)
+        var state = ProjectState()
+        state.browserTabURLs = ["about:blank"]
+        state.terminalDirectories = [folder.path]
+        state.paneWidths = ["terminal": 900, "editor": 500]
+        store.save(state, for: project)
+        let session = ProjectSession(project: project, store: store)
+        let controller = MainWindowController(session: session)
+        controller.window?.setFrame(NSRect(x: -6000, y: 200, width: 1500, height: 820), display: false)
+        controller.showWindow(nil)
+        defer { controller.close() }
+        await wait(1.5)
+        let workspace = controller.workspace
+        let terminalView = workspace.terminalPane.view, editorView = workspace.editor.view
+        func visible(_ view: NSView) -> Bool { view.window != nil && !view.isHiddenOrHasHiddenAncestor && view.frame.width > 100 }
+        func x(_ view: NSView) -> CGFloat { view.convert(view.bounds, to: nil).minX }
+
+        // Remembered widths come back: the editor keeps 500, the terminal takes the rest.
+        #expect(abs(editorView.frame.width - 500) <= 1)
+
+        // Maximize the editor, then restore.
+        workspace.editor.focusSelected()
+        #expect(workspace.maximize(pane: "editor"))
+        await wait(0.8)
+        #expect(visible(editorView) && !visible(terminalView))
+        workspace.restorePanes()
+        await wait(1.0)
+        #expect(visible(editorView) && visible(terminalView))
+        #expect(abs(editorView.frame.width - 500) <= 1)
+
+        // Swap: the editor area moves to the left, and back.
+        workspace.swapPanes(nil)
+        await wait(0.6)
+        #expect(x(editorView) < x(terminalView), "editor \(x(editorView)) terminal \(x(terminalView)) widths \(editorView.frame.width) \(terminalView.frame.width)")
+        #expect(session.state.panesSwapped == true)
+        workspace.swapPanes(nil)
+        await wait(0.6)
+        #expect(x(terminalView) < x(editorView))
+
+        // A keyboard step remembers the new widths.
+        controller.window?.makeFirstResponder(nil)
+        workspace.moveDividerLeft(nil)
+        await wait(1.0)
+        #expect(abs(editorView.frame.width - 540) <= 1)
+        #expect(session.state.paneWidths?["editor"] == 540)
+
+        // Reset forgets them: an even split.
+        workspace.resetPaneSizes(nil)
+        await wait(1.0)
+        #expect(abs(editorView.frame.width - terminalView.frame.width) <= 2)
+        #expect(session.state.paneWidths?["editor"] == nil)
+    }
 }
 

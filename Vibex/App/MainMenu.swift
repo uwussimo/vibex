@@ -105,6 +105,7 @@ enum MainMenu {
         watch.keyEquivalentModifierMask = [.command, .option]
         let balanced = menu.addItem(withTitle: String(localized: "Balanced Layout"), action: #selector(WorkspaceSplitViewController.balancedMode(_:)), keyEquivalent: "0")
         balanced.keyEquivalentModifierMask = [.command, .shift]
+        addPaneItems(to: menu)
         menu.addItem(.separator())
         menu.addItem(withTitle: String(localized: "Focus Terminal"), action: #selector(WorkspaceSplitViewController.focusTerminal(_:)), keyEquivalent: "1")
         menu.addItem(withTitle: String(localized: "Focus Simulator"), action: #selector(WorkspaceSplitViewController.focusSimulator(_:)), keyEquivalent: "2")
@@ -116,6 +117,19 @@ enum MainMenu {
         let fullScreen = menu.addItem(withTitle: String(localized: "Enter Full Screen"), action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
         fullScreen.keyEquivalentModifierMask = [.command, .control]
         return item(menu)
+    }
+
+    /// Maximizing, swapping and sizing the workspace's panes from the keyboard.
+    private static func addPaneItems(to menu: NSMenu) {
+        let maximize = menu.addItem(withTitle: String(localized: "Maximize Pane"), action: #selector(WorkspaceSplitViewController.toggleMaximizePane(_:)), keyEquivalent: "\r")
+        maximize.keyEquivalentModifierMask = [.command, .shift]
+        menu.addItem(withTitle: String(localized: "Swap Panes"), action: #selector(WorkspaceSplitViewController.swapPanes(_:)), keyEquivalent: "")
+        let left = menu.addItem(withTitle: String(localized: "Move Divider Left"), action: #selector(WorkspaceSplitViewController.moveDividerLeft(_:)), keyEquivalent: String(UnicodeScalar(NSLeftArrowFunctionKey)!))
+        left.keyEquivalentModifierMask = [.command, .control]
+        let right = menu.addItem(withTitle: String(localized: "Move Divider Right"), action: #selector(WorkspaceSplitViewController.moveDividerRight(_:)), keyEquivalent: String(UnicodeScalar(NSRightArrowFunctionKey)!))
+        right.keyEquivalentModifierMask = [.command, .control]
+        let reset = menu.addItem(withTitle: String(localized: "Reset Pane Sizes"), action: #selector(WorkspaceSplitViewController.resetPaneSizes(_:)), keyEquivalent: "0")
+        reset.keyEquivalentModifierMask = [.command, .option]
     }
 
     /// Shows or hides the beta features' items after a switch changes in Settings.

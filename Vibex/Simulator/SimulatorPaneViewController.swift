@@ -23,7 +23,8 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     /// Opens the Devices tab.
     var openDevices: () -> Void = {}
 
-    var onPreferredWidthChange: (CGFloat) -> Void = { _ in }
+    /// The natural width changed: another device, a rotation, a new height. See `sizing`.
+    var onSizingChange: () -> Void = {}
     /// Runs a shell command in a new terminal tab (used to install simslim in plain sight).
     var runInTerminal: (String) -> Void = { _ in }
 
@@ -40,8 +41,13 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     var automationInput: SimulatorInput? { input }
     private var attachRetry: DispatchWorkItem?
     private var stateTimer: Timer?
-    private var lastPreferredWidth: CGFloat = 0
     private var hasStarted = false
+    /// The column width that shows the device whole, framed, at the pane's height; nil until a
+    /// device is showing.
+    private var naturalWidth: CGFloat?
+    /// The screen being shown (and whether it is framed), so another device or a rotation gets its
+    /// own remembered width.
+    private var displayedContent: String?
 
     static let gutter: CGFloat = 8
 
@@ -180,7 +186,11 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
             displayView.deviceName = device.name
             displayView.screenSize = device.screenSize
             displayView.setSurface(framebuffer.surface)
-            framebuffer.onSurfaceChange = { [weak self] surface in self?.displayView.setSurface(surface) }
+            // A rotation (or a resolution change) hands over a surface of another size.
+            framebuffer.onSurfaceChange = { [weak self] surface in
+                self?.displayView.setSurface(surface)
+                self?.reportPreferredWidth()
+            }
             framebuffer.onFrame = { [weak self] in self?.displayView.frameDidRender() }
             set(state: .live)
             reportPreferredWidth()
@@ -227,18 +237,31 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
         guard state != displayState else { return }
         displayState = state
         updateEmptyState()
+        reportPreferredWidth()
     }
 
     private func reportPreferredWidth() {
-        let height = displayView.bounds.height - 16
-        let width = displayState == .live
-            ? SimulatorDisplayGeometry.preferredWidth(screen: displayView.screenSize, height: height, gutter: Self.gutter, minimum: 280, bezel: displayView.bezel)
-            : 0 // no preference until a device is showing
-        guard abs(width - lastPreferredWidth) > 1 else { return }
-        lastPreferredWidth = width
-        Log.layout.debug("simulator pane prefers width \(Int(width)) (height \(Int(height)), state \(String(describing: self.displayState), privacy: .public))")
-        onPreferredWidthChange(width)
+        let height = displayView.bounds.height - 2 * Self.gutter
+        let isLive = displayState == .live && height > 0
+        let bezel = displayView.bezel
+        let width: CGFloat? = isLive
+            ? SimulatorDisplayGeometry.preferredWidth(screen: displayView.screenSize, height: height, gutter: Self.gutter, minimum: Self.minimumWidth, bezel: bezel)
+            : nil // no preference until a device is showing
+        let screen = displayView.screenSize
+        let content = isLive ? "\(Int(screen.width))x\(Int(screen.height))\(bezel == .none ? "" : "-framed")" : nil
+        let widthChanged = switch (width, naturalWidth) {
+        case let (new?, old?): abs(new - old) > 1
+        case (nil, nil): false
+        default: true
+        }
+        guard widthChanged || content != displayedContent else { return }
+        naturalWidth = width
+        displayedContent = content
+        Log.layout.debug("simulator pane prefers width \(Int(width ?? 0)) (height \(Int(height)), state \(String(describing: self.displayState), privacy: .public))")
+        onSizingChange()
     }
+
+    static let minimumWidth: CGFloat = 280
 
     // MARK: - Observation
 
@@ -380,5 +403,19 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
         case #selector(installSimslim(_:)): return !model.isSimslimInstalled
         default: return true
         }
+    }
+}
+
+/// A live device wants exactly its framed width and keeps it while the window resizes; wider only
+/// adds empty margin, narrower scales the whole device down (never clips it).
+extension SimulatorPaneViewController: SizedPane {
+    var sizing: PaneSizing {
+        PaneSizing(
+            id: "simulator",
+            minimum: Self.minimumWidth,
+            ideal: naturalWidth,
+            elasticity: naturalWidth == nil ? .flexible : .fixed,
+            content: displayedContent
+        )
     }
 }
