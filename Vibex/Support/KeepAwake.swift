@@ -81,13 +81,15 @@ final class KeepAwake {
         allowDisplaySleep = defaults.bool(forKey: Keys.allowDisplaySleep)
         startWithVibex = defaults.bool(forKey: Keys.startWithVibex)
         whileClaudeWorks = defaults.bool(forKey: Keys.whileClaudeWorks)
-        isLidModeOn = Self.readSleepDisabled()
+        // Nothing here may block: waiting on a process spins the main run loop, and anything queued on
+        // the main actor that reads `shared` would then re-enter this initializer and crash the app.
     }
 
     /// Called once at launch.
     func start() {
         if startWithVibex { begin(.indefinitely) }
         observeClaude()
+        Task { isLidModeOn = await Self.sleepDisabled() }
     }
 
     // MARK: - Sessions
@@ -183,7 +185,7 @@ final class KeepAwake {
         lidModeMessage = on ? String(localized: "Waiting for your password…") : nil
         Task {
             let result = await Self.runPrivileged("/usr/bin/pmset -a disablesleep \(on ? 1 : 0)")
-            isLidModeOn = Self.readSleepDisabled()
+            isLidModeOn = await Self.sleepDisabled()
             lidModeMessage = result
             if on, isLidModeOn, !isActive { begin(.indefinitely) }
         }
@@ -195,6 +197,11 @@ final class KeepAwake {
         if isLidModeOn {
             _ = Self.runPrivilegedSync("/usr/bin/pmset -a disablesleep 0")
         }
+    }
+
+    /// Reads `pmset -g` off the main thread.
+    @concurrent nonisolated private static func sleepDisabled() async -> Bool {
+        readSleepDisabled()
     }
 
     nonisolated private static func readSleepDisabled() -> Bool {
