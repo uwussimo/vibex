@@ -1390,6 +1390,106 @@
         }
       }
     },
+    "%lld plugins" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plugin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plugins"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld плагин"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld плагина"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld плагинов"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld плагина"
+                }
+              }
+            }
+          }
+        },
+        "uz" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ta plagin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ta plagin"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plugin"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld plugins"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 个插件"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld screens" : {
       "localizations" : {
         "ru" : {
@@ -1858,6 +1958,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "+%lld"
+          }
+        }
+      }
+    },
+    "+%lld more" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ещё %lld"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yana %lld ta"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld más"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另外 %lld 个"
           }
         }
       }
@@ -2898,6 +3026,34 @@
         }
       }
     },
+    "Agents" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Агенты"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agentlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Agentes"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "智能体"
+          }
+        }
+      }
+    },
     "Alert at 80% and 100%" : {
       "localizations" : {
         "ru" : {
@@ -3398,6 +3554,34 @@
         }
       }
     },
+    "Also install globally" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установить и глобально"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global ham oʻrnatish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalar también globalmente"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同时全局安装"
+          }
+        }
+      }
+    },
     "Always Allow" : {
       "localizations" : {
         "ru" : {
@@ -3422,6 +3606,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "始终允许"
+          }
+        }
+      }
+    },
+    "Always loaded" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружается всегда"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doim yuklanadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siempre cargado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "始终加载"
           }
         }
       }
@@ -3478,6 +3690,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再开一个同样的标签页"
+          }
+        }
+      }
+    },
+    "Anthropic" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic"
+          }
+        }
+      }
+    },
+    "Any Category" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любая категория"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istalgan turkum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cualquier categoría"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "任意类别"
           }
         }
       }
@@ -4910,6 +5178,62 @@
         }
       }
     },
+    "Browse Plugins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каталог плагинов"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlarni koʻrish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explorar plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览插件"
+          }
+        }
+      }
+    },
+    "Browse Plugins…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каталог плагинов…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlarni koʻrish…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Explorar plugins…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览插件…"
+          }
+        }
+      }
+    },
     "Browse skills.sh" : {
       "localizations" : {
         "ru" : {
@@ -5302,6 +5626,62 @@
         }
       }
     },
+    "by %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "от %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "muallif: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "de %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作者：%@"
+          }
+        }
+      }
+    },
+    "By Anthropic" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "От Anthropic"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic tomonidan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De Anthropic"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic 出品"
+          }
+        }
+      }
+    },
     "Can't reach the remote. Check your connection and try again." : {
       "localizations" : {
         "ru" : {
@@ -5354,6 +5734,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
+          }
+        }
+      }
+    },
+    "Category" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категория"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turkum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categoría"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "类别"
           }
         }
       }
@@ -6002,6 +6410,62 @@
         }
       }
     },
+    "Claude Code can't install this plugin. It's listed for Cowork and claude.ai." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code не может установить этот плагин: он предназначен для Cowork и claude.ai."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code bu plaginni oʻrnata olmaydi. U Cowork va claude.ai uchun."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code no puede instalar este plugin. Está publicado para Cowork y claude.ai."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 无法安装此插件，它面向 Cowork 和 claude.ai。"
+          }
+        }
+      }
+    },
+    "Claude Code couldn't do it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code не смог это сделать."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code buni bajara olmadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code no pudo hacerlo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 未能完成。"
+          }
+        }
+      }
+    },
     "Claude Code is running" : {
       "localizations" : {
         "ru" : {
@@ -6054,6 +6518,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未安装 Claude Code。请在“设置” › “开始使用”中安装。"
+          }
+        }
+      }
+    },
+    "Claude Code keeps a copy of Claude's plugin directory on this Mac once it has looked at plugins. Vibex can ask it to download one now." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code хранит копию каталога плагинов Claude на этом Mac, после того как заглянет в плагины. Vibex может попросить его скачать каталог сейчас."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code plaginlarga qaragach, Claude plaginlar katalogining nusxasini shu Mac’da saqlaydi. Vibex uni hozir yuklab olishni soʻrashi mumkin."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code guarda una copia del directorio de plugins de Claude en este Mac cuando consulta los plugins. Vibex puede pedirle que lo descargue ahora."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 查看过插件后，会在这台 Mac 上保存一份 Claude 插件目录。Vibex 可以让它现在下载。"
+          }
+        }
+      }
+    },
+    "Claude Code removes it and the data it saved. Install it again any time." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code удалит его вместе с сохранёнными данными. Установить снова можно в любой момент."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code uni saqlagan maʼlumotlari bilan birga oʻchiradi. Istalgan vaqtda qayta oʻrnatishingiz mumkin."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code lo quita junto con los datos que guardó. Puedes volver a instalarlo cuando quieras."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 会移除它及其保存的数据。随时可以重新安装。"
           }
         }
       }
@@ -6676,6 +7196,62 @@
         }
       }
     },
+    "Claude's directory" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каталог Claude"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude katalogi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directorio de Claude"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 目录"
+          }
+        }
+      }
+    },
+    "Claude's directory doesn't publish a plugin's contents. Its source shows them, and Vibex lists them once it's installed." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каталог Claude не публикует содержимое плагина. Оно видно в исходниках, а после установки его покажет Vibex."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude katalogi plagin tarkibini eʼlon qilmaydi. Uni manba kodida koʻrish mumkin, oʻrnatilgach esa Vibex koʻrsatadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El directorio de Claude no publica el contenido de un plugin. Su código fuente lo muestra, y Vibex lo enumera cuando está instalado."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 目录不公开插件的内容。可以在源代码中查看，安装后 Vibex 也会列出。"
+          }
+        }
+      }
+    },
     "Claude's plan" : {
       "localizations" : {
         "ru" : {
@@ -6732,6 +7308,62 @@
         }
       }
     },
+    "Claude's plugin directory: bundles of skills, commands, agents, hooks and MCP servers, installed in one step." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каталог плагинов Claude: наборы навыков, команд, агентов, хуков и MCP-серверов, которые ставятся одним шагом."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude plaginlar katalogi: koʻnikmalar, buyruqlar, agentlar, hooklar va MCP serverlar toʻplamlari, bir qadamda oʻrnatiladi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directorio de plugins de Claude: paquetes de skills, comandos, agentes, hooks y servidores MCP que se instalan en un paso."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 插件目录：技能、命令、智能体、钩子和 MCP 服务器的组合，一步安装。"
+          }
+        }
+      }
+    },
+    "Claude's plugin directory: skills, commands, agents and MCP servers in one install" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каталог плагинов Claude: навыки, команды, агенты и MCP-серверы одной установкой"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude plaginlar katalogi: koʻnikmalar, buyruqlar, agentlar va MCP serverlar bitta oʻrnatishda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Directorio de plugins de Claude: skills, comandos, agentes y servidores MCP en una sola instalación"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude 插件目录：技能、命令、智能体和 MCP 服务器，一次安装"
+          }
+        }
+      }
+    },
     "Clear" : {
       "localizations" : {
         "ru" : {
@@ -6784,6 +7416,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "清除 %@ 数据"
+          }
+        }
+      }
+    },
+    "Clear Filters" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить фильтры"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrlarni tozalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar filtros"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除筛选"
           }
         }
       }
@@ -7260,6 +7920,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "命令面板…"
+          }
+        }
+      }
+    },
+    "Commands" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Команды"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buyruqlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comandos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "命令"
           }
         }
       }
@@ -7796,6 +8484,34 @@
         }
       }
     },
+    "Context cost" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расход контекста"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontekst sarfi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coste de contexto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上下文开销"
+          }
+        }
+      }
+    },
     "Continue" : {
       "localizations" : {
         "ru" : {
@@ -8212,6 +8928,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制 SSH 命令"
+          }
+        }
+      }
+    },
+    "Copy the install command" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать команду установки"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻrnatish buyrugʻini nusxalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar el comando de instalación"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝安装命令"
           }
         }
       }
@@ -8776,6 +9520,34 @@
         }
       }
     },
+    "Couldn't refresh the plugin directory: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить каталог плагинов: %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlar katalogini yangilab boʻlmadi: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo actualizar el directorio de plugins: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法刷新插件目录：%@"
+          }
+        }
+      }
+    },
     "Couldn't remove %@: %@" : {
       "localizations" : {
         "ru" : {
@@ -8856,6 +9628,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法启动 Claude Code：%@"
+          }
+        }
+      }
+    },
+    "Couldn't turn off %@: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось выключить %@: %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ni oʻchirib boʻlmadi: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo desactivar %@: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法关闭 %@：%@"
+          }
+        }
+      }
+    },
+    "Couldn't turn on %@: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось включить %@: %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ni yoqib boʻlmadi: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo activar %@: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法开启 %@：%@"
+          }
+        }
+      }
+    },
+    "Couldn't uninstall %@: %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось удалить %@: %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ni olib tashlab boʻlmadi: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo desinstalar %@: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法卸载 %@：%@"
           }
         }
       }
@@ -9616,6 +10472,34 @@
         }
       }
     },
+    "Details" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подробности"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tafsilotlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detalles"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "详细信息"
+          }
+        }
+      }
+    },
     "Devices" : {
       "localizations" : {
         "ru" : {
@@ -10208,6 +11092,62 @@
         }
       }
     },
+    "Download Again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скачать заново"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qayta yuklab olish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a descargar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新下载"
+          }
+        }
+      }
+    },
+    "Download Directory" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скачать каталог"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Katalogni yuklab olish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargar directorio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下载目录"
+          }
+        }
+      }
+    },
     "Download iOS" : {
       "localizations" : {
         "ru" : {
@@ -10236,6 +11176,34 @@
         }
       }
     },
+    "Download the plugin directory again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скачать каталог плагинов заново"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlar katalogini qayta yuklab olish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volver a descargar el directorio de plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新下载插件目录"
+          }
+        }
+      }
+    },
     "Downloading the iOS simulator…" : {
       "localizations" : {
         "ru" : {
@@ -10260,6 +11228,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在下载 iOS 模拟器…"
+          }
+        }
+      }
+    },
+    "Downloading…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скачивание…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yuklab olinmoqda…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在下载…"
           }
         }
       }
@@ -10502,6 +11498,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "复制标签页"
+          }
+        }
+      }
+    },
+    "each time a skill or agent runs" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "при каждом запуске навыка или агента"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "har safar koʻnikma yoki agent ishga tushganda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cada vez que se ejecuta una skill o un agente"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每次运行技能或智能体时"
           }
         }
       }
@@ -10924,6 +11948,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "所有项目"
+          }
+        }
+      }
+    },
+    "Every project" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все проекты"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcha loyihalar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todos los proyectos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有项目"
+          }
+        }
+      }
+    },
+    "every session" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "в каждом сеансе"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "har bir seansda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "en cada sesión"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个会话"
           }
         }
       }
@@ -11880,6 +12960,34 @@
         }
       }
     },
+    "From" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Источник"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manba"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Origen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来源"
+          }
+        }
+      }
+    },
     "From %@ · %@" : {
       "localizations" : {
         "ru" : {
@@ -12412,6 +13520,34 @@
         }
       }
     },
+    "Global loads it in every project; Project, only in %@ on this Mac." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Глобально» — во всех проектах; «Для проекта» — только в %@ на этом Mac."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global — barcha loyihalarda; Loyiha — faqat shu Mac’dagi %@ da."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Global lo carga en todos los proyectos; Proyecto, solo en %@ en este Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全局：在所有项目中加载；项目：仅在这台 Mac 上的 %@ 中加载。"
+          }
+        }
+      }
+    },
     "Go back" : {
       "localizations" : {
         "ru" : {
@@ -12828,6 +13964,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "个人文件夹"
+          }
+        }
+      }
+    },
+    "Hooks" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хуки"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hooklar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hooks"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "钩子"
           }
         }
       }
@@ -13280,6 +14444,62 @@
         }
       }
     },
+    "Installed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлено"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻrnatilgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装"
+          }
+        }
+      }
+    },
+    "Installed but turned off here" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлен, но здесь выключен"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻrnatilgan, lekin bu yerda oʻchirilgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalado pero desactivado aquí"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装，但在此处关闭"
+          }
+        }
+      }
+    },
     "Installed for %@" : {
       "localizations" : {
         "ru" : {
@@ -13360,6 +14580,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已安装 vibex"
+          }
+        }
+      }
+    },
+    "Installed, and Claude Code loads it here" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установлен, и Claude Code загружает его здесь"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻrnatilgan va Claude Code uni bu yerda yuklaydi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalado, y Claude Code lo carga aquí"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已安装，Claude Code 会在此处加载"
           }
         }
       }
@@ -13502,6 +14750,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在安装…"
+          }
+        }
+      }
+    },
+    "Installs" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Установки"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻrnatishlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instalaciones"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装次数"
           }
         }
       }
@@ -14878,6 +16154,34 @@
         }
       }
     },
+    "LSP servers" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LSP-серверы"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LSP serverlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidores LSP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LSP 服务器"
+          }
+        }
+      }
+    },
     "macOS couldn't confirm it's you (error %lld)." : {
       "localizations" : {
         "ru" : {
@@ -15074,6 +16378,34 @@
         }
       }
     },
+    "MCP & Plugins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP и плагины"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP va plaginlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP y plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 与插件"
+          }
+        }
+      }
+    },
     "MCP config copied" : {
       "localizations" : {
         "ru" : {
@@ -15243,6 +16575,34 @@
       }
     },
     "MCP Servers" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP-серверы"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP serverlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servidores MCP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP 服务器"
+          }
+        }
+      }
+    },
+    "MCP servers" : {
       "localizations" : {
         "ru" : {
           "stringUnit" : {
@@ -15606,6 +16966,34 @@
         }
       }
     },
+    "More Plugins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие плагины"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boshqa plaginlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更多插件"
+          }
+        }
+      }
+    },
     "Most installed" : {
       "localizations" : {
         "ru" : {
@@ -15624,6 +17012,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más instaladas"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "安装最多"
+          }
+        }
+      }
+    },
+    "Most Installed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самые устанавливаемые"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eng koʻp oʻrnatilgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Más instalados"
           }
         },
         "zh-Hans" : {
@@ -15854,6 +17270,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新建浏览器标签页 (⌘T)"
+          }
+        }
+      }
+    },
+    "New Claude Code sessions load it. In a session that's already running, type /reload-plugins." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые сеансы Claude Code загрузят его. В уже запущенном сеансе введите /reload-plugins."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yangi Claude Code seanslari uni yuklaydi. Allaqachon ishlayotgan seansda /reload-plugins ni kiriting."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las nuevas sesiones de Claude Code lo cargan. En una sesión ya abierta, escribe /reload-plugins."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新的 Claude Code 会话会加载它。在已运行的会话中，输入 /reload-plugins。"
           }
         }
       }
@@ -16446,6 +17890,90 @@
         }
       }
     },
+    "No plugin directory yet" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каталога плагинов пока нет"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlar katalogi hali yoʻq"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay directorio de plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚无插件目录"
+          }
+        }
+      }
+    },
+    "No plugins match these filters." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет плагинов под эти фильтры."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu filtrlarga mos plagin yoʻq."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ningún plugin coincide con estos filtros."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有符合这些筛选条件的插件。"
+          }
+        }
+      }
+    },
+    "No plugins match “%@”." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет плагинов по запросу «%@»."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” boʻyicha plagin topilmadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ningún plugin coincide con “%@”."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "没有与“%@”匹配的插件。"
+          }
+        }
+      }
+    },
     "No private key was selected." : {
       "localizations" : {
         "ru" : {
@@ -16922,6 +18450,34 @@
         }
       }
     },
+    "Not for Claude Code" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не для Claude Code"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code uchun emas"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es para Claude Code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不适用于 Claude Code"
+          }
+        }
+      }
+    },
     "Not used here: the .mcp.json one wins" : {
       "localizations" : {
         "ru" : {
@@ -17142,6 +18698,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "没有可运行的内容"
+          }
+        }
+      }
+    },
+    "Nothing Vibex can list: no skills, commands, agents, hooks or servers in the usual places." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex нечего показать: в обычных местах нет навыков, команд, агентов, хуков или серверов."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex koʻrsatadigan narsa yoʻq: odatiy joylarda koʻnikma, buyruq, agent, hook yoki server topilmadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada que Vibex pueda enumerar: no hay skills, comandos, agentes, hooks ni servidores en los lugares habituales."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex 没有可列出的内容：常见位置中没有技能、命令、智能体、钩子或服务器。"
           }
         }
       }
@@ -17454,6 +19038,34 @@
         }
       }
     },
+    "Only %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faqat %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅 %@"
+          }
+        }
+      }
+    },
     "Only here" : {
       "localizations" : {
         "ru" : {
@@ -17478,6 +19090,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "仅此处"
+          }
+        }
+      }
+    },
+    "Only plugins Claude Code can install; some are for Cowork and claude.ai only" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Только плагины, которые может установить Claude Code; некоторые — лишь для Cowork и claude.ai"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faqat Claude Code oʻrnata oladigan plaginlar; baʼzilari faqat Cowork va claude.ai uchun"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo plugins que Claude Code puede instalar; algunos son solo para Cowork y claude.ai"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅显示 Claude Code 可安装的插件；部分插件仅适用于 Cowork 和 claude.ai"
+          }
+        }
+      }
+    },
+    "Only plugins in your marketplaces have a category" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Категории есть только у плагинов из ваших маркетплейсов"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turkum faqat marketpleyslaringizdagi plaginlarda bor"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo los plugins de tus marketplaces tienen categoría"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "只有你的市场中的插件有类别"
           }
         }
       }
@@ -18406,6 +20074,34 @@
         }
       }
     },
+    "Partner reviewed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверен партнёром"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hamkor tekshirgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisado por un socio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合作伙伴已审核"
+          }
+        }
+      }
+    },
     "Password" : {
       "localizations" : {
         "ru" : {
@@ -18710,6 +20406,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "插件"
+          }
+        }
+      }
+    },
+    "Plugins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плагины"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "插件"
+          }
+        }
+      }
+    },
+    "Plugins with MCP servers" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плагины с MCP-серверами"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP serverli plaginlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plugins con servidores MCP"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "含 MCP 服务器的插件"
+          }
+        }
+      }
+    },
+    "Popular" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Популярные"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ommabop"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Populares"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "热门"
           }
         }
       }
@@ -19806,6 +21586,34 @@
         }
       }
     },
+    "Reading Claude Code's plugin directory" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтение каталога плагинов Claude Code"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code plaginlar katalogi oʻqilmoqda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo el directorio de plugins de Claude Code"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在读取 Claude Code 的插件目录"
+          }
+        }
+      }
+    },
     "Reading the project…" : {
       "localizations" : {
         "ru" : {
@@ -19914,6 +21722,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "最近"
+          }
+        }
+      }
+    },
+    "Recently Updated" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недавно обновлённые"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yaqinda yangilangan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizados recientemente"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近更新"
           }
         }
       }
@@ -20054,6 +21890,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "刷新并检查连接"
+          }
+        }
+      }
+    },
+    "Refreshing the plugin directory" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновление каталога плагинов"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlar katalogi yangilanmoqda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizando el directorio de plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在刷新插件目录"
           }
         }
       }
@@ -20670,6 +22534,146 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重试"
+          }
+        }
+      }
+    },
+    "Reviewed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверен"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tekshirilgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已审核"
+          }
+        }
+      }
+    },
+    "Reviewed by a partner before it was listed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверен партнёром перед публикацией"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roʻyxatga kiritilishidan oldin hamkor tekshirgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisado por un socio antes de publicarse"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上架前经合作伙伴审核"
+          }
+        }
+      }
+    },
+    "Reviewed by Anthropic" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверен Anthropic"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic tekshirgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisado por Anthropic"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "经 Anthropic 审核"
+          }
+        }
+      }
+    },
+    "Reviewed by Anthropic before it was listed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверен Anthropic перед публикацией"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roʻyxatga kiritilishidan oldin Anthropic tekshirgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisado por Anthropic antes de publicarse"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上架前经 Anthropic 审核"
+          }
+        }
+      }
+    },
+    "Reviewed by Anthropic or a partner before it was listed" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверен Anthropic или партнёром перед публикацией"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roʻyxatga kiritilishidan oldin Anthropic yoki hamkor tekshirgan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisado por Anthropic o un socio antes de publicarse"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上架前经 Anthropic 或合作伙伴审核"
           }
         }
       }
@@ -21626,6 +23630,34 @@
         }
       }
     },
+    "Search plugins by name, publisher or what they do" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск плагинов по названию, автору или назначению"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plaginlarni nomi, nashriyotchisi yoki vazifasi boʻyicha qidiring"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Busca plugins por nombre, editor o lo que hacen"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按名称、发布者或用途搜索插件"
+          }
+        }
+      }
+    },
     "Search servers" : {
       "localizations" : {
         "ru" : {
@@ -21846,6 +23878,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "看到 %@"
+          }
+        }
+      }
+    },
+    "See all plugins" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все плагины"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Barcha plaginlar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver todos los plugins"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查看所有插件"
           }
         }
       }
@@ -22522,6 +24582,90 @@
         }
       }
     },
+    "Ships MCP servers. Where the contents aren't published, its description says so." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Содержит MCP-серверы. Если содержимое не опубликовано — судя по описанию."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MCP serverlarni oʻz ichiga oladi. Tarkibi eʼlon qilinmagan boʻlsa, tavsifiga qarab."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluye servidores MCP. Si el contenido no está publicado, según su descripción."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含 MCP 服务器。如未公开内容，则依据其描述判断。"
+          }
+        }
+      }
+    },
+    "Ships skills. Where the contents aren't published, its description says so." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Содержит навыки. Если содержимое не опубликовано — судя по описанию."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Koʻnikmalarni oʻz ichiga oladi. Tarkibi eʼlon qilinmagan boʻlsa, tavsifiga qarab."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluye skills. Si el contenido no está publicado, según su descripción."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含技能。如未公开内容，则依据其描述判断。"
+          }
+        }
+      }
+    },
+    "Ships slash commands. Where the contents aren't published, its description says so." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Содержит slash-команды. Если содержимое не опубликовано — судя по описанию."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slash buyruqlarni oʻz ichiga oladi. Tarkibi eʼlon qilinmagan boʻlsa, tavsifiga qarab."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incluye comandos de barra. Si el contenido no está publicado, según su descripción."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含斜杠命令。如未公开内容，则依据其描述判断。"
+          }
+        }
+      }
+    },
     "Shortcuts" : {
       "localizations" : {
         "ru" : {
@@ -22882,6 +25026,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "显示窗口"
+          }
+        }
+      }
+    },
+    "Showing plugins from your marketplaces only. Claude Code hasn't downloaded Claude's plugin directory on this Mac yet." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показаны только плагины из ваших маркетплейсов. Claude Code ещё не скачал каталог плагинов Claude на этот Mac."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faqat marketpleyslaringizdagi plaginlar koʻrsatilmoqda. Claude Code hali Claude plaginlar katalogini bu Mac’ga yuklab olmagan."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se muestran los plugins de tus marketplaces. Claude Code aún no ha descargado el directorio de plugins de Claude en este Mac."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "仅显示你的市场中的插件。Claude Code 尚未在这台 Mac 上下载 Claude 插件目录。"
           }
         }
       }
@@ -23558,6 +25730,34 @@
         }
       }
     },
+    "Sort" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сортировка"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saralash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordenar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "排序"
+          }
+        }
+      }
+    },
     "Source" : {
       "localizations" : {
         "ru" : {
@@ -24198,6 +26398,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibex 打开时开启"
+          }
+        }
+      }
+    },
+    "Starts with Claude Code and appears in the MCP sidebar as plugin:%@:…." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запускается вместе с Claude Code и появляется в боковой панели MCP как plugin:%@:…."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code bilan birga ishga tushadi va MCP yon panelida plugin:%@:… sifatida koʻrinadi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se inicia con Claude Code y aparece en la barra lateral de MCP como plugin:%@:…."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "随 Claude Code 启动，并在 MCP 侧边栏中显示为 plugin:%@:…。"
           }
         }
       }
@@ -26078,6 +28306,34 @@
         }
       }
     },
+    "This plugin runs a command to install itself, which needs your OK. Install it from Claude Code with /plugin." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот плагин устанавливается через запуск команды, и на это нужно ваше согласие. Установите его из Claude Code командой /plugin."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu plagin oʻzini oʻrnatish uchun buyruq ishga tushiradi, buning uchun roziligingiz kerak. Uni Claude Code’da /plugin orqali oʻrnating."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este plugin ejecuta un comando para instalarse, y eso necesita tu aprobación. Instálalo desde Claude Code con /plugin."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此插件需要运行命令来安装，这需要你的同意。请在 Claude Code 中使用 /plugin 安装。"
+          }
+        }
+      }
+    },
     "This Project" : {
       "localizations" : {
         "ru" : {
@@ -26214,34 +28470,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "工具"
-          }
-        }
-      }
-    },
-    "tools for Claude Code" : {
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "инструменты для Claude Code"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code uchun asboblar"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "herramientas para Claude Code"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Claude Code 的工具"
           }
         }
       }
@@ -26386,6 +28614,62 @@
         }
       }
     },
+    "Turn off %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ni oʻchirish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭 %@"
+          }
+        }
+      }
+    },
+    "Turn off: Claude Code stops loading it" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить: Claude Code перестанет его загружать"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻchirish: Claude Code uni yuklamay qoʻyadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivar: Claude Code deja de cargarlo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭：Claude Code 将不再加载它"
+          }
+        }
+      }
+    },
     "Turn On" : {
       "localizations" : {
         "ru" : {
@@ -26414,6 +28698,62 @@
         }
       }
     },
+    "Turn on %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ni yoqish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启 %@"
+          }
+        }
+      }
+    },
+    "Turn on: Claude Code loads it again" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить: Claude Code снова будет его загружать"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoqish: Claude Code uni yana yuklaydi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activar: Claude Code vuelve a cargarlo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开启：Claude Code 将再次加载它"
+          }
+        }
+      }
+    },
     "Turned down for this project" : {
       "localizations" : {
         "ru" : {
@@ -26438,6 +28778,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已在此项目中拒绝"
+          }
+        }
+      }
+    },
+    "Turning off…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключение…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oʻchirilmoqda…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在关闭…"
+          }
+        }
+      }
+    },
+    "Turning on…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включение…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yoqilmoqda…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在开启…"
           }
         }
       }
@@ -26774,6 +29170,90 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "合并视图"
+          }
+        }
+      }
+    },
+    "Uninstall" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olib tashlash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desinstalar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卸载"
+          }
+        }
+      }
+    },
+    "Uninstall %@?" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить %@?"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ olib tashlansinmi?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Desinstalar %@?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卸载 %@？"
+          }
+        }
+      }
+    },
+    "Uninstalling…" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаление…"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Olib tashlanmoqda…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desinstalando…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正在卸载…"
           }
         }
       }
@@ -27282,6 +29762,34 @@
         }
       }
     },
+    "Updated" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновлён"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yangilangan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actualizado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新时间"
+          }
+        }
+      }
+    },
     "Updated %@" : {
       "localizations" : {
         "ru" : {
@@ -27306,6 +29814,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已更新 %@"
+          }
+        }
+      }
+    },
+    "updated %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "обновлён %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "yangilangan: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "actualizado %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "更新于%@"
           }
         }
       }
@@ -27888,6 +30424,34 @@
         }
       }
     },
+    "Verified by Anthropic" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверен Anthropic"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anthropic tasdiqlagan"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verificado por Anthropic"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "经 Anthropic 验证"
+          }
+        }
+      }
+    },
     "Verify" : {
       "localizations" : {
         "ru" : {
@@ -28164,6 +30728,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "vibex 命令"
+          }
+        }
+      }
+    },
+    "Vibex couldn't read Claude Code's copy of the plugin directory. Download it again to browse plugins." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex не смог прочитать копию каталога плагинов Claude Code. Скачайте его заново, чтобы просматривать плагины."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex Claude Code’dagi plaginlar katalogi nusxasini oʻqiy olmadi. Plaginlarni koʻrish uchun uni qayta yuklab oling."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex no pudo leer la copia del directorio de plugins de Claude Code. Vuelve a descargarlo para explorar plugins."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex 无法读取 Claude Code 保存的插件目录。请重新下载以浏览插件。"
+          }
+        }
+      }
+    },
+    "Vibex couldn't read Claude Code's copy of the plugin directory. It may be from a newer Claude Code, or still being written." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex не смог прочитать копию каталога плагинов Claude Code. Возможно, она от более новой версии Claude Code или ещё записывается."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex Claude Code’dagi plaginlar katalogi nusxasini oʻqiy olmadi. U yangiroq Claude Code’dan boʻlishi yoki hali yozilayotgan boʻlishi mumkin."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex no pudo leer la copia del directorio de plugins de Claude Code. Puede ser de un Claude Code más reciente o estar escribiéndose aún."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibex 无法读取 Claude Code 保存的插件目录。它可能来自更新版本的 Claude Code，或仍在写入中。"
           }
         }
       }
@@ -28924,6 +31544,34 @@
         }
       }
     },
+    "Website" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сайт"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veb-sayt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitio web"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "网站"
+          }
+        }
+      }
+    },
     "Weight" : {
       "localizations" : {
         "ru" : {
@@ -29008,6 +31656,34 @@
         }
       }
     },
+    "What it adds" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Что добавляет"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nimalar qoʻshadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qué añade"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "包含内容"
+          }
+        }
+      }
+    },
     "What should we build?" : {
       "localizations" : {
         "ru" : {
@@ -29088,6 +31764,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这些 token 按 API 价格计算的费用，与 %@ %lld 天的价格对比"
+          }
+        }
+      }
+    },
+    "When Claude Code last downloaded Claude's plugin directory" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Когда Claude Code в последний раз скачивал каталог плагинов Claude"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code Claude plaginlar katalogini oxirgi marta qachon yuklab olgani"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuándo descargó Claude Code por última vez el directorio de plugins de Claude"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claude Code 上次下载 Claude 插件目录的时间"
+          }
+        }
+      }
+    },
+    "When used" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При использовании"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ishlatilganda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al usarse"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用时"
           }
         }
       }
@@ -29284,6 +32016,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "正在工作…"
+          }
+        }
+      }
+    },
+    "Works in" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работает в"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ishlaydi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funciona en"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "适用于"
           }
         }
       }
@@ -29900,6 +32660,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "缩小"
+          }
+        }
+      }
+    },
+    "~%@ tokens" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~%@ токенов"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~%@ token"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "~%@ tokens"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "约 %@ 个 token"
           }
         }
       }

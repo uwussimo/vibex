@@ -89,6 +89,7 @@ enum MainMenu {
         let mcp = menu.addItem(withTitle: String(localized: "MCP Servers"), action: #selector(MainWindowController.toggleMCPServers(_:)), keyEquivalent: "m")
         mcp.keyEquivalentModifierMask = [.control, .shift]
         menu.addItem(withTitle: String(localized: "Browse MCP Servers…"), action: #selector(MainWindowController.browseMCPServers(_:)), keyEquivalent: "")
+        menu.addItem(withTitle: String(localized: "Browse Plugins…"), action: #selector(MainWindowController.browsePlugins(_:)), keyEquivalent: "")
         let servers = menu.addItem(withTitle: String(localized: "Servers"), action: #selector(MainWindowController.toggleServers(_:)), keyEquivalent: "s")
         servers.keyEquivalentModifierMask = [.control, .shift]
         let agents = menu.addItem(withTitle: String(localized: "Usage"), action: #selector(MainWindowController.showAgents(_:)), keyEquivalent: "a")

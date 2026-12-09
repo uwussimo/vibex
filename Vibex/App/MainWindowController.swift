@@ -344,6 +344,13 @@ final class MainWindowController: NSWindowController, NSWindowDelegate {
     }
 
     @objc func browseMCPServers(_ sender: Any?) {
+        // The sidebar's own buttons pick the half; the menu item means servers.
+        if sender is NSMenuItem { mcpServers.section = .servers }
+        showSidebar(.mcp)
+        workspace.editor.openMCPMarketplace(model: mcpServers)
+    }
+    @objc func browsePlugins(_ sender: Any?) {
+        mcpServers.section = .plugins
         showSidebar(.mcp)
         workspace.editor.openMCPMarketplace(model: mcpServers)
     }

@@ -10,44 +10,77 @@ struct MCPMarketplaceView: View {
     var body: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 12) {
-                HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text("MCP Servers").font(.vibex(size: 20, weight: .semibold)).foregroundStyle(Theme.text)
-                    Text("tools for Claude Code").font(.vibex(size: 13)).foregroundStyle(Theme.muted)
+                HStack(alignment: .firstTextBaseline, spacing: 18) {
+                    sectionTab(String(localized: "MCP Servers"), section: .servers)
+                    sectionTab(String(localized: "Plugins"), section: .plugins)
                     Spacer()
-                    Link(destination: URL(string: "https://registry.modelcontextprotocol.io")!) {
-                        HStack(spacing: 4) { Text("MCP Registry"); IconView(.arrowUpRight, size: 11) }
-                            .font(.vibex(size: 12, weight: .medium))
-                            .foregroundStyle(Theme.link)
+                    if model.section == .servers {
+                        externalLink(String(localized: "MCP Registry"), "https://registry.modelcontextprotocol.io")
+                    } else {
+                        externalLink(String(localized: "Claude's directory"), "https://claude.ai/plugins/all")
                     }
                 }
-                searchField
+                if model.section == .servers { searchField }
             }
             .padding(.horizontal, 20)
             .padding(.top, 16)
-            .padding(.bottom, 12)
+            .padding(.bottom, model.section == .servers ? 12 : 10)
             Rectangle().fill(Theme.line).frame(height: 1)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    if let problem = model.actionProblem {
-                        MCPProblemBanner(text: problem)
-                    }
-                    content
-                }
-                .padding(20)
-                .frame(maxWidth: 920)
-                .frame(maxWidth: .infinity)
+            if model.section == .plugins {
+                PluginsBrowserView(model: model.plugins)
+            } else {
+                servers
             }
-            .scrollIndicators(.automatic)
         }
         .background(Theme.background)
         .onAppear {
             model.refresh()
-            searchFocused = true
+            model.plugins.refresh()
+            if model.section == .servers { searchFocused = true }
         }
         .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: model.isSearching)
         .sheet(item: Binding(get: { model.pendingInstall.map(PendingSheet.init) }, set: { if $0 == nil { model.pendingInstall = nil } })) { sheet in
             InstallFieldsSheet(spec: sheet.pending.spec, scope: sheet.pending.scope, model: model)
         }
+    }
+
+    /// A large text tab: the marketplace's two halves.
+    private func sectionTab(_ title: String, section: MarketplaceSection) -> some View {
+        let isSelected = model.section == section
+        return Button {
+            model.section = section
+            if section == .servers { searchFocused = true }
+        } label: {
+            Text(title)
+                .font(.vibex(size: 20, weight: .semibold))
+                .foregroundStyle(isSelected ? Theme.text : Theme.faint)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressFeedbackButtonStyle())
+        .accessibilityAddTraits(isSelected ? [.isSelected, .isHeader] : [])
+    }
+
+    private func externalLink(_ title: String, _ address: String) -> some View {
+        Link(destination: URL(string: address)!) {
+            HStack(spacing: 4) { Text(title); IconView(.arrowUpRight, size: 11) }
+                .font(.vibex(size: 12, weight: .medium))
+                .foregroundStyle(Theme.link)
+        }
+    }
+
+    private var servers: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                if let problem = model.actionProblem {
+                    MCPProblemBanner(text: problem)
+                }
+                content
+            }
+            .padding(20)
+            .frame(maxWidth: 920)
+            .frame(maxWidth: .infinity)
+        }
+        .scrollIndicators(.automatic)
     }
 
     private struct PendingSheet: Identifiable {
@@ -83,14 +116,77 @@ struct MCPMarketplaceView: View {
     @ViewBuilder
     private var content: some View {
         let featured = model.featuredMatches
-        if model.searchText == nil {
-            group(String(localized: "Featured"), servers: featured)
-        } else {
+        if let text = model.searchText {
             if !featured.isEmpty {
                 group(String(localized: "Featured"), servers: featured)
             }
+            pluginsWithServers(matching: text)
             registrySection(hasFeatured: !featured.isEmpty)
+        } else {
+            group(String(localized: "Featured"), servers: featured)
+            pluginsPromo
         }
+    }
+
+    /// Plugins that bundle MCP servers and match the search: a plugin brings its servers along.
+    @ViewBuilder
+    private func pluginsWithServers(matching text: String) -> some View {
+        let plugins = model.plugins.pluginsWithMCPServers(matching: text)
+        if !plugins.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    sectionHeading(String(localized: "Plugins with MCP servers"))
+                    Spacer()
+                    Button {
+                        model.plugins.query.text = text
+                        model.section = .plugins
+                    } label: {
+                        Text("See all plugins").font(.vibex(size: 11.5, weight: .medium)).foregroundStyle(Theme.link)
+                    }
+                    .buttonStyle(.plain)
+                }
+                VStack(spacing: 0) {
+                    ForEach(Array(plugins.enumerated()), id: \.element.id) { index, listing in
+                        MarketplacePluginRow(listing: listing, plugins: model.plugins) {
+                            model.plugins.selectedID = listing.id
+                            model.section = .plugins
+                        }
+                        if index < plugins.count - 1 {
+                            Rectangle().fill(Theme.line).frame(height: 1).padding(.leading, 62)
+                        }
+                    }
+                }
+                .card()
+            }
+        }
+    }
+
+    /// Below the featured servers: the other half of the tab.
+    private var pluginsPromo: some View {
+        Button {
+            model.section = .plugins
+        } label: {
+            HStack(spacing: 14) {
+                IconView(.puzzle, size: 18)
+                    .foregroundStyle(Theme.muted)
+                    .frame(width: 32, height: 32)
+                    .background(RoundedRectangle(cornerRadius: Theme.controlRadius, style: .continuous).fill(Theme.raised))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Plugins").font(.vibex(size: 13.5, weight: .semibold)).foregroundStyle(Theme.text)
+                    Text("Claude's plugin directory: bundles of skills, commands, agents, hooks and MCP servers, installed in one step.")
+                        .font(.vibex(size: 12))
+                        .foregroundStyle(Theme.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                IconView(.chevronRight, size: 12).foregroundStyle(Theme.faint)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .card()
     }
 
     @ViewBuilder
@@ -149,6 +245,55 @@ struct MCPMarketplaceView: View {
             .tracking(0.5)
             .foregroundStyle(Theme.faint)
             .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A plugin in the MCP marketplace's results; choosing it opens it in the Plugins half.
+private struct MarketplacePluginRow: View {
+    let listing: PluginListing
+    let plugins: PluginsModel
+    let open: () -> Void
+    @State private var isHovering = false
+
+    var body: some View {
+        Button(action: open) {
+            HStack(alignment: .top, spacing: 14) {
+                PluginLogo(listing: listing, size: 32)
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: 6) {
+                        Text(listing.title).font(.vibex(size: 13.5, weight: .semibold)).foregroundStyle(Theme.text).lineLimit(1)
+                        MCPChip(text: String(localized: "Plugin"))
+                        PluginReviewBadge(review: listing.review)
+                    }
+                    if !listing.summary.isEmpty {
+                        Text(listing.summary)
+                            .font(.vibex(size: 12))
+                            .foregroundStyle(Theme.muted)
+                            .lineLimit(2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if plugins.isInstalled(listing) {
+                    HStack(spacing: 4) {
+                        IconView(.check, size: 12)
+                        Text("Installed")
+                    }
+                    .font(.vibex(size: 11.5, weight: .medium))
+                    .foregroundStyle(Theme.green)
+                    .padding(.top, 2)
+                } else {
+                    IconView(.chevronRight, size: 12).foregroundStyle(Theme.faint).padding(.top, 4)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .background(Theme.wash(isHovering ? 0.025 : 0))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { isHovering = $0 }
+        .accessibilityElement(children: .combine)
     }
 }
 

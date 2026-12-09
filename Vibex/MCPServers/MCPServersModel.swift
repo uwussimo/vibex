@@ -56,6 +56,10 @@ final class MCPServersModel {
 
     let featured = MCPFeatured.servers
     let folder: URL
+    /// Which half of the marketplace tab shows: MCP servers, or Claude's plugin directory.
+    var section = MarketplaceSection.servers
+    /// Plugins can bundle MCP servers, so they share the tab.
+    let plugins: PluginsModel
     var projectName: String { folder.lastPathComponent }
     /// Types a command into a new terminal tab in this project; set by the window.
     @ObservationIgnored var runInTerminal: ((String) -> Void)?
@@ -71,6 +75,7 @@ final class MCPServersModel {
 
     init(folder: URL) {
         self.folder = folder
+        plugins = PluginsModel(folder: folder)
     }
 
     // MARK: Reading
@@ -333,6 +338,10 @@ final class MCPServersModel {
     }
 
     func retrySearch() { scheduleSearch() }
+}
+
+enum MarketplaceSection: Hashable {
+    case servers, plugins
 }
 
 extension MCPServerSpec {
