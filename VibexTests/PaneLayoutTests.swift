@@ -92,7 +92,11 @@ import Testing
         let editor = controller.workspace.editor
         // Reopened in the Watch layout, the tab that was showing stays showing.
         #expect(editor.tabs.selected == .design)
-        // Opening QA widens the area, and QA stays in front.
+        // Opening QA widens the area, and QA stays in front. QA is a beta feature, so turn it on
+        // for this check and put the user's choice back afterwards.
+        let qaWasOn = BetaFeatures.shared.qa
+        BetaFeatures.shared.qa = true
+        defer { BetaFeatures.shared.qa = qaWasOn }
         controller.showQA(nil)
         try await Task.sleep(for: .seconds(0.5))
         #expect(editor.tabs.selected == .qa)
