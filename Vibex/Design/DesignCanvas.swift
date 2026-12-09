@@ -1,14 +1,42 @@
 import AppKit
 import Observation
+import QuartzCore
 import SwiftUI
 
+/// A view of the board: how much it's scaled, and where its top-left corner sits in the canvas.
+nonisolated struct DesignCamera: Equatable, Sendable {
+    var zoom: Double
+    var offset: CGSize
+
+    /// Takes what was drawn for this camera to where `live` would draw it. It's only a scale and a
+    /// move, so the GPU applies it to what's already drawn, without SwiftUI doing anything.
+    func transform(to live: DesignCamera) -> CGAffineTransform {
+        let scale = live.zoom / zoom
+        return CGAffineTransform(a: scale, b: 0, c: 0, d: scale, tx: live.offset.width - offset.width * scale, ty: live.offset.height - offset.height * scale)
+    }
+
+    /// The part of the board in view, in board points.
+    func visibleRect(in viewport: CGSize) -> CGRect {
+        CGRect(x: -offset.width / zoom, y: -offset.height / zoom, width: viewport.width / zoom, height: viewport.height / zoom)
+    }
+}
+
 /// Where the canvas is looking.
+///
+/// Two cameras: `zoom` and `offset` follow every trackpad event, and `rendered` is where the
+/// board's views were last drawn. Between the two, the drawn board is moved and scaled as a
+/// picture; when the gesture rests, `settle()` draws it again where it now is, sharp.
 @Observable
 final class DesignCanvasModel {
     static let zoomRange: ClosedRange<Double> = 0.05...4
 
     private(set) var zoom = 0.5
     private(set) var offset = CGSize(width: 60, height: 80)
+    /// What the board's views are drawn for. Only the board reads it, so it's redrawn when a
+    /// gesture settles and never during one.
+    private(set) var rendered = DesignCamera(zoom: 0.5, offset: CGSize(width: 60, height: 80))
+    /// Screens far out of view, drawn as plain cards until the canvas comes near them.
+    private(set) var culled: Set<String> = []
     var viewport = CGSize.zero
     var contentSize = CGSize.zero
     /// Width taken by the panels floating over each side, so fitting keeps everything in the clear.
@@ -16,25 +44,42 @@ final class DesignCanvasModel {
     var trailingInset = 0.0
     /// True once the user has moved around, so new screens stop re-framing the view.
     private(set) var hasMoved = false
+    /// Each screen's place on the board, in board points, as it was last laid out.
+    @ObservationIgnored var screenFrames: [String: CGRect] = [:]
+    /// Set by the canvas view, which turns a move into a layer transform. Without one, moves settle at once.
+    @ObservationIgnored var onMove: ((_ animated: Bool) -> Void)?
+
+    var camera: DesignCamera { DesignCamera(zoom: zoom, offset: offset) }
 
     func pan(by delta: CGSize) {
         offset.width += delta.width
         offset.height += delta.height
         hasMoved = true
+        moved()
     }
 
     /// Keeps the point under `anchor` where it is, as maps and Figma do.
-    func zoom(by factor: Double, around anchor: CGPoint) {
-        let new = min(max(zoom * factor, Self.zoomRange.lowerBound), Self.zoomRange.upperBound)
+    func zoom(by factor: Double, around anchor: CGPoint, animated: Bool = false) {
+        zoom(to: zoom * factor, around: anchor, animated: animated)
+    }
+
+    func zoom(to scale: Double, around anchor: CGPoint, animated: Bool = false) {
+        let new = min(max(scale, Self.zoomRange.lowerBound), Self.zoomRange.upperBound)
         let applied = new / zoom
         offset.width = anchor.x - (anchor.x - offset.width) * applied
         offset.height = anchor.y - (anchor.y - offset.height) * applied
         zoom = new
         hasMoved = true
+        moved(animated: animated)
     }
 
     func zoomFromCenter(by factor: Double) {
-        zoom(by: factor, around: CGPoint(x: viewport.width / 2, y: viewport.height / 2))
+        zoom(by: factor, around: CGPoint(x: viewport.width / 2, y: viewport.height / 2), animated: true)
+    }
+
+    /// 100%, keeping `anchor` (the middle, unless given) where it is.
+    func actualSize(around anchor: CGPoint? = nil) {
+        zoom(to: 1, around: anchor ?? CGPoint(x: viewport.width / 2, y: viewport.height / 2), animated: true)
     }
 
     /// Shows everything, leaving room for the toolbar and zoom controls.
@@ -44,18 +89,247 @@ final class DesignCanvasModel {
         let available = max(viewport.width - leadingInset - trailingInset, 200)
         let scale = min((available - margin * 2) / contentSize.width, (viewport.height - top - margin) / contentSize.height)
         let new = min(max(scale, Self.zoomRange.lowerBound), 1)
-        let apply = { [self] in
-            zoom = new
-            offset = CGSize(width: leadingInset + max((available - contentSize.width * new) / 2, margin), height: top)
-        }
-        if animated { withAnimation(.spring(response: 0.4, dampingFraction: 1), apply) } else { apply() }
+        zoom = new
+        offset = CGSize(width: leadingInset + max((available - contentSize.width * new) / 2, margin), height: top)
         hasMoved = false
+        moved(animated: animated)
+    }
+
+    private func moved(animated: Bool = false) {
+        if let onMove { onMove(animated) } else { settle() }
+    }
+
+    /// Draws the board for where the canvas looks now.
+    func settle() {
+        if rendered != camera { rendered = camera }
+        updateCulling()
+    }
+
+    /// A viewport's worth all around what's in view stays drawn, so a pan reveals screens that are
+    /// already there. Screens past that cost nothing until the canvas comes near.
+    func updateCulling() {
+        guard viewport.width > 0, viewport.height > 0 else { return }
+        let visible = camera.visibleRect(in: viewport)
+        let near = visible.insetBy(dx: -visible.width, dy: -visible.height)
+        let far = Set(screenFrames.filter { !$0.value.intersects(near) }.keys)
+        if far != culled { culled = far }
+    }
+}
+
+private final class DesignFlippedView: NSView {
+    override var isFlipped: Bool { true }
+}
+
+/// The canvas: dots, and the board over them.
+///
+/// SwiftUI draws the board once for a settled camera. While the trackpad moves, the drawn board is
+/// only scaled and moved as a layer (`sublayerTransform`), which costs the GPU a matrix and SwiftUI
+/// nothing, however many screens there are. When the gesture rests, or the picture would run out
+/// or blur, SwiftUI draws it again at the new scale, in the same frame the transform goes away.
+final class DesignCanvasView: NSView {
+    let model: DesignModel
+    let board: DesignBoardHostingView
+    private let stage = DesignFlippedView()
+    private let dots = DesignDotsView()
+    private var settleTimer: Timer?
+    private var isAnimating = false
+
+    override var isFlipped: Bool { true }
+
+    init(model: DesignModel) {
+        self.model = model
+        board = DesignBoardHostingView(rootView: DesignCanvasSurface(model: model))
+        super.init(frame: .zero)
+        wantsLayer = true
+        clipsToBounds = true
+        board.design = model
+        board.canvasView = self
+        board.sizingOptions = []
+        stage.wantsLayer = true
+        addSubview(dots)
+        addSubview(stage)
+        stage.addSubview(board)
+        model.canvas.onMove = { [weak self] animated in self?.cameraMoved(animated: animated) }
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    /// The transform applied to the drawn board right now.
+    var stageTransform: CGAffineTransform {
+        stage.layer.map { CATransform3DGetAffineTransform($0.sublayerTransform) } ?? .identity
+    }
+
+    override func layout() {
+        super.layout()
+        dots.frame = bounds
+        stage.frame = bounds
+        board.frame = stage.bounds
+        let canvas = model.canvas
+        if canvas.viewport != bounds.size {
+            canvas.viewport = bounds.size
+            if !canvas.hasMoved { canvas.fit(animated: false) } else { settle(flush: false) }
+        }
+        dots.update(camera: canvas.camera)
+    }
+
+    private func cameraMoved(animated: Bool) {
+        let canvas = model.canvas
+        settleTimer?.invalidate()
+        settleTimer = nil
+        if animated, window != nil, !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+            animate(to: canvas.camera)
+            return
+        }
+        if isAnimating {
+            stage.layer?.removeAnimation(forKey: "camera")
+            isAnimating = false
+        }
+        let transform = canvas.rendered.transform(to: canvas.camera)
+        setStageTransform(transform)
+        dots.update(camera: canvas.camera)
+        if window == nil || Self.needsRedraw(transform, in: bounds.size) {
+            settle()
+        } else {
+            // Redrawing at every step of a gesture is what made it lag: wait until it rests.
+            settleTimer = Timer.scheduledTimer(withTimeInterval: 0.12, repeats: false) { [weak self] _ in
+                MainActor.assumeIsolated { self?.settle() }
+            }
+        }
+    }
+
+    /// Whether the drawn board can no longer stand in: zoomed in so far it would blur, or moved so
+    /// far that the part drawn around the view runs out.
+    nonisolated static func needsRedraw(_ transform: CGAffineTransform, in viewport: CGSize) -> Bool {
+        guard viewport.width > 0, viewport.height > 0 else { return true }
+        let scale = transform.a
+        if scale > 2.5 || scale < 0.4 { return true }
+        // What's in view now, where it was when the board was drawn.
+        let seen = CGRect(origin: .zero, size: viewport).applying(transform.inverted())
+        let drawn = CGRect(origin: .zero, size: viewport).insetBy(dx: -viewport.width * 0.85, dy: -viewport.height * 0.85)
+        return !drawn.contains(seen)
+    }
+
+    /// Draws the board again for the current camera, and drops the transform in the same frame.
+    func settle(flush: Bool = true) {
+        settleTimer?.invalidate()
+        settleTimer = nil
+        guard !isAnimating else { return }
+        let canvas = model.canvas
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        canvas.settle()
+        if flush { board.layoutSubtreeIfNeeded() }
+        setStageTransform(.identity)
+        CATransaction.commit()
+        dots.update(camera: canvas.camera)
+    }
+
+    /// Whether the board on screen is a moved picture rather than drawn where it is.
+    var isTransformed: Bool { !stageTransform.isIdentity || isAnimating }
+
+    private func setStageTransform(_ transform: CGAffineTransform) {
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        stage.layer?.sublayerTransform = CATransform3DMakeAffineTransform(transform)
+        CATransaction.commit()
+    }
+
+    /// Fitting and the zoom buttons glide there, as one layer animation, then draw sharp.
+    private func animate(to camera: DesignCamera) {
+        guard let layer = stage.layer else { return settle() }
+        let from = layer.presentation()?.sublayerTransform ?? layer.sublayerTransform
+        let to = CATransform3DMakeAffineTransform(model.canvas.rendered.transform(to: camera))
+        let spring = CASpringAnimation(perceptualDuration: 0.4, bounce: 0)
+        spring.keyPath = "sublayerTransform"
+        spring.fromValue = NSValue(caTransform3D: from)
+        spring.toValue = NSValue(caTransform3D: to)
+        isAnimating = true
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        CATransaction.setCompletionBlock { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self, self.isAnimating else { return }
+                self.isAnimating = false
+                self.settle()
+            }
+        }
+        layer.sublayerTransform = to
+        layer.add(spring, forKey: "camera")
+        CATransaction.commit()
+        dots.update(camera: camera)
+    }
+}
+
+/// The dot grid, as two replicator layers: the GPU repeats one dot, so moving it is two numbers.
+final class DesignDotsView: NSView {
+    private let rows = CAReplicatorLayer()
+    private let columns = CAReplicatorLayer()
+    private let dot = CALayer()
+    private var camera: DesignCamera?
+
+    override var isFlipped: Bool { true }
+    override var wantsUpdateLayer: Bool { true }
+
+    init() {
+        super.init(frame: .zero)
+        wantsLayer = true
+        layerContentsRedrawPolicy = .onSetNeedsDisplay
+        dot.cornerRadius = 0.75
+        columns.addSublayer(dot)
+        rows.addSublayer(columns)
+        layer?.addSublayer(rows)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { nil }
+
+    /// The colors follow the appearance.
+    override func updateLayer() {
+        effectiveAppearance.performAsCurrentDrawingAppearance {
+            layer?.backgroundColor = Theme.NS.background.cgColor
+            dot.backgroundColor = Theme.NS.ink.withAlphaComponent(0.099).cgColor
+        }
+    }
+
+    /// Where the first dot sits and how far apart they are, for a camera and a size.
+    nonisolated static func grid(for camera: DesignCamera) -> (origin: CGPoint, spacing: CGFloat) {
+        // Dots thin out as the board shrinks, so they never turn into noise.
+        var spacing = 24 * camera.zoom
+        while spacing < 14 { spacing *= 2 }
+        func start(_ offset: CGFloat) -> CGFloat {
+            let phase = offset.truncatingRemainder(dividingBy: spacing)
+            return phase < 0 ? phase : phase - spacing
+        }
+        return (CGPoint(x: start(camera.offset.width), y: start(camera.offset.height)), spacing)
+    }
+
+    func update(camera: DesignCamera) {
+        self.camera = camera
+        let (origin, spacing) = Self.grid(for: camera)
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        rows.frame = bounds
+        columns.frame = bounds
+        rows.instanceCount = Int(bounds.width / spacing) + 2
+        rows.instanceTransform = CATransform3DMakeTranslation(spacing, 0, 0)
+        columns.instanceCount = Int(bounds.height / spacing) + 2
+        columns.instanceTransform = CATransform3DMakeTranslation(0, spacing, 0)
+        dot.frame = CGRect(x: origin.x, y: origin.y, width: 1.5, height: 1.5)
+        CATransaction.commit()
+    }
+
+    /// Where the first dot is composited, in `target`'s coordinates, for tests.
+    func firstDot(in target: CALayer) -> CGPoint {
+        dot.convert(CGPoint.zero, to: target)
     }
 }
 
 /// Takes the trackpad before SwiftUI can: two fingers pan, a pinch or ⌘-scroll zooms.
-final class DesignCanvasHostView<Content: View>: NSHostingView<Content> {
-    var canvas: DesignCanvasModel?
+final class DesignBoardHostingView: NSHostingView<DesignCanvasSurface> {
+    weak var canvasView: DesignCanvasView?
     var design: DesignModel?
     private var monitor: Any?
 
@@ -84,13 +358,19 @@ final class DesignCanvasHostView<Content: View>: NSHostingView<Content> {
     private func handle(_ event: NSEvent) -> NSEvent? {
         guard let window, event.window === window, !isHiddenOrHasHiddenAncestor else { return event }
         if event.type == .leftMouseDown {
-            if bounds.contains(convert(event.locationInWindow, from: nil)), let superview, hitTest(superview.convert(event.locationInWindow, from: nil)) != nil {
-                window.makeFirstResponder(self)
+            if bounds.contains(convert(event.locationInWindow, from: nil)) {
+                // Clicks pick what's drawn where it is, so a moved picture of the board goes first.
+                if let canvasView, canvasView.isTransformed { canvasView.settle() }
+                if let superview, hitTest(superview.convert(event.locationInWindow, from: nil)) != nil {
+                    window.makeFirstResponder(self)
+                }
             }
             return event
         }
         guard window.firstResponder === self, let design else { return event }
-        let command = event.modifierFlags.contains(.command), shift = event.modifierFlags.contains(.shift)
+        let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
+        let command = flags.contains(.command), shift = flags.contains(.shift)
+        let canvas = design.canvas
         switch (event.keyCode, event.charactersIgnoringModifiers?.lowercased()) {
         case (_, "z") where command:
             if shift { design.redo() } else { design.undo() }
@@ -100,6 +380,15 @@ final class DesignCanvasHostView<Content: View>: NSHostingView<Content> {
             design.deleteSelected()
         case (53, _):
             design.selectParent()
+        // Figma's and the Mac's zoom keys: ⇧1 fits, ⇧0 or ⌘0 is 100%, ⌘+ and ⌘- step.
+        case (18, _) where shift && !command:
+            canvas.fit()
+        case (29, _) where (shift || command):
+            canvas.actualSize()
+        case (24, _) where command, (69, _) where command:
+            canvas.zoomFromCenter(by: 1.25)
+        case (27, _) where command, (78, _) where command:
+            canvas.zoomFromCenter(by: 0.8)
         default:
             return event
         }
@@ -107,116 +396,101 @@ final class DesignCanvasHostView<Content: View>: NSHostingView<Content> {
     }
 
     override func scrollWheel(with event: NSEvent) {
-        guard let canvas else { return super.scrollWheel(with: event) }
+        guard let canvas = design?.canvas else { return super.scrollWheel(with: event) }
         if event.modifierFlags.contains(.command) {
-            canvas.zoom(by: 1 + event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.01 : 0.05), around: flipped(event))
+            canvas.zoom(by: exp(event.scrollingDeltaY * (event.hasPreciseScrollingDeltas ? 0.01 : 0.08)), around: flipped(event))
         } else {
-            canvas.pan(by: CGSize(width: event.scrollingDeltaX, height: event.scrollingDeltaY))
+            // A mouse wheel moves in lines, a trackpad in points; momentum arrives as more events.
+            let step = event.hasPreciseScrollingDeltas ? 1.0 : 10.0
+            canvas.pan(by: CGSize(width: event.scrollingDeltaX * step, height: event.scrollingDeltaY * step))
         }
     }
 
     override func magnify(with event: NSEvent) {
-        guard let canvas else { return super.magnify(with: event) }
+        guard let canvas = design?.canvas else { return super.magnify(with: event) }
         canvas.zoom(by: 1 + event.magnification, around: flipped(event))
     }
 
+    /// A two-finger double tap goes between 100% and everything.
+    override func smartMagnify(with event: NSEvent) {
+        guard let canvas = design?.canvas else { return super.smartMagnify(with: event) }
+        if abs(canvas.zoom - 1) < 0.01 { canvas.fit() } else { canvas.actualSize(around: flipped(event)) }
+    }
+
     private func flipped(_ event: NSEvent) -> CGPoint {
-        let point = convert(event.locationInWindow, from: nil)
-        return CGPoint(x: point.x, y: isFlipped ? point.y : bounds.height - point.y)
+        // In the canvas's own points, which a moved picture of the board doesn't change.
+        let target: NSView = canvasView ?? self
+        let point = target.convert(event.locationInWindow, from: nil)
+        return CGPoint(x: point.x, y: target.isFlipped ? point.y : target.bounds.height - point.y)
     }
 }
 
-/// Puts the canvas in that hosting view.
+/// Puts the canvas in the window.
 struct DesignCanvasContainer: NSViewRepresentable {
     let model: DesignModel
 
-    func makeNSView(context: Context) -> NSView {
-        let host = DesignCanvasHostView(rootView: DesignCanvasSurface(model: model))
-        host.canvas = model.canvas
-        host.design = model
-        host.sizingOptions = []
-        return host
+    func makeNSView(context: Context) -> DesignCanvasView {
+        DesignCanvasView(model: model)
     }
 
-    func updateNSView(_ view: NSView, context: Context) {}
+    func updateNSView(_ view: DesignCanvasView, context: Context) {}
 }
 
-/// The endless board: every screen, on dots, moved around by the trackpad or by dragging.
+/// The endless board's SwiftUI side: every screen, and the gestures on the space between them.
 struct DesignCanvasSurface: View {
     let model: DesignModel
     @State private var lastDrag = CGSize.zero
 
-    private var canvas: DesignCanvasModel { model.canvas }
-
     var body: some View {
-        // An overlay, so the board can be any size without the canvas growing to match it.
-        DesignDots(zoom: canvas.zoom, offset: canvas.offset)
-            .contentShape(Rectangle())
-            .onTapGesture { model.select(nil) }
-            .overlay(alignment: .topLeading) {
-                DesignBoard(model: model)
-                    .fixedSize()
-                    .onGeometryChange(for: CGSize.self, of: \.size) { size in
-                        canvas.contentSize = size
-                        if !canvas.hasMoved { canvas.fit() }
-                    }
-                    .scaleEffect(canvas.zoom, anchor: .topLeading)
-                    .offset(canvas.offset)
-            }
+        ZStack(alignment: .topLeading) {
+            Color.clear
+                .contentShape(Rectangle())
+                .onTapGesture { model.select(nil) }
+            DesignBoardLayer(model: model)
+        }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .clipped()
         .contentShape(Rectangle())
         .simultaneousGesture(
             DragGesture(minimumDistance: 3)
                 .onChanged { value in
-                    canvas.pan(by: CGSize(width: value.translation.width - lastDrag.width, height: value.translation.height - lastDrag.height))
+                    model.canvas.pan(by: CGSize(width: value.translation.width - lastDrag.width, height: value.translation.height - lastDrag.height))
                     lastDrag = value.translation
                 }
                 .onEnded { _ in lastDrag = .zero }
         )
-        .onGeometryChange(for: CGSize.self, of: \.size) { size in
-            canvas.viewport = size
-            if !canvas.hasMoved { canvas.fit(animated: false) }
-        }
     }
 }
 
-private struct DesignDots: View {
-    let zoom: Double
-    let offset: CGSize
+/// Reads only the settled camera, so the board is laid out and drawn when a gesture rests.
+private struct DesignBoardLayer: View {
+    let model: DesignModel
 
     var body: some View {
-        Canvas { context, size in
-            // Dots thin out as the board shrinks, so they never turn into noise.
-            var spacing = 24 * zoom
-            while spacing < 14 { spacing *= 2 }
-            let startX = offset.width.truncatingRemainder(dividingBy: spacing)
-            let startY = offset.height.truncatingRemainder(dividingBy: spacing)
-            var dots = Path()
-            var x = startX
-            while x < size.width {
-                var y = startY
-                while y < size.height {
-                    dots.addEllipse(in: CGRect(x: x, y: y, width: 1.5, height: 1.5))
-                    y += spacing
-                }
-                x += spacing
+        let camera = model.canvas.rendered
+        DesignBoard(model: model)
+            .fixedSize()
+            .onGeometryChange(for: CGSize.self, of: \.size) { size in
+                model.canvas.contentSize = size
+                if !model.canvas.hasMoved { model.canvas.fit() }
             }
-            context.fill(dots, with: .color(Theme.ink.opacity(1.1 * 0.09)))
-        }
-        .background(Theme.background)
+            .scaleEffect(camera.zoom, anchor: .topLeading)
+            .offset(camera.offset)
     }
 }
 
 /// Screens in rows by group, in file order.
 struct DesignBoard: View {
     let model: DesignModel
+    /// The board's own points, unscaled, where screens record their frames.
+    nonisolated static let space = "designBoard"
 
     var body: some View {
         let document = model.document
         let theme = DesignTheme(document: document)
+        let culled = model.canvas.culled
+        let selected = model.element == nil ? model.selection : nil
         VStack(alignment: .leading, spacing: 110) {
-            if !document.kit.isEmpty { DesignKitBoard(document: document, theme: theme, model: model) }
+            if !document.kit.isEmpty { DesignKitBoard(document: document, theme: theme, model: model).equatable() }
             ForEach(Self.rows(document.screens), id: \.title) { row in
                 VStack(alignment: .leading, spacing: 34) {
                     if !row.title.isEmpty {
@@ -226,13 +500,17 @@ struct DesignBoard: View {
                     }
                     HStack(alignment: .top, spacing: 84) {
                         ForEach(row.screens) { screen in
-                            DesignFrame(screen: screen, theme: theme, model: model, isSelected: model.selection == screen.id && model.element == nil, select: { model.select(screen.id) }, fix: { model.fix(screen) })
+                            // Equatable, so a frame is drawn again only when its own file, the
+                            // shared look, its selection or its culling changed.
+                            DesignFrame(screen: screen, theme: theme, model: model, isSelected: selected == screen.id, isCulled: culled.contains(screen.id))
+                                .equatable()
                                 .transition(.opacity.combined(with: .scale(scale: 0.97)))
                         }
                     }
                 }
             }
         }
+        .coordinateSpace(.named(Self.space))
         .animation(.spring(response: 0.4, dampingFraction: 1), value: document.screens.map(\.id))
     }
 
@@ -241,11 +519,13 @@ struct DesignBoard: View {
     /// Groups keep the order they first appear in.
     nonisolated static func rows(_ screens: [DesignScreen]) -> [Row] {
         var rows: [Row] = []
+        var index: [String: Int] = [:]
         for screen in screens {
             let title = screen.group ?? ""
-            if let index = rows.firstIndex(where: { $0.title == title }) {
-                rows[index].screens.append(screen)
+            if let at = index[title] {
+                rows[at].screens.append(screen)
             } else {
+                index[title] = rows.count
                 rows.append(Row(title: title, screens: [screen]))
             }
         }
@@ -254,13 +534,19 @@ struct DesignBoard: View {
 }
 
 /// One screen with its name above it. A click selects it, so the next message is about it.
-private struct DesignFrame: View {
+struct DesignFrame: View, Equatable {
     let screen: DesignScreen
     let theme: DesignTheme
     let model: DesignModel
     let isSelected: Bool
-    let select: () -> Void
-    let fix: () -> Void
+    /// Far out of view: a plain card the screen's size stands in for it.
+    let isCulled: Bool
+
+    nonisolated static func == (a: Self, b: Self) -> Bool {
+        MainActor.assumeIsolated {
+            a.isSelected == b.isSelected && a.isCulled == b.isCulled && a.model === b.model && a.theme == b.theme && a.screen == b.screen
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -271,10 +557,18 @@ private struct DesignFrame: View {
             Group {
                 if let error = screen.error {
                     failure(error)
+                } else if isCulled, let size = model.canvas.screenFrames[screen.id]?.size {
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .fill(Theme.card)
+                        .frame(width: size.width, height: size.height)
                 } else {
                     DesignScreenView(screen: screen, theme: theme)
                         .environment(\.designEditing, DesignEditing(model: model, screen: screen.id))
+                        .designOutlines(model: model, screen: screen.id)
                 }
+            }
+            .onGeometryChange(for: CGRect.self, of: { $0.frame(in: .named(DesignBoard.space)) }) { [model, id = screen.id] frame in
+                model.canvas.screenFrames[id] = frame
             }
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius + 5, style: .continuous)
@@ -283,7 +577,7 @@ private struct DesignFrame: View {
                     .opacity(isSelected ? 1 : 0)
             }
             .contentShape(Rectangle())
-            .onTapGesture(perform: select)
+            .onTapGesture { [model, id = screen.id] in model.select(id) }
         }
     }
 
@@ -303,7 +597,7 @@ private struct DesignFrame: View {
             IconView(.alert, size: 26).foregroundStyle(Theme.red)
             Text("This screen didn't load").font(.vibex(size: 20, weight: .semibold)).foregroundStyle(Theme.text)
             Text(error).font(.vibex(size: 15)).foregroundStyle(Theme.muted).fixedSize(horizontal: false, vertical: true)
-            Button("Ask Claude to Fix It", action: fix).buttonStyle(.primary)
+            Button("Ask Claude to Fix It") { [model, screen] in model.fix(screen) }.buttonStyle(.primary)
         }
         .padding(28)
         .frame(width: 393, alignment: .leading)
@@ -312,6 +606,7 @@ private struct DesignFrame: View {
         .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Theme.red.opacity(0.4)))
     }
 }
+
 
 /// Screens as images, for Claude to look at its own work and for the user to copy.
 enum DesignSnapshot {

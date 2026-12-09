@@ -216,34 +216,79 @@ struct DesignHitArea: ViewModifier {
                         editing.model.hovered = node.path.isEmpty ? nil : DesignHover(screen: editing.screen, path: Array(node.path.dropLast()))
                     }
                 }
-                .overlay { DesignElementOutline(model: editing.model, screen: editing.screen, path: node.path).allowsHitTesting(false) }
+                // Only says where it is: the outlines are drawn once per screen, so hovering
+                // doesn't ask every element of every screen whether it's the one.
+                .transformAnchorPreference(key: DesignElementAnchors.self, value: .bounds) { $0[node.path] = $1 }
         } else {
             content
         }
     }
 }
 
-/// Its own view, so a selection change redraws an outline and not the element under it.
-private struct DesignElementOutline: View {
-    let model: DesignModel
-    let screen: String
-    let path: [Int]
+/// Where each element of a screen sits, by its path.
+struct DesignElementAnchors: PreferenceKey {
+    static var defaultValue: [[Int]: Anchor<CGRect>] { [:] }
 
-    var body: some View {
-        let isSelected = model.selection == screen && model.element == path
-        let isHovered = model.hovered == DesignHover(screen: screen, path: path)
-        if isSelected || isHovered {
-            Rectangle().strokeBorder(Theme.accent.opacity(isSelected ? 1 : 0.55), lineWidth: (isSelected ? 1.5 : 1) / max(model.canvas.zoom, 0.05))
+    static func reduce(value: inout [[Int]: Anchor<CGRect>], nextValue: () -> [[Int]: Anchor<CGRect>]) {
+        value.merge(nextValue()) { $1 }
+    }
+}
+
+extension View {
+    /// The hover and selection outlines of one screen or kit card, in a layer of their own over it.
+    func designOutlines(model: DesignModel?, screen: String) -> some View {
+        overlayPreferenceValue(DesignElementAnchors.self) { anchors in
+            if let model { DesignElementOutlines(model: model, screen: screen, anchors: anchors) }
         }
     }
 }
 
+/// The only views that watch the selection and hover, one per screen.
+private struct DesignElementOutlines: View {
+    let model: DesignModel
+    let screen: String
+    let anchors: [[Int]: Anchor<CGRect>]
+
+    var body: some View {
+        let selected = model.selection == screen ? model.element : nil
+        let hovered = model.hovered?.screen == screen ? model.hovered?.path : nil
+        if selected != nil || hovered != nil {
+            // Hairlines at any zoom: the board is scaled, so the line is drawn that much thinner.
+            let hairline = 1 / max(model.canvas.rendered.zoom, 0.05)
+            GeometryReader { proxy in
+                if let hovered, hovered != selected, let anchor = anchors[hovered] {
+                    outline(proxy[anchor], opacity: 0.55, width: hairline)
+                }
+                if let selected, let anchor = anchors[selected] {
+                    outline(proxy[anchor], opacity: 1, width: 1.5 * hairline)
+                }
+            }
+            .allowsHitTesting(false)
+        }
+    }
+
+    private func outline(_ rect: CGRect, opacity: Double, width: CGFloat) -> some View {
+        Rectangle()
+            .strokeBorder(Theme.accent.opacity(opacity), lineWidth: width)
+            .frame(width: rect.width, height: rect.height)
+            .offset(x: rect.minX, y: rect.minY)
+    }
+}
+
 /// The kit's own board: its foundations, and each component with its variants.
-struct DesignKitBoard: View {
+struct DesignKitBoard: View, Equatable {
     let document: DesignDocument
     let theme: DesignTheme
     /// Nil in a screenshot, where nothing can be picked.
     let model: DesignModel?
+
+    /// Redrawn when the kit or its foundations change, not when a screen does.
+    nonisolated static func == (a: Self, b: Self) -> Bool {
+        MainActor.assumeIsolated {
+            a.model === b.model && a.theme == b.theme && a.document.kit == b.document.kit && a.document.uses == b.document.uses
+                && a.document.typeScale == b.document.typeScale && a.document.scales == b.document.scales
+        }
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 34) {
@@ -281,7 +326,7 @@ struct DesignKitBoard: View {
             HStack(spacing: 7) {
                 DesignComponentMark(size: 10)
                 Text(item.name).font(.vibex(size: 17, weight: .medium)).foregroundStyle(Theme.muted)
-                let uses = document.uses(of: item.name)
+                let uses = model == nil ? document.uses(of: item.name) : document.uses[item.name, default: 0]
                 Text(String(localized: "\(uses) uses")).font(.vibex(size: 13)).foregroundStyle(Theme.faint)
             }
             VStack(alignment: .leading, spacing: 18) {
@@ -303,6 +348,7 @@ struct DesignKitBoard: View {
             }
             DesignNodeView(node: node, theme: theme)
                 .environment(\.designEditing, model.map { DesignEditing(model: $0, screen: id) })
+                .designOutlines(model: model, screen: id)
                 .frame(width: width, alignment: .leading)
         }
     }

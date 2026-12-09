@@ -1,14 +1,24 @@
 import AppKit
+import ImageIO
 import SwiftUI
 
-/// What every element needs to know about the document it's in.
-struct DesignTheme {
-    let document: DesignDocument
+/// What every element needs to know about the document it's in: only the shared look, so one
+/// screen changing doesn't make every other screen's theme different and redraw them all.
+struct DesignTheme: Equatable {
+    let tokens: [String: String]
+    let font: String?
+    let folder: URL
+
+    init(document: DesignDocument) {
+        tokens = document.tokens
+        font = document.font
+        folder = document.folder
+    }
 
     func rgba(_ name: String) -> DesignColor.RGBA? {
         if name.hasPrefix("$") {
             let token = String(name.dropFirst())
-            return (document.tokens[token] ?? DesignColor.defaultTokens[token]).flatMap(DesignColor.parse)
+            return (tokens[token] ?? DesignColor.defaultTokens[token]).flatMap(DesignColor.parse)
         }
         return DesignColor.parse(name)
     }
@@ -23,15 +33,35 @@ struct DesignTheme {
     func font(_ node: DesignNode, defaultSize: Double = 15, defaultWeight: String? = nil) -> Font {
         let size = node.size ?? defaultSize
         let weight = Self.weight(node.weight ?? defaultWeight)
-        switch (node.font ?? document.font)?.lowercased() {
+        switch (node.font ?? font)?.lowercased() {
         case nil, "sans", "system", "sf", "sf pro": return .system(size: size, weight: weight)
         case "rounded": return .system(size: size, weight: weight, design: .rounded)
         case "serif", "new york": return .system(size: size, weight: weight, design: .serif)
         case "mono", "monospace", "code": return .system(size: size, weight: weight, design: .monospaced)
         default:
-            let name = node.font ?? document.font ?? ""
-            return NSFont(name: name, size: size) != nil ? .custom(name, size: size).weight(weight) : .system(size: size, weight: weight)
+            let name = node.font ?? font ?? ""
+            return Self.isInstalled(name) ? .custom(name, size: size).weight(weight) : .system(size: size, weight: weight)
         }
+    }
+
+    /// Looking a font up by name is slow, and every text element of every screen asks.
+    private static var installed: [String: Bool] = [:]
+
+    private static func isInstalled(_ name: String) -> Bool {
+        if let known = installed[name] { return known }
+        let found = NSFont(name: name, size: 12) != nil
+        installed[name] = found
+        return found
+    }
+
+    /// Whether SF Symbols has this name, asked once per name.
+    private static var symbols: [String: Bool] = [:]
+
+    static func isSymbol(_ name: String) -> Bool {
+        if let known = symbols[name] { return known }
+        let found = NSImage(systemSymbolName: name, accessibilityDescription: nil) != nil
+        symbols[name] = found
+        return found
     }
 
     private static func weight(_ name: String?) -> Font.Weight {
@@ -98,13 +128,28 @@ final class DesignImageStore {
             var request = URLRequest(url: url)
             request.timeoutInterval = 10
             guard let (data, _) = try? await URLSession.shared.data(for: request) else { return nil }
-            return NSImage(data: data)
+            return decoded(data)
         }
         let project = folder.deletingLastPathComponent()
         for base in [folder, project] {
-            if let image = NSImage(contentsOf: base.appendingPathComponent(source)) { return image }
+            if let data = try? Data(contentsOf: base.appendingPathComponent(source)), let image = decoded(data) { return image }
         }
         return nil
+    }
+
+    /// Decoded here, off the main thread, and no bigger than a screen can show: an NSImage made
+    /// from a file decodes lazily, on the main thread, the first time a frame draws it.
+    nonisolated static func decoded(_ data: Data, maxPixels: Int = 2400) -> NSImage? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil), let size = NSImage(data: data)?.size, size.width > 0, size.height > 0 else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixels,
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+        // The point size stays the file's, so layout and aspect don't change; only the pixels shrink.
+        return NSImage(cgImage: image, size: size)
     }
 }
 
@@ -327,8 +372,7 @@ struct DesignNodeView: View {
     }
 
     private func symbol(_ name: String, size: Double, color: Color) -> some View {
-        let known = NSImage(systemSymbolName: name, accessibilityDescription: nil) != nil
-        return Image(systemName: known ? name : "questionmark.square.dashed")
+        Image(systemName: DesignTheme.isSymbol(name) ? name : "questionmark.square.dashed")
             .font(.system(size: size, weight: Self.symbolWeight(node.weight)))
             .foregroundStyle(color)
     }
@@ -349,7 +393,7 @@ struct DesignNodeView: View {
         let needsHeight = node.height == nil && node.aspect == nil
         return Color.clear
             .overlay {
-                if let source = node.src, let image = DesignImageStore.shared.image(source, folder: theme.document.folder) {
+                if let source = node.src, let image = DesignImageStore.shared.image(source, folder: theme.folder) {
                     Image(nsImage: image)
                         .resizable()
                         .aspectRatio(contentMode: node.fit?.lowercased() == "fit" || node.fit?.lowercased() == "contain" ? .fit : .fill)

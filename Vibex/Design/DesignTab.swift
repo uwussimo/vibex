@@ -28,6 +28,11 @@ final class DesignModel {
 
     @ObservationIgnored private var watcher: FileWatcher?
     @ObservationIgnored private var fingerprint = ""
+    /// What the last load parsed, so a reload reads only the files that changed.
+    @ObservationIgnored private var loadCache = DesignLoadCache()
+    /// Bumped by every load, so a background one that finishes late doesn't undo a newer one.
+    @ObservationIgnored private var loadGeneration = 0
+    @ObservationIgnored private var backgroundLoad: Task<Void, Never>?
     @ObservationIgnored var undoStack: [DesignUndoStep] = []
     @ObservationIgnored var redoStack: [DesignUndoStep] = []
 
@@ -48,7 +53,9 @@ final class DesignModel {
     init(project: URL, environment: [String: String], resuming session: String?) {
         self.project = project
         folder = DesignDocument.folder(inProject: project)
-        document = DesignDocument.load(folder: folder)
+        let loaded = DesignDocument.load(folder: folder, reusing: DesignLoadCache())
+        document = loaded.document
+        loadCache = loaded.cache
         chat = ClaudeChatModel(folder: project.path, environment: environment, resuming: session, name: "Design")
         chat.extraArguments = Self.claudeArguments
         // Designing is safe to leave running: its files are all this chat is meant to touch.
@@ -87,23 +94,67 @@ final class DesignModel {
 
     func stop() {
         watcher = nil
+        backgroundLoad?.cancel()
         chat.terminate()
     }
 
+    /// Reads the files now, parsing only what changed. Hand edits call this, so they show at once.
     func reload() {
         fingerprint = Self.fingerprint(folder)
-        let new = DesignDocument.load(folder: folder)
-        if new != document { document = new }
+        let loaded = DesignDocument.load(folder: folder, reusing: loadCache)
+        loadGeneration += 1
+        apply(loaded)
+    }
+
+    private func apply(_ loaded: (document: DesignDocument, cache: DesignLoadCache)) {
+        loadCache = loaded.cache
+        if loaded.document != document { document = loaded.document }
         if let selection, root(of: selection) == nil, !document.screens.contains(where: { $0.id == selection }) { select(nil) }
         if let selection, let element, root(of: selection)?.node(at: element) == nil { self.element = nil }
     }
 
-    private func reloadIfChanged() {
-        guard Self.fingerprint(folder) != fingerprint else { return }
-        // Someone else changed the files, so going back to an earlier copy would lose their work.
-        undoStack = []
-        redoStack = []
-        reload()
+    /// The watcher's path: checking and parsing happen off the main thread, so Claude writing a
+    /// screen never costs the canvas a frame. Only the files that changed are parsed again.
+    func reloadIfChanged() {
+        guard backgroundLoad == nil else {
+            pendingCheck = true
+            return
+        }
+        let folder = folder, known = fingerprint, cache = loadCache, generation = loadGeneration
+        backgroundLoad = Task { [weak self] in
+            let current = await Self.fingerprintInBackground(folder)
+            var loaded: (document: DesignDocument, cache: DesignLoadCache)?
+            if current != known { loaded = await DesignDocument.loadInBackground(folder: folder, reusing: cache) }
+            guard let self else { return }
+            backgroundLoad = nil
+            // A hand edit reloaded in the meantime: its result is newer, so check again from there.
+            if generation == loadGeneration, let loaded {
+                fingerprint = current
+                loadGeneration += 1
+                // Someone else changed the files, so going back to an earlier copy would lose their work.
+                undoStack = []
+                redoStack = []
+                apply(loaded)
+            } else if generation != loadGeneration {
+                pendingCheck = true
+            }
+            if pendingCheck {
+                pendingCheck = false
+                reloadIfChanged()
+            }
+        }
+    }
+
+    /// A change arrived while a load was running, so look again once it's done.
+    @ObservationIgnored private var pendingCheck = false
+
+    /// Waits for any background reload, for tests.
+    func settleReloads() async {
+        while let load = backgroundLoad { await load.value }
+    }
+
+    @concurrent nonisolated private static func fingerprintInBackground(_ folder: URL) async -> String {
+        fingerprint(folder)
     }
 
     /// Names, sizes and dates: enough to skip the project's many unrelated changes without reading anything.
@@ -388,6 +439,20 @@ struct DesignTabView: View {
         .background(Theme.background.opacity(model.hasDesign ? 0.85 : 0))
     }
 
+    /// Its own view: the zoom changes with every pinch event, and only this text should redraw.
+    private struct DesignZoomLabel: View {
+        let canvas: DesignCanvasModel
+
+        var body: some View {
+            Text("\(Int((canvas.zoom * 100).rounded()))%")
+                .font(.vibex(size: 11.5, weight: .medium))
+                .monospacedDigit()
+                .foregroundStyle(Theme.muted)
+                .frame(width: 44, height: 28)
+                .contentShape(Rectangle())
+        }
+    }
+
     private func confirmStartOver() {
         let alert = NSAlert()
         alert.messageText = String(localized: "Start over?")
@@ -402,12 +467,7 @@ struct DesignTabView: View {
         HStack(spacing: 0) {
             zoomButton(.minus, help: String(localized: "Zoom Out")) { model.canvas.zoomFromCenter(by: 0.8) }
             Button { model.canvas.fit() } label: {
-                Text("\(Int((model.canvas.zoom * 100).rounded()))%")
-                    .font(.vibex(size: 11.5, weight: .medium))
-                    .monospacedDigit()
-                    .foregroundStyle(Theme.muted)
-                    .frame(width: 44, height: 28)
-                    .contentShape(Rectangle())
+                DesignZoomLabel(canvas: model.canvas)
             }
             .buttonStyle(.plain)
             .help("Fit All Screens")

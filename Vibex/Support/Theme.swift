@@ -52,6 +52,7 @@ enum Theme {
         static let accent = NSColor.vibex(0x17171A, 0xF1F0EC)
         static let text = NSColor.vibex(0x17171A, 0xF1F0EC)
         static let faint = NSColor.vibex(0xA19FA4, 0x6B6A70)
+        static let ink = NSColor.vibex(0x17171A, 0xFFFFFF)
     }
 
     private static func dynamic(_ light: UInt32, _ dark: UInt32) -> Color {
