@@ -13,6 +13,10 @@ packages:
   Yams:
     url: https://github.com/jpsim/Yams
     exactVersion: 6.2.2
+  # Libraries.dev's SwiftUI ports (MIT). Pinned: the repo tracks main and its tags predate the manifest.
+  LibrariesDev:
+    url: https://github.com/Jakubantalik/Libraries.dev
+    revision: a1b5bde2fb00fcecc4143f0f1d516f3bb5e5759a
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -46,6 +50,8 @@ targets:
     dependencies:
       - package: SwiftTerm
       - package: Yams
+      - package: LibrariesDev
+        product: BorderBeamKit
     info:
       path: Vibex/Resources/Info.plist
       properties:

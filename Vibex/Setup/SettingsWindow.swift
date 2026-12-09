@@ -1,4 +1,5 @@
 import AppKit
+import BorderBeamKit
 import ServiceManagement
 import SwiftUI
 
@@ -329,6 +330,8 @@ private struct GetStartedPage: View {
         .padding(18)
         .background(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous).fill(Theme.card))
         .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius, style: .continuous).strokeBorder(Theme.line))
+        // A beam rides the card's edge only while Set Up Everything works, so it means "busy for you".
+        .borderBeam(.md, theme: .auto, active: model.isSettingUpEverything, borderRadius: Double(Theme.cardRadius))
         .animation(.spring(response: 0.35, dampingFraction: 1), value: model.readyCount)
     }
 }
