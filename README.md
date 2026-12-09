@@ -38,7 +38,7 @@ title bar.
 - **Languages**: English, Russian, Uzbek, Spanish and Simplified Chinese. Follows your Mac (English when its language isn't one of these), or pick one in Settings › General.
 
 <p align="center">
-  <img src="docs/og.png" alt="The old way vs. the Vibex way: instead of five apps and a lot of Command-Tab, one window that Claude can see and drive. It runs your app, taps the simulator, shows every diff, tracks usage, installs skills and reads the console. $0, 50 MCP tools, MIT licensed.">
+  <img src="docs/og.png" alt="Vibex: Stop being your agent’s eyes and hands. Claude Code runs the Trails app, taps Eagle Ridge, finds the Pay button past the screen edge, edits PermitView.swift and checks it on an iPhone SE: found, fixed and checked in 7.6 seconds.">
 </p>
 
 ## Install
