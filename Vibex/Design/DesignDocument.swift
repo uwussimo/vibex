@@ -525,6 +525,8 @@ nonisolated struct DesignDocument: Equatable, Sendable {
     var typeScale: [DesignTypeStyle] = []
     /// The UI kit, in name order.
     var kit: [DesignKitItem] = []
+    /// How many times the screens use each kit component.
+    var uses: [String: Int] = [:]
 
     /// A kit alone counts as a design: it comes first, before any screen.
     var isEmpty: Bool { screens.isEmpty && kit.isEmpty && error == nil }
@@ -532,13 +534,61 @@ nonisolated struct DesignDocument: Equatable, Sendable {
     static func folder(inProject project: URL) -> URL { project.appendingPathComponent(folderName, isDirectory: true) }
 
     static func load(folder: URL) -> DesignDocument {
+        load(folder: folder, reusing: DesignLoadCache()).document
+    }
+
+    /// Reads the folder, parsing only the files whose bytes changed since `cache` was made. Screens
+    /// that didn't change come back as the very same values, so comparing them, and the views that
+    /// draw them, stays cheap. A changed design.json re-reads every screen, since they use its kit.
+    static func load(folder: URL, reusing cache: DesignLoadCache) -> (document: DesignDocument, cache: DesignLoadCache) {
+        let manifestURL = folder.appendingPathComponent("design.json")
+        let manifestData = try? Data(contentsOf: manifestURL)
+        var next = DesignLoadCache()
+        next.folder = folder
+        next.manifestData = manifestData
+        var document: DesignDocument
+        var library: DesignLibrary
+        if cache.folder == folder, cache.manifestData == manifestData, let base = cache.base, let cached = cache.library {
+            document = base
+            library = cached
+        } else {
+            (document, library) = manifest(manifestData, folder: folder)
+        }
+        next.base = document
+        next.library = library
+        let reuseScreens = cache.folder == folder && cache.manifestData == manifestData
+        let directory = folder.appendingPathComponent("screens", isDirectory: true)
+        let files = ((try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? [])
+            .filter { $0.pathExtension == "json" }
+            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
+        document.screens = files.map { url in
+            let data = try? Data(contentsOf: url)
+            if reuseScreens, let data, let cached = cache.screens[url.lastPathComponent], cached.data == data {
+                next.screens[url.lastPathComponent] = cached
+                return cached.screen
+            }
+            let screen = screen(at: url, data: data, library: library)
+            if let data { next.screens[url.lastPathComponent] = DesignLoadCache.Entry(data: data, screen: screen) }
+            next.parsed += 1
+            return screen
+        }
+        document.uses = document.kit.isEmpty ? [:] : document.kitUses()
+        return (document, next)
+    }
+
+    /// Off the main thread: what a file watcher calls, so a big design never holds up a frame.
+    @concurrent static func loadInBackground(folder: URL, reusing cache: DesignLoadCache) async -> (document: DesignDocument, cache: DesignLoadCache) {
+        load(folder: folder, reusing: cache)
+    }
+
+    /// design.json: everything but the screens, and the styles and components they're built from.
+    private static func manifest(_ data: Data?, folder: URL) -> (DesignDocument, DesignLibrary) {
         var document = DesignDocument(folder: folder)
         var styles: [String: [String: Any]] = [:]
         var components: [String: [String: Any]] = [:]
-        let manifest = folder.appendingPathComponent("design.json")
-        if FileManager.default.fileExists(atPath: manifest.path) {
+        if let data {
             do {
-                let object = try jsonObject(at: manifest)
+                let object = try jsonObject(data)
                 document.name = object["name"] as? String
                 document.font = object["font"] as? String
                 let tokens = (object["tokens"] as? [String: Any]) ?? [:]
@@ -560,12 +610,7 @@ nonisolated struct DesignDocument: Equatable, Sendable {
                 document.error = "design.json: \(error.localizedDescription)"
             }
         }
-        let directory = folder.appendingPathComponent("screens", isDirectory: true)
-        let files = ((try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil)) ?? [])
-            .filter { $0.pathExtension == "json" }
-            .sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }
         let scales = document.scales
-        document.screens = files.map { screen(at: $0, styles: styles, components: components, scales: scales) }
         document.kit = components.keys.sorted().map { name in
             let definition = components[name] ?? [:]
             let names = ((definition["variants"] as? [String: Any]) ?? [:]).keys.sorted()
@@ -580,14 +625,16 @@ nonisolated struct DesignDocument: Equatable, Sendable {
                 width: (preview["width"] as? Double) ?? (preview["width"] as? Int).map(Double.init) ?? fallback
             )
         }
-        return document
+        return (document, DesignLibrary(styles: styles, components: components, scales: scales))
     }
 
-    private static func screen(at url: URL, styles: [String: [String: Any]], components: [String: [String: Any]], scales: DesignScales) -> DesignScreen {
+    private static func screen(at url: URL, data: Data?, library: DesignLibrary) -> DesignScreen {
         let id = url.lastPathComponent
         let fallback = Self.title(fromFile: url)
+        let (styles, components, scales) = (library.styles, library.components, library.scales)
         do {
-            let object = try jsonObject(at: url)
+            guard let data else { throw CocoaError(.fileReadUnknown) }
+            let object = try jsonObject(data)
             let root = (object["root"] as? [String: Any]) ?? (object["body"] as? [String: Any])
             return DesignScreen(
                 id: id,
@@ -605,8 +652,7 @@ nonisolated struct DesignDocument: Equatable, Sendable {
         }
     }
 
-    private static func jsonObject(at url: URL) throws -> [String: Any] {
-        let data = try Data(contentsOf: url)
+    private static func jsonObject(_ data: Data) throws -> [String: Any] {
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw DesignError("The file isn't a JSON object.")
         }
@@ -626,6 +672,15 @@ nonisolated struct DesignDocument: Equatable, Sendable {
             screen.root?.walk { if $0.component == component { count += 1 } }
         }
         return count
+    }
+
+    /// Uses of every kit component, in one walk over the screens.
+    func kitUses() -> [String: Int] {
+        var counts: [String: Int] = [:]
+        for screen in screens {
+            screen.root?.walk { if let component = $0.component { counts[component, default: 0] += 1 } }
+        }
+        return counts
     }
 
     /// What's wrong that Claude can fix: unreadable files, tokens that don't exist, icons SF Symbols doesn't have.
@@ -654,6 +709,32 @@ nonisolated struct DesignDocument: Equatable, Sendable {
         if color.hasPrefix("$") { return tokens[String(color.dropFirst())] == nil && DesignColor.defaultTokens[String(color.dropFirst())] == nil }
         return DesignColor.parse(color) == nil
     }
+}
+
+/// design.json's styles and components, as the screens are built from them.
+/// Unchecked because `Any` can't say it: these are parsed JSON values, made once and never changed.
+nonisolated struct DesignLibrary: @unchecked Sendable {
+    let styles: [String: [String: Any]]
+    let components: [String: [String: Any]]
+    let scales: DesignScales
+}
+
+/// What the last load read, so the next one parses only the files that changed.
+nonisolated struct DesignLoadCache: Sendable {
+    struct Entry: Sendable {
+        var data: Data
+        var screen: DesignScreen
+    }
+
+    var folder: URL?
+    var manifestData: Data?
+    /// The document as design.json alone makes it, before the screens.
+    var base: DesignDocument?
+    var library: DesignLibrary?
+    /// By file name.
+    var screens: [String: Entry] = [:]
+    /// How many files this load parsed, for tests and benchmarks.
+    var parsed = 0
 }
 
 nonisolated struct DesignError: Error, LocalizedError {

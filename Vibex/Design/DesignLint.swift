@@ -353,10 +353,10 @@ enum DesignLayoutLint {
         let theme = DesignTheme(document: document)
         return document.screens
             .filter { $0.error == nil && $0.root != nil && (name == nil || $0.id == name || $0.name.lowercased() == name?.lowercased()) }
-            .flatMap { screen in problems(of: screen, theme: theme).map { "\(screen.id): \($0)" } }
+            .flatMap { screen in problems(of: screen, theme: theme, document: document).map { "\(screen.id): \($0)" } }
     }
 
-    static func problems(of screen: DesignScreen, theme: DesignTheme) -> [String] {
+    static func problems(of screen: DesignScreen, theme: DesignTheme, document: DesignDocument) -> [String] {
         guard let root = screen.root else { return [] }
         let probe = DesignLayoutProbe()
         let view = DesignScreenView(screen: screen, theme: theme)
@@ -366,7 +366,7 @@ enum DesignLayoutLint {
             .fixedSize()
         ImageRenderer(content: view).render { _, _ in }
         guard let outer = probe.frames[[-1]], !probe.frames.isEmpty else { return [] }
-        return Measured(screen: screen, root: root, frames: probe.frames, outer: outer, document: theme.document).problems()
+        return Measured(screen: screen, root: root, frames: probe.frames, outer: outer, document: document).problems()
     }
 }
 
