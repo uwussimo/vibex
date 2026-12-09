@@ -8,6 +8,35 @@ nonisolated enum HIDKeyboard {
     }
 
     static let leftShift: UInt32 = 0xE1
+    static let leftCommand: UInt32 = 0xE3
+
+    /// A Mac modifier key: its key code, the HID usage it becomes, and its bit in the device-dependent
+    /// part of `NSEvent.modifierFlags` (NX_DEVICE…KEYMASK), which tells left from right.
+    struct Modifier: Equatable, Sendable {
+        let keyCode: UInt16
+        let usage: UInt32
+        let deviceBit: UInt
+    }
+
+    /// Command is left out: ⌘ shortcuts belong to the Mac (⌘V pastes, though).
+    static let modifiers: [Modifier] = [
+        Modifier(keyCode: 56, usage: 0xE1, deviceBit: 0x02),   // left shift
+        Modifier(keyCode: 60, usage: 0xE5, deviceBit: 0x04),   // right shift
+        Modifier(keyCode: 59, usage: 0xE0, deviceBit: 0x01),   // left control
+        Modifier(keyCode: 62, usage: 0xE4, deviceBit: 0x2000), // right control
+        Modifier(keyCode: 58, usage: 0xE2, deviceBit: 0x20),   // left option
+        Modifier(keyCode: 61, usage: 0xE6, deviceBit: 0x40),   // right option
+    ]
+
+    static let capsLockKeyCode: UInt16 = 57
+    static let capsLock: UInt32 = 0x39
+
+    /// Whether the modifier behind a flagsChanged event went down (true) or up (false); nil for keys
+    /// that aren't forwarded.
+    static func modifierChange(keyCode: UInt16, flags: UInt) -> (Modifier, Bool)? {
+        guard let modifier = modifiers.first(where: { $0.keyCode == keyCode }) else { return nil }
+        return (modifier, flags & modifier.deviceBit != 0)
+    }
 
     static let named: [String: UInt32] = [
         "return": 0x28, "enter": 0x28, "escape": 0x29, "esc": 0x29, "backspace": 0x2A, "delete": 0x2A,

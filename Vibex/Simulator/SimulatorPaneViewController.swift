@@ -122,7 +122,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     }
 
     func focus() {
-        view.window?.makeFirstResponder(displayView)
+        displayView.captureKeyboard()
     }
 
     func prepareForTermination() {
@@ -177,6 +177,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
             self.input = input
             attachedDevice = device
             displayView.input = input
+            displayView.deviceName = device.name
             displayView.screenSize = device.screenSize
             displayView.setSurface(framebuffer.surface)
             framebuffer.onSurfaceChange = { [weak self] surface in self?.displayView.setSurface(surface) }
@@ -231,7 +232,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     private func reportPreferredWidth() {
         let height = displayView.bounds.height - 16
         let width = displayState == .live
-            ? SimulatorDisplayGeometry.preferredWidth(screen: displayView.screenSize, height: height, gutter: Self.gutter, minimum: 280)
+            ? SimulatorDisplayGeometry.preferredWidth(screen: displayView.screenSize, height: height, gutter: Self.gutter, minimum: 280, bezel: displayView.bezel)
             : 0 // no preference until a device is showing
         guard abs(width - lastPreferredWidth) > 1 else { return }
         lastPreferredWidth = width

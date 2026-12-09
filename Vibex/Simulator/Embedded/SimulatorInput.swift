@@ -10,13 +10,47 @@ final class SimulatorInput {
         case lock = 1
     }
 
+    enum Phase {
+        case began, moved, ended
+
+        /// The AppKit mouse event type SimulatorKit's builder expects: down, dragged, up. A two-finger
+        /// gesture only registers when its moves are sent as drags.
+        var eventType: UInt {
+            switch self {
+            case .began: 1
+            case .moved: 6
+            case .ended: 2
+            }
+        }
+    }
+
+    let udid: String
     private let bridge: CoreSimulatorBridge
     private let client: SimHIDClientProxy
     private let queue = DispatchQueue(label: "com.yusuf.vibex.hid", qos: .userInteractive)
 
     init(bridge: CoreSimulatorBridge, device: CoreSimulatorBridge.Device) throws {
         self.bridge = bridge
+        udid = device.udid
         client = try bridge.makeHIDClient(for: device)
+    }
+
+    /// One or two fingers, at 0…1 ratios of the screen. Sent as SimulatorKit's builder lays the message
+    /// out, so it stays right whatever record size the installed Xcode uses.
+    func fingers(_ first: CGPoint, _ second: CGPoint? = nil, phase: Phase) {
+        var a = Self.clamped(first)
+        let message: UnsafeMutableRawPointer
+        if let second {
+            var b = Self.clamped(second)
+            message = bridge.mouseMessage(&a, &b, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0)
+        } else {
+            message = bridge.mouseMessage(&a, nil, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0)
+        }
+        send(message)
+    }
+
+    private static func clamped(_ point: CGPoint) -> CGPoint {
+        CGPoint(x: min(max(point.x, 0), 1), y: min(max(point.y, 0), 1))
     }
 
     /// `ratio` is 0…1 from the top-left of the screen. A move is a `down` at the new position.
@@ -30,9 +64,41 @@ final class SimulatorInput {
         send(message)
     }
 
+    /// A Mac key press or release. SimulatorKit maps it by key code, so it doesn't matter which
+    /// keyboard layout the Mac uses. Modifiers don't go through here: see `usage(_:down:)`.
     func key(_ event: NSEvent) {
         guard let message = bridge.keyboardMessage(event) else { return }
         send(message)
+    }
+
+    /// Releases a key that went down, for when the keyboard moves elsewhere while it's held.
+    func keyUp(code: UInt16) {
+        guard let event = NSEvent.keyEvent(with: .keyUp, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                                           windowNumber: 0, context: nil, characters: "", charactersIgnoringModifiers: "", isARepeat: false, keyCode: code)
+        else { return }
+        key(event)
+    }
+
+    /// A raw HID keyboard usage down or up: Shift, Control, Option, Caps Lock, Command. SimulatorKit's
+    /// NSEvent builder ignores modifier changes, so they're sent like this.
+    func usage(_ usage: UInt32, down: Bool) {
+        send(bridge.keyboardArbitrary(Int32(bitPattern: usage), down ? 1 : 2))
+    }
+
+    /// Puts `text` on the device's pasteboard and presses ⌘V there, so any text pastes, in any script.
+    func paste(_ text: String) async {
+        do {
+            try await Simctl().pbcopy(text, udid: udid)
+        } catch {
+            Log.simulator.error("pbcopy failed: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+        usage(HIDKeyboard.leftCommand, down: true)
+        try? await Task.sleep(for: .milliseconds(20))
+        usage(0x19, down: true) // v
+        try? await Task.sleep(for: .milliseconds(20))
+        usage(0x19, down: false)
+        usage(HIDKeyboard.leftCommand, down: false)
     }
 
     /// One HID usage down or up, with an optional shift.

@@ -163,6 +163,22 @@ nonisolated struct Simctl: Sendable {
         return name
     }
 
+    /// Puts text on a booted device's pasteboard.
+    @concurrent
+    func pbcopy(_ text: String, udid: String) async throws {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+        process.arguments = ["simctl", "pbcopy", udid]
+        let input = Pipe()
+        process.standardInput = input
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+        try process.run()
+        input.fileHandleForWriting.write(Data(text.utf8))
+        try input.fileHandleForWriting.close()
+        process.waitUntilExit()
+    }
+
     private func run(_ executable: String, _ arguments: [String]) throws -> Data {
         try Shell.run(executable, arguments)
     }
