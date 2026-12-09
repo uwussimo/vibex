@@ -57,10 +57,25 @@ nonisolated struct ProjectState: Codable, Equatable, Sendable {
     var browserClosed: Bool?
     /// The simulators in the Devices tab, by UDID.
     var matrixDevices: [String]?
+    /// Widths the user dragged panes to, by `PaneSizing.memoryKey` ("terminal", "editor",
+    /// "simulator.1206x2622"…). A pane without one opens at its ideal width.
+    var paneWidths: [String: Double]?
+    /// The editor area on the left and the terminal on the right.
+    var panesSwapped: Bool?
 
     var layout: LayoutMode {
         get { LayoutMode(rawValue: layoutMode) ?? .balanced }
         set { layoutMode = newValue.rawValue }
+    }
+
+    /// Remembered pane widths, seeded from the two columns' widths older versions saved.
+    var rememberedPaneWidths: [String: CGFloat] {
+        get {
+            if let paneWidths { return paneWidths.mapValues { CGFloat($0) } }
+            guard let columnWidths, columnWidths.total > 0 else { return [:] }
+            return ["terminal": columnWidths.terminal, "editor": columnWidths.editor]
+        }
+        set { paneWidths = newValue.mapValues { Double($0) } }
     }
 
     /// Saved as [terminal, editor]; versions before 1.2 saved [terminal, simulator, browser].

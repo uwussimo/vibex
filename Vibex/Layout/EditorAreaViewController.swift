@@ -71,11 +71,11 @@ final class EditorAreaViewController: NSViewController {
 
     /// The simulator tab exists from the moment a device is running (or the user asks for it).
     private(set) var isSimulatorOpen = false
-    /// What Build mode should size the area to: the simulator's natural width while it is showing.
-    var onPreferredWidthChange: (CGFloat) -> Void = { _ in }
+    /// The area's sizing changed: another tab in front, or the tab's own (a device's natural width).
+    var onSizingChange: () -> Void = {}
     /// Tabs opened or closed; the workspace collapses the column when none are left.
     var onTabsChange: () -> Void = {}
-    private var simulatorPreferredWidth: CGFloat = 0
+    private var reportedSizing: PaneSizing?
     private var lastNonDiffTab: EditorTabsModel.Tab?
     /// Created when opened and removed when closed, so their views stop updating with the tab.
     private var agentsHost: NSView?
@@ -161,10 +161,7 @@ final class EditorAreaViewController: NSViewController {
         browserPane.onTabsChange = { [weak self] in self?.rebuildItems() }
         browserPane.onSelect = { [weak self] id in self?.select(.browser(id)) }
         simulatorPane.openCompare = { [weak self] in self?.openCompare() }
-        simulatorPane.onPreferredWidthChange = { [weak self] width in
-            self?.simulatorPreferredWidth = width
-            self?.reportPreferredWidth()
-        }
+        simulatorPane.onSizingChange = { [weak self] in self?.reportSizing() }
         // Build the browser (and restore its tabs) before choosing what to show.
         _ = browserPane.view
         simulatorPane.start()
@@ -220,7 +217,7 @@ final class EditorAreaViewController: NSViewController {
         for (id, host) in fileHosts { host.isHidden = tab != .file(id) }
         if case let .file(id) = tab { onFileShown(fileDocuments[id]?.file) } else { onFileShown(nil) }
         session.update { $0.editorTab = tab.kind }
-        reportPreferredWidth()
+        reportSizing()
     }
 
     /// Gives keyboard focus to the selected tab's content.
@@ -236,7 +233,7 @@ final class EditorAreaViewController: NSViewController {
         tabs.selected = nil
         for view in [browserPane.view, simulatorPane.view, diffHost, agentsHost, skillsHost, compareHost, devicesController?.view, mcpHost, designHost, qaHost] + fileHosts.values.map(Optional.some) { view?.isHidden = true }
         simulatorPane.setVisible(false)
-        reportPreferredWidth()
+        reportSizing()
     }
 
     private func isBrowser(_ tab: EditorTabsModel.Tab?) -> Bool {
@@ -510,14 +507,50 @@ final class EditorAreaViewController: NSViewController {
         }
     }
 
-    private func reportPreferredWidth() {
-        onPreferredWidthChange(tabs.selected == .simulator ? simulatorPreferredWidth : 0)
+    /// Tells the workspace when the sizing it would read now differs from the last it was told.
+    private func reportSizing() {
+        let sizing = sizing
+        guard sizing != reportedSizing else { return }
+        reportedSizing = sizing
+        onSizingChange()
+    }
+
+    /// The tab in front's own sizing, when it has one.
+    private var selectedSizedContent: (any SizedPane)? {
+        switch tabs.selected {
+        case .simulator: simulatorPane
+        default: nil
+        }
     }
 
     func prepareForTermination() {
         devicesController?.prepareForTermination()
         browserPane.prepareForTermination()
         simulatorPane.prepareForTermination()
+    }
+}
+
+/// The area is as wide as the tab in front wants (the simulator: its device's width) and otherwise
+/// any width the user likes, giving way after the terminal when the window resizes.
+extension EditorAreaViewController: SizedPane {
+    static let minimumWidth: CGFloat = 360
+    /// Build mode's width when the tab in front has no ideal width: a mini player.
+    static let compactWidth: CGFloat = 400
+
+    var sizing: PaneSizing {
+        guard let content = selectedSizedContent?.sizing else {
+            return PaneSizing(id: "editor", minimum: Self.minimumWidth, compact: Self.compactWidth, elasticity: .flexible)
+        }
+        // The tab strip and toolbars need the area's own minimum whatever the content is.
+        return PaneSizing(
+            id: content.id,
+            minimum: max(Self.minimumWidth, content.minimum),
+            ideal: content.ideal,
+            maximum: content.maximum,
+            compact: content.compact ?? Self.compactWidth,
+            elasticity: content.elasticity,
+            content: content.content
+        )
     }
 }
 

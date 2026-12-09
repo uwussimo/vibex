@@ -38,4 +38,12 @@ When Claude starts a dev server or a watcher, it uses `terminal_run`, which open
 | `⌥⌘W` | **Watch**: wide editor area on the browser |
 | `⇧⌘0` | **Balanced**: back to your own divider |
 
-Claude can switch them with `vibex_layout`.
+The simulator opens exactly as wide as its device, and keeps that width when the window resizes; the terminal takes the slack. Drag a divider and Vibex remembers the width for that project (per device for the simulator); dragging near a pane's natural width snaps onto it. Double-click a divider to put the panes back to their natural widths.
+
+| Shortcut | Panes |
+| --- | --- |
+| `⇧⌘↩` | Maximize the focused pane, again to restore |
+| `⌃⌘←` `⌃⌘→` | Move the divider (stops at the simulator's natural width) |
+| `⌥⌘0` | Reset pane sizes |
+
+**View › Swap Panes** puts the editor area on the left. Claude can switch layouts, maximize, reset or swap with `vibex_layout`.

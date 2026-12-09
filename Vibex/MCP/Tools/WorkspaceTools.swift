@@ -20,13 +20,30 @@ enum WorkspaceTools {
             },
             Tool(
                 name: "vibex_layout",
-                description: "Switch the window layout (terminal on the left, a tabbed editor area with browser tabs, the simulator and diffs on the right). build: wide terminal, the editor only as wide as the simulator (or a mini player) needs. watch: wide editor area showing the browser. balanced: the user's own divider position.",
-                inputSchema: Schema.object(["mode": Schema.string("Layout mode", enum: ["build", "watch", "balanced"])], required: ["mode"])
+                description: "Change the window layout: a terminal pane and a tabbed editor area (browser tabs, the simulator, diffs). mode — build: wide terminal, the editor only as wide as the simulator's device (or a mini player); watch: wide editor area showing the browser; balanced: the widths the user dragged to, or each pane's natural width. action — maximize: show only `pane`; restore: bring the other pane back; reset: forget dragged widths (the simulator fits its device exactly); swap: put the panes on the other sides. With neither, reports the panes and their widths.",
+                inputSchema: Schema.object([
+                    "mode": Schema.string("Layout mode", enum: ["build", "watch", "balanced"]),
+                    "action": Schema.string("Pane action", enum: ["maximize", "restore", "reset", "swap"]),
+                    "pane": Schema.string("For maximize: which pane (default editor)", enum: ["terminal", "editor"]),
+                ])
             ) { args in
-                let raw = try args.requireString("mode")
-                guard let mode = LayoutMode(rawValue: raw) else { throw ToolError("unknown mode \(raw)") }
-                try window().workspace.apply(mode: mode, animated: true, revealing: true)
-                return .text("Layout: \(raw).")
+                let workspace = try window().workspace
+                if let raw = args.string("mode") {
+                    guard let mode = LayoutMode(rawValue: raw) else { throw ToolError("unknown mode \(raw)") }
+                    workspace.apply(mode: mode, animated: true, revealing: true)
+                }
+                switch args.string("action") {
+                case nil: break
+                case "maximize":
+                    guard workspace.maximize(pane: args.string("pane") ?? "editor") else { throw ToolError("that pane isn't showing, or it's the only one") }
+                case "restore": workspace.restorePanes()
+                case "reset": workspace.resetPaneSizes(nil)
+                case "swap": workspace.swapPanes(nil)
+                case let other?: throw ToolError("unknown action \(other)")
+                }
+                // Let the dividers start moving so the report shows where they are headed.
+                try? await Task.sleep(for: .milliseconds(400))
+                return .text(workspace.layoutSummary)
             },
             Tool(
                 name: "vibex_focus",
