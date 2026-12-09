@@ -355,7 +355,8 @@ nonisolated enum ChildProcess {
         var error: String
     }
 
-    static func run(executable: String, arguments: [String], directory: URL, environment: [String: String], timeout: Duration) async throws -> Result {
+    /// `input`, when given, is the child's standard input (from a file, so a large one can't block).
+    static func run(executable: String, arguments: [String], directory: URL, environment: [String: String], timeout: Duration, input: Data? = nil) async throws -> Result {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("vibex-mcp-\(UUID().uuidString)", isDirectory: true)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
@@ -377,7 +378,13 @@ nonisolated enum ChildProcess {
         process.environment = environment
         process.standardOutput = outputHandle
         process.standardError = errorHandle
-        process.standardInput = FileHandle.nullDevice
+        if let input {
+            let inputURL = scratch.appendingPathComponent("in")
+            try input.write(to: inputURL)
+            process.standardInput = try FileHandle(forReadingFrom: inputURL)
+        } else {
+            process.standardInput = FileHandle.nullDevice
+        }
         let handle = ProcessHandle(process)
 
         let watchdog = Task {

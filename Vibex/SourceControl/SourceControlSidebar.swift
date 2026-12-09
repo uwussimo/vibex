@@ -9,6 +9,7 @@ struct SourceControlSidebar: View {
     let window: () -> NSWindow?
 
     @State private var collapsed: Set<GitChange.Area> = []
+    @State private var isPickingBranch = false
     @FocusState private var messageFocused: Bool
 
     var body: some View {
@@ -109,13 +110,36 @@ struct SourceControlSidebar: View {
     private var commitBox: some View {
         VStack(alignment: .leading, spacing: 8) {
             branchRow
-            TextField(commitPlaceholder, text: $model.commitMessage, axis: .vertical)
+            if let operation = model.status.operation {
+                OperationBanner(
+                    operation: operation,
+                    hasConflicts: !model.status.conflicted.isEmpty,
+                    isBusy: model.busy != nil,
+                    proceed: model.continueOperation,
+                    abort: model.abortOperation
+                )
+                .transition(.opacity)
+            }
+            TextField(model.isWritingMessage ? String(localized: "Writing a message…") : commitPlaceholder, text: $model.commitMessage, axis: .vertical)
                 .textFieldStyle(.plain)
                 .font(.vibex(size: 12.5))
                 .lineLimit(1...6)
                 .focused($messageFocused)
-                .padding(.horizontal, 9)
+                .disabled(model.isWritingMessage)
+                .opacity(model.isWritingMessage ? 0.55 : 1)
+                .padding(.leading, 9)
+                .padding(.trailing, 30)
                 .padding(.vertical, 7)
+                .overlay(alignment: .topTrailing) {
+                    WriteMessageButton(
+                        isWriting: model.isWritingMessage,
+                        isEnabled: model.canWriteMessage,
+                        stagedOnly: !model.status.staged.isEmpty,
+                        action: model.writeMessage
+                    )
+                    .padding(.top, 3)
+                    .padding(.trailing, 3)
+                }
                 .background(
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
                         .fill(Color.primary.opacity(0.06))
@@ -129,6 +153,33 @@ struct SourceControlSidebar: View {
                     model.commit()
                     return .handled
                 }
+                .onKeyPress(.escape) {
+                    guard model.isWritingMessage else { return .ignored }
+                    model.cancelMessage()
+                    return .handled
+                }
+            if let error = model.messageError {
+                HStack(alignment: .top, spacing: 6) {
+                    IconView(.alert, size: 12)
+                        .foregroundStyle(Theme.red)
+                        .padding(.top, 1)
+                    Text(error)
+                        .font(.vibex(size: 11.5))
+                        .foregroundStyle(Theme.text)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .textSelection(.enabled)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Button { model.messageError = nil } label: {
+                        IconView(.close, size: 9.5)
+                            .foregroundStyle(.secondary)
+                            .frame(width: 16, height: 16)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressFeedbackButtonStyle())
+                    .help("Dismiss")
+                }
+                .transition(.opacity)
+            }
             Button(action: model.commit) {
                 HStack(spacing: 6) {
                     if model.busy == String(localized: "Committing…") {
@@ -166,12 +217,43 @@ struct SourceControlSidebar: View {
 
     private var branchRow: some View {
         HStack(spacing: 6) {
-            IconView(.branch, size: 12.5)
-                .foregroundStyle(.secondary)
-            Text(model.branchLabel)
-                .font(.vibex(size: 12.5, weight: .medium))
-                .lineLimit(1)
-                .truncationMode(.middle)
+            Button {
+                isPickingBranch.toggle()
+            } label: {
+                HStack(spacing: 8) {
+                    IconView(model.status.branch == nil ? .commit : .branch, size: 14)
+                        .foregroundStyle(model.status.branch == nil ? Theme.orange : Theme.text)
+                    VStack(alignment: .leading, spacing: 1) {
+                        HStack(spacing: 4) {
+                            Text(model.headTitle)
+                                .font(.vibex(size: 13, weight: .semibold))
+                                .foregroundStyle(Theme.text)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                            IconView(.chevronDown, size: 9)
+                                .foregroundStyle(Theme.muted)
+                        }
+                        Text(model.headDetail)
+                            .font(.vibex(size: 11))
+                            .foregroundStyle(model.status.branch == nil ? Theme.orange : Theme.muted)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                }
+                .padding(.vertical, 3)
+                .padding(.horizontal, 5)
+                .background(
+                    RoundedRectangle(cornerRadius: Theme.controlRadius, style: .continuous)
+                        .fill(isPickingBranch ? Theme.wash(0.1) : .clear)
+                )
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressFeedbackButtonStyle())
+            .padding(.leading, -5)
+            .help(String(localized: "Switch or create a branch"))
+            .popover(isPresented: $isPickingBranch, arrowEdge: .bottom) {
+                BranchPicker(model: model) { isPickingBranch = false }
+            }
             Spacer(minLength: 4)
             if model.status.behind > 0 {
                 SyncChip(icon: .arrowDown, count: model.status.behind, help: String(localized: "Pull \(model.status.behind) from \(model.status.upstream ?? String(localized: "upstream"))")) { model.pull() }
@@ -627,6 +709,92 @@ private struct ProblemRow: View {
         .padding(.leading, 10)
         .padding(.vertical, 2)
         .background(RoundedRectangle(cornerRadius: 4, style: .continuous).fill(Color(nsColor: .systemRed).opacity(0.1)))
+    }
+}
+
+/// The sparkle in the message field: asks Claude for a message, and stops it while it writes.
+private struct WriteMessageButton: View {
+    let isWriting: Bool
+    let isEnabled: Bool
+    let stagedOnly: Bool
+    let action: () -> Void
+    @State private var isHovering = false
+
+    var body: some View {
+        Button(action: action) {
+            ZStack {
+                if isWriting {
+                    ProgressView().controlSize(.mini)
+                        .transition(.opacity)
+                } else {
+                    IconView(.sparkles, size: 13)
+                        .transition(.opacity)
+                }
+            }
+            .frame(width: 24, height: 24)
+            .background(
+                RoundedRectangle(cornerRadius: Theme.chipRadius, style: .continuous)
+                    .fill(Theme.wash(isHovering && (isEnabled || isWriting) ? 0.1 : 0))
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressFeedbackButtonStyle())
+        .foregroundStyle(isEnabled || isWriting ? Theme.text : Theme.faint)
+        .disabled(!isEnabled && !isWriting)
+        .keyboardShortcut("g", modifiers: [.command, .option])
+        .help(help)
+        .onHover { isHovering = $0 }
+        .animation(.easeOut(duration: 0.15), value: isWriting)
+    }
+
+    private var help: String {
+        if isWriting { return String(localized: "Stop writing (Esc)") }
+        if !isEnabled { return String(localized: "Nothing to describe yet") }
+        return stagedOnly
+            ? String(localized: "Write a message for the staged changes with Claude (⌥⌘G)")
+            : String(localized: "Write a message for all changes with Claude (⌥⌘G)")
+    }
+}
+
+/// A rebase, merge or cherry-pick left half done, with the two ways out.
+private struct OperationBanner: View {
+    let operation: GitOperation
+    let hasConflicts: Bool
+    let isBusy: Bool
+    let proceed: () -> Void
+    let abort: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 6) {
+                IconView(.merge, size: 13)
+                    .foregroundStyle(Theme.orange)
+                Text(operation.title)
+                    .font(.vibex(size: 12, weight: .semibold))
+                    .foregroundStyle(Theme.text)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+            Text(hasConflicts ? String(localized: "Resolve the conflicts below and stage them, then continue.") : String(localized: "Ready to continue."))
+                .font(.vibex(size: 11.5))
+                .foregroundStyle(Theme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 6) {
+                Button(action: proceed) { Text("Continue").font(.vibex(size: 12, weight: .medium)) }
+                    .buttonStyle(.primary)
+                    .controlSize(.small)
+                    .disabled(hasConflicts || isBusy)
+                    .help(Text(verbatim: "git \(operation.verb) --continue"))
+                Button(action: abort) { Text("Abort").font(.vibex(size: 12, weight: .medium)) }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .disabled(isBusy)
+                    .help(Text(verbatim: "git \(operation.verb) --abort"))
+            }
+        }
+        .padding(10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Theme.controlRadius, style: .continuous).fill(Theme.orange.opacity(0.12)))
     }
 }
 
