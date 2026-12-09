@@ -4,11 +4,24 @@ description: A live iPhone or iPad inside your window that Claude can see and to
 group: Workspace
 order: 11
 ---
-The simulator is the real iOS Simulator, drawn inside Vibex from the device's own framebuffer. There is no Simulator.app window to lose behind others. Click to touch, drag to swipe, type on your keyboard, and use the header for Home, Lock, screenshots and the device picker.
+The simulator is the real iOS Simulator, drawn inside Vibex from the device's own framebuffer, in an iPhone frame. There is no Simulator.app window to lose behind others. Use the header for Home, Lock, screenshots and the device picker.
+
+## Touch, trackpad and keyboard
+
+| Do this on the Mac | The device gets |
+| --- | --- |
+| Click, drag | A tap, a swipe |
+| Two-finger scroll | A finger dragging the content; lift and it flings |
+| Pinch, rotate | Two fingers pinching or turning, around the pointer |
+| Two-finger double-tap | A double-tap (zooms in Safari, Maps, Photos) |
+| ⌥-drag | A pinch around the screen's center, with a mouse |
+| Click the side button | Lock |
+
+Click the device and it has your keyboard, with a ring around it, until you click somewhere else. Every key goes to it, Shift, Option, Control and Caps Lock included, whatever your Mac's keyboard layout. `⌘V` pastes your Mac's clipboard into the app, any language and emoji too; other `⌘` shortcuts stay with Vibex.
 
 | Shortcut | Action |
 | --- | --- |
-| `⌘2` | Focus the simulator |
+| `⌘2` | Focus the simulator (and give it the keyboard) |
 | `⇧⌘H` / `⇧⌘L` | Home / Lock |
 | `⇧⌘S` | Copy a screenshot |
 

@@ -17,7 +17,7 @@ the right. Closing a column's last tab closes the column; its activity bar butto
 title bar.
 
 - **Terminal**: real PTY terminals with tabs (SwiftTerm, Metal renderer), running your own login shell. Run Claude Code here.
-- **Simulator**: the iOS Simulator rendered inside Vibex from CoreSimulator's framebuffer, with touch, keyboard and buttons. No Simulator.app window. Its editor tab appears when a device boots (from the header, Run or MCP) or from the activity bar.
+- **Simulator**: the iOS Simulator rendered inside Vibex from CoreSimulator's framebuffer, in an iPhone frame. Click and drag to touch, scroll and pinch on the trackpad, type on the Mac's keyboard (⌘V pastes the clipboard). No Simulator.app window. Its editor tab appears when a device boots (from the header, Run or MCP) or from the activity bar.
 - **Browser**: WebKit tabs in the editor area. Netflix plays here; your localhost previews open in their own tabs.
 - **Explorer** (⇧⌘E): the project's files as a tree, like VS Code's, kept current as Claude adds and deletes files, with git-ignored ones dimmed. A click opens a file in a preview tab (the next click replaces it), a double click keeps it open. Code shows with line numbers, syntax highlighting and ⌘F, Markdown reads as a formatted page (with a Source view), images preview, and an open file reloads when it changes on disk.
 - **Source Control**: changed files in the sidebar (⌃⇧G); a file's diff opens as an editor tab, side by side or inline, with syntax highlighting.
