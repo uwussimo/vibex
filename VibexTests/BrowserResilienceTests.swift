@@ -45,6 +45,13 @@ private final class DevServer {
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+    # Ends with the test host, even when it's quit mid-run and never gets to stop this.
+    import os, threading, time
+    parent = os.getppid()
+    def watch():
+        while os.getppid() == parent: time.sleep(1)
+        os._exit(0)
+    threading.Thread(target=watch, daemon=True).start()
     http.server.HTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
     """#
 
