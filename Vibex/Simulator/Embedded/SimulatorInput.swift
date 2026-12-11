@@ -63,7 +63,7 @@ final class SimulatorInput {
     /// One or two fingers, at 0…1 ratios of the screen. Sent as SimulatorKit's builder lays the message
     /// out, so it stays right whatever record size the installed Xcode uses.
     func fingers(_ first: CGPoint, _ second: CGPoint? = nil, phase: Phase) {
-        var a = Self.clamped(first)
+        let a = Self.clamped(first)
         if let dtuhid {
             // dtuhidd takes one contact. Rather than turn a pinch into a stray drag, it's skipped.
             guard second == nil else {
@@ -87,12 +87,21 @@ final class SimulatorInput {
             }
             return
         }
-        if let second {
-            var b = Self.clamped(second)
-            send(bridge.mouseMessage(&a, &b, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0))
-        } else {
-            send(bridge.mouseMessage(&a, nil, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0))
+        send(Self.fingerMessage(bridge: bridge, a, second.map(Self.clamped), phase: phase))
+    }
+
+    /// Xcode 26's SimulatorKit builds nothing for a drag (type 6) and returns NULL: a move then goes
+    /// as a touch down at the new position, which Indigo reads as the finger moving there.
+    static func fingerMessage(bridge: CoreSimulatorBridge, _ first: CGPoint, _ second: CGPoint?, phase: Phase) -> UnsafeMutableRawPointer? {
+        func build(_ type: UInt) -> UnsafeMutableRawPointer? {
+            var a = first
+            let size = CGSize(width: 1, height: 1)
+            guard var b = second else { return bridge.mouseMessage(&a, nil, 0x32, type, size, 0) }
+            return bridge.mouseMessage(&a, &b, 0x32, type, size, 0)
         }
+        if let message = build(phase.eventType) { return message }
+        guard phase == .moved else { return nil }
+        return build(Phase.began.eventType)
     }
 
     private static func clamped(_ point: CGPoint) -> CGPoint {

@@ -56,3 +56,16 @@ import XPC
         try await Task.sleep(for: .milliseconds(100))
     }
 }
+
+/// The crash on clicking the simulator: Xcode 26's builder returns NULL for a drag, and a NULL sent
+/// to SimulatorKit kills the app. Every phase must build a message with the installed Xcode.
+@Suite struct IndigoFingerMessageTests {
+    @Test(arguments: [SimulatorInput.Phase.began, .moved, .ended])
+    func `every finger phase builds a message`(phase: SimulatorInput.Phase) throws {
+        guard let bridge = try? CoreSimulatorBridge.shared() else { return } // no Xcode on this Mac
+        for second in [nil, CGPoint(x: 0.3, y: 0.7)] {
+            let message = try #require(SimulatorInput.fingerMessage(bridge: bridge, CGPoint(x: 0.5, y: 0.5), second, phase: phase))
+            free(message)
+        }
+    }
+}
