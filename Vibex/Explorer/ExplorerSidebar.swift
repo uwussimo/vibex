@@ -67,6 +67,8 @@ struct ExplorerSidebar: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .onAppear(perform: model.start)
+        // Another panel in front: stop re-listing folders on every file event nobody sees.
+        .onDisappear(perform: model.stop)
     }
 
     /// Shows only what changed. Tinted while on, so the filtered tree is never mistaken for the whole.
