@@ -122,12 +122,15 @@ enum WorkspaceTools {
                 inputSchema: Schema.object(["lines": Schema.integer("How many output lines (default 60)")])
             ) { args in
                 let runner = try window().runner
+                // Detecting reads project files (a pbxproj can be megabytes): off the main actor.
+                var config = runner.config
+                if config == nil { config = await runner.resolveConfigInBackground() }
                 var lines = [
-                    "config: \(runner.config?.summary ?? runner.resolveConfig()?.summary ?? "none")",
+                    "config: \(config?.summary ?? "none")",
                     "phase: \(runner.phase.label)\(runner.phase.isActive ? " (active)" : "")",
                 ]
                 if let code = runner.lastExitCode { lines.append("exit code: \(code)") }
-                let tail = runner.outputTail(lines: min(args.int("lines") ?? 60, 400))
+                let tail = await runner.outputTail(lines: min(args.int("lines") ?? 60, 400))
                 if !tail.isEmpty { lines.append("--- output ---\n" + tail) }
                 return .text(lines.joined(separator: "\n"))
             },
