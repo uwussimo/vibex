@@ -225,8 +225,7 @@ final class KeepAwake {
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
         do {
-            try process.run()
-            process.waitUntilExit()
+            try process.start().wait()
         } catch {
             return error.localizedDescription
         }

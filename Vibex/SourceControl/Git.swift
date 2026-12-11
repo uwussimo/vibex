@@ -715,7 +715,7 @@ nonisolated struct GitRepository: Sendable {
         process.standardOutput = output
         process.standardError = errors
         process.standardInput = FileHandle.nullDevice
-        try process.run()
+        let exit = try process.start()
 
         // Read stderr concurrently so a chatty command can't fill its pipe and deadlock.
         let errorData = ErrorBuffer()
@@ -735,7 +735,7 @@ nonisolated struct GitRepository: Sendable {
                 break
             }
         }
-        process.waitUntilExit()
+        exit.wait()
         errorData.wait()
         return Result(
             data: data,
