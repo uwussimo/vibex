@@ -37,7 +37,8 @@ nonisolated struct ClaudeCodeRegistrar: Sendable {
 
     @concurrent
     func ensureRegistered(force: Bool = false) async -> Outcome {
-        guard let claude = Self.findClaude() else { return .claudeNotFound }
+        // Through the shared cache, so the launch-time registration also warms it for the windows.
+        guard let claude = ClaudeBinary.path() else { return .claudeNotFound }
         let environment = Self.environment(forBinary: claude)
         if !force, let existing = try? Shell.run(claude, ["mcp", "get", Self.serverName], environment: environment),
            let text = String(data: existing, encoding: .utf8), text.contains(url), text.contains(token) {

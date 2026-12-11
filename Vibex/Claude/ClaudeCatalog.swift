@@ -78,7 +78,7 @@ final class ClaudeCatalog {
     func load(folder: String, environment: [String: String]) {
         guard requested.insert(folder).inserted else { return }
         Task {
-            let binary = ClaudeCodeRegistrar.findClaude() ?? "claude"
+            let binary = await ClaudeBinary.locate() ?? "claude"
             let command = ClaudeChatModel.commandLine(binary: binary, resume: nil, mode: .ask, model: "")
             guard let reply = await Self.ask(ClaudeChatModel.process(folder: folder, environment: environment, command: command)) else {
                 requested.remove(folder)

@@ -315,12 +315,19 @@ nonisolated enum MCPServersStore {
 nonisolated enum ClaudeBinary {
     private static let cache = LockedValue<String?>(nil)
 
+    /// Blocking: may run a login shell. Call from `@concurrent` code, or use `locate()`.
     static func path() -> String? {
         if let known = cache.value, FileManager.default.isExecutableFile(atPath: known) { return known }
         let found = ClaudeCodeRegistrar.findClaude()
         cache.value = found
         return found
     }
+
+    /// `path()` off the main actor: a login shell with nvm or oh-my-zsh takes a second or more.
+    @concurrent static func locate() async -> String? { path() }
+
+    /// What an earlier lookup found, without looking. For main-actor code that can't wait.
+    static var known: String? { cache.value }
 }
 
 /// A value behind a lock (`Synchronization.Mutex` needs macOS 15).
