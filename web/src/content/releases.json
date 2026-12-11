@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.12.4",
+  "name": "Vibex 2.12.4",
+  "date": "2026-12-11T14:45:38Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.4",
+  "body": "A browser that recovers on its own and tells you what went wrong.\n\n**Fixes**\n- A page whose web process crashed (memory, GPU, a WebKit crash) now reloads by itself instead of staying blank or frozen. A page that keeps crashing shows an explanation.\n- A page that can't load now says why instead of going blank: \"Nothing is running at localhost:5173\" for a stopped dev server, or a bad address, being offline, or a certificate problem. Reload tries the page again.\n- Pages on localhost and other local dev servers always reload fresh from the server, including when Claude reloads, so edits show up.\n- Downloads work: files are saved to Downloads without overwriting anything. Click the notice to show the file in Finder.\n- No more black bands when you scroll past the edge of a light page.\n- Pages that log large objects to the console are no longer slowed down by Vibex.\n\n**New**\n- Right-click › Inspect Element opens Web Inspector.\n- Browser menu: Reload Without Cache (⌘⇧R), Zoom In / Zoom Out / Actual Size (⌘= ⌘- ⌘0), Clear Data for This Site, and Open in Default Browser.\n- Claude's `browser_reload` tool takes `hard: true` to skip the cache on any site.\n",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.4/Vibex-2.12.4.dmg"
+ },
+ {
   "tag": "v2.12.3",
   "name": "Vibex 2.12.3",
   "date": "2026-12-11T10:13:04Z",
