@@ -44,7 +44,9 @@ nonisolated final class AXTranslation: @unchecked Sendable {
         @objc(accessibilityTranslationDelegateBridgeCallbackWithToken:)
         func callback(withToken token: String) -> (AnyObject?) -> AnyObject? {
             return { [self] request in
-                guard let device else { return nil }
+                guard let device, PrivateAPI.responds(device, to: "sendAccessibilityRequestAsync:completionQueue:completionHandler:") else {
+                    return nil
+                }
                 let group = DispatchGroup()
                 group.enter()
                 nonisolated(unsafe) var response: AnyObject?
@@ -76,6 +78,13 @@ nonisolated final class AXTranslation: @unchecked Sendable {
         return try result.get()
     }
 
+    /// Everything `TranslatorProxy` sends: checked once, so a changed framework fails here and not mid-read.
+    private static let translatorSelectors = [
+        "frontmostApplicationWithDisplayId:bridgeDelegateToken:",
+        "macPlatformElementFromTranslation:",
+        "objectAtPoint:displayId:bridgeDelegateToken:",
+    ]
+
     private let translator: AnyObject
     private let proxy: TranslatorProxy
     private let delegate = TokenDelegate()
@@ -84,11 +93,12 @@ nonisolated final class AXTranslation: @unchecked Sendable {
     private init() throws {
         let path = "/System/Library/PrivateFrameworks/AccessibilityPlatformTranslation.framework/AccessibilityPlatformTranslation"
         guard dlopen(path, RTLD_NOW) != nil, let translatorClass = NSClassFromString("AXPTranslator") as AnyObject?,
-              let translator = translatorClass.perform(NSSelectorFromString("sharedInstance"))?.takeUnretainedValue()
+              let translator = PrivateAPI.send(translatorClass, "sharedInstance"),
+              Self.translatorSelectors.allSatisfy({ PrivateAPI.responds(translator, to: $0) })
         else { throw Failure.frameworkUnavailable }
         self.translator = translator
         proxy = unsafeBitCast(translator, to: TranslatorProxy.self)
-        translator.setValue(delegate, forKey: "bridgeTokenDelegate")
+        guard PrivateAPI.set(delegate, forKey: "bridgeTokenDelegate", on: translator) else { throw Failure.frameworkUnavailable }
         Log.simulator.info("accessibility translator ready")
     }
 
@@ -103,12 +113,10 @@ nonisolated final class AXTranslation: @unchecked Sendable {
                     continuation.resume(throwing: Failure.noFrontmostApplication)
                     return
                 }
-                translation.setValue(token, forKey: "bridgeDelegateToken")
-                guard let element = proxy.macPlatformElement(fromTranslation: translation) as? NSAccessibilityElement else {
+                guard let element = Self.platformElement(for: translation, token: token, proxy: proxy) else {
                     continuation.resume(throwing: Failure.noElement)
                     return
                 }
-                (element.value(forKey: "translation") as AnyObject?)?.setValue(token, forKey: "bridgeDelegateToken")
                 var budget = maxNodes
                 continuation.resume(returning: Self.node(from: element, budget: &budget))
             }
@@ -122,20 +130,26 @@ nonisolated final class AXTranslation: @unchecked Sendable {
                 delegate.device = device.object
                 defer { delegate.device = nil }
                 let token = UUID().uuidString
-                guard let translation = proxy.object(atPoint: point, displayId: 0, token: token) else {
+                guard let translation = proxy.object(atPoint: point, displayId: 0, token: token),
+                      let element = Self.platformElement(for: translation, token: token, proxy: proxy)
+                else {
                     continuation.resume(throwing: Failure.noElement)
                     return
                 }
-                translation.setValue(token, forKey: "bridgeDelegateToken")
-                guard let element = proxy.macPlatformElement(fromTranslation: translation) as? NSAccessibilityElement else {
-                    continuation.resume(throwing: Failure.noElement)
-                    return
-                }
-                (element.value(forKey: "translation") as AnyObject?)?.setValue(token, forKey: "bridgeDelegateToken")
                 var budget = 1
                 continuation.resume(returning: Self.node(from: element, budget: &budget))
             }
         }
+    }
+
+    /// The Mac element for a translation, both tagged with the token the delegate answers for. Nil if
+    /// the translator no longer takes a token (the device's answers would never reach it).
+    private static func platformElement(for translation: AnyObject, token: String, proxy: TranslatorProxy) -> NSAccessibilityElement? {
+        guard PrivateAPI.set(token, forKey: "bridgeDelegateToken", on: translation),
+              let element = proxy.macPlatformElement(fromTranslation: translation) as? NSAccessibilityElement
+        else { return nil }
+        PrivateAPI.set(token, forKey: "bridgeDelegateToken", on: PrivateAPI.value(element, "translation") as AnyObject?)
+        return element
     }
 
     private static func node(from element: NSAccessibilityElement, budget: inout Int) -> AXNode {
