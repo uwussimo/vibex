@@ -34,8 +34,8 @@ enum BrowserTools {
             Tool(name: "browser_forward", description: "Go forward in a tab's history.", inputSchema: Schema.object(tabArg)) { args in
                 .text(try await auto().goForward(try auto().tab(args.int("tab"))))
             },
-            Tool(name: "browser_reload", description: "Reload a tab.", inputSchema: Schema.object(tabArg)) { args in
-                .text(try await auto().reload(try auto().tab(args.int("tab"))))
+            Tool(name: "browser_reload", description: "Reload a tab. Pages on localhost and other local dev servers always reload from the server, skipping the cache; pass hard: true to do that for any site.", inputSchema: Schema.object(["hard": Schema.boolean("Skip the cache (default false; always on for local dev servers)")].merging(tabArg) { a, _ in a })) { args in
+                .text(try await auto().reload(try auto().tab(args.int("tab")), bypassingCache: args.bool("hard") ?? false))
             },
             Tool(name: "browser_snapshot", description: "Compact accessibility-style tree of the page: roles, names, states and element refs like [ref=e12]. Call it before clicking or typing, and again after the page changes; refs are invalidated by each snapshot.", inputSchema: Schema.object(tabArg)) { args in
                 .text(try await auto().snapshot(try auto().tab(args.int("tab"))))

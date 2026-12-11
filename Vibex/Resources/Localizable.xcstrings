@@ -450,6 +450,34 @@
         }
       }
     },
+    "%@ took too long to answer" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ слишком долго не отвечает"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ juda uzoq javob bermadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tardó demasiado en responder"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 响应时间过长"
+          }
+        }
+      }
+    },
     "%@ · %@" : {
       "localizations" : {
         "ru" : {
@@ -2742,6 +2770,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "活动"
+          }
+        }
+      }
+    },
+    "Actual Size" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фактический размер"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asl oʻlcham"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tamaño real"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "实际大小"
           }
         }
       }
@@ -5794,6 +5850,90 @@
         }
       }
     },
+    "Can't find %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся найти %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ topilmadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se encuentra %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "找不到 %@"
+          }
+        }
+      }
+    },
+    "Can't open %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся открыть %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ochilmadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede abrir %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法打开 %@"
+          }
+        }
+      }
+    },
+    "Can't open %@ securely" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся безопасно открыть %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ xavfsiz ochilmadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede abrir %@ de forma segura"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法安全地打开 %@"
+          }
+        }
+      }
+    },
     "Can't reach the remote. Check your connection and try again." : {
       "localizations" : {
         "ru" : {
@@ -6042,6 +6182,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ ga oʻtish, %@ ni kuzatib"
+          }
+        }
+      }
+    },
+    "Check the address, or your connection." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Проверьте адрес или подключение."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manzilni yoki ulanishni tekshiring."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa la dirección o tu conexión."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请检查地址或网络连接。"
           }
         }
       }
@@ -7644,6 +7812,34 @@
         }
       }
     },
+    "Clear Data for This Site" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить данные этого сайта"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sayt maʼlumotlarini tozalash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar datos de este sitio"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除此网站的数据"
+          }
+        }
+      }
+    },
     "Clear Filters" : {
       "localizations" : {
         "ru" : {
@@ -7756,6 +7952,62 @@
         }
       }
     },
+    "Cleared data for %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Данные %@ очищены"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ maʼlumotlari tozalandi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de %@ borrados"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已清除 %@ 的数据"
+          }
+        }
+      }
+    },
+    "Cleared this site's cookies, cache, storage and service workers." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cookie, кэш, хранилище и service workers этого сайта очищены."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu saytning cookie, kesh, xotira va service workerlari tozalandi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se borraron las cookies, la caché, el almacenamiento y los service workers de este sitio."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已清除此网站的 Cookie、缓存、存储和 Service Worker。"
+          }
+        }
+      }
+    },
     "Click a length to start. Click it again to stop." : {
       "localizations" : {
         "ru" : {
@@ -7808,6 +8060,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "点按查看新功能。"
+          }
+        }
+      }
+    },
+    "Click to show it in Finder." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите, чтобы показать в Finder."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finderda koʻrsatish uchun bosing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic para mostrarlo en el Finder."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按以在访达中显示。"
           }
         }
       }
@@ -8508,6 +8788,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "冲突"
+          }
+        }
+      }
+    },
+    "Connect to the internet, then try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключитесь к интернету и попробуйте снова."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internetga ulaning va qayta urinib koʻring."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conéctate a internet y vuelve a intentarlo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请连接互联网后重试。"
           }
         }
       }
@@ -9432,6 +9740,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法连接"
+          }
+        }
+      }
+    },
+    "Couldn't download %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ yuklab olinmadi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo descargar %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法下载 %@"
           }
         }
       }
@@ -11564,6 +11900,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新下载插件目录"
+          }
+        }
+      }
+    },
+    "Downloaded %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружено: %@"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ yuklab olindi"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descargado: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已下载 %@"
           }
         }
       }
@@ -15366,6 +15730,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "它在钥匙串中保存的密码或口令也会被删除。"
+          }
+        }
+      }
+    },
+    "Its web process ended several times in a row, often from running out of memory. Check the console, then try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Её веб-процесс несколько раз подряд завершился, часто из-за нехватки памяти. Проверьте консоль и попробуйте снова."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uning veb-jarayoni ketma-ket bir necha marta toʻxtadi, koʻpincha xotira yetishmagani sababli. Konsolni tekshiring va qayta urinib koʻring."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Su proceso web terminó varias veces seguidas, a menudo por falta de memoria. Revisa la consola y vuelve a intentarlo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "它的网页进程连续多次终止，通常是因为内存不足。请查看控制台后重试。"
           }
         }
       }
@@ -19318,6 +19710,34 @@
         }
       }
     },
+    "Nothing is running at %@" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@ ничего не запущено"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ manzilida hech narsa ishlamayapti"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay nada ejecutándose en %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 上没有运行任何服务"
+          }
+        }
+      }
+    },
     "Nothing open" : {
       "localizations" : {
         "ru" : {
@@ -20266,6 +20686,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "用默认应用打开"
+          }
+        }
+      }
+    },
+    "Open in Default Browser" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть в браузере по умолчанию"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asosiy brauzerda ochish"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir en el navegador predeterminado"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在默认浏览器中打开"
           }
         }
       }
@@ -22870,6 +23318,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重新载入页面"
+          }
+        }
+      }
+    },
+    "Reload Without Cache" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезагрузить без кэша"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keshsiz qayta yuklash"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recargar sin caché"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "不使用缓存重新载入"
           }
         }
       }
@@ -27354,6 +27830,34 @@
         }
       }
     },
+    "Start the dev server, then try again." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустите dev-сервер и попробуйте снова."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dev serverni ishga tushiring va qayta urinib koʻring."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inicia el servidor de desarrollo y vuelve a intentarlo."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请启动开发服务器后重试。"
+          }
+        }
+      }
+    },
     "Start tracking changes in this folder." : {
       "localizations" : {
         "ru" : {
@@ -28754,6 +29258,34 @@
         }
       }
     },
+    "The page's web process ended; Vibex reloaded it." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Веб-процесс страницы завершился; Vibex перезагрузил её."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sahifaning veb-jarayoni toʻxtadi; Vibex uni qayta yukladi."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El proceso web de la página terminó; Vibex la recargó."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "页面的网页进程已终止；Vibex 已重新载入。"
+          }
+        }
+      }
+    },
     "the remote" : {
       "localizations" : {
         "ru" : {
@@ -29534,6 +30066,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这台 Mac 无法确认是你本人，因此无法使用已存密码"
+          }
+        }
+      }
+    },
+    "This page keeps crashing" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта страница постоянно падает"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu sahifa qayta-qayta ishdan chiqmoqda"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esta página sigue fallando"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此页面反复崩溃"
           }
         }
       }
@@ -33780,6 +34340,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "一切就绪。"
+          }
+        }
+      }
+    },
+    "You're offline" : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет подключения к интернету"
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet yoʻq"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin conexión"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未连接互联网"
+          }
+        }
+      }
+    },
+    "You're signed out of this site." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вы вышли из аккаунта на этом сайте."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu saytdagi hisobingizdan chiqdingiz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se cerró tu sesión en este sitio."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你已退出此网站的登录。"
           }
         }
       }

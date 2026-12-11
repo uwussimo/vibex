@@ -10,9 +10,39 @@ enum BrowserScripts {
       const post = (name, body) => {
         try { window.webkit.messageHandlers[name].postMessage(body); } catch (e) {}
       };
+      // Bounded: a page logging a big state tree mustn't stall on serializing all of it.
+      const brief = (value) => {
+        const seen = new WeakSet();
+        let budget = 2000;
+        const walk = (v, depth) => {
+          if (budget <= 0) { return '…'; }
+          if (v === null || typeof v !== 'object') {
+            const text = typeof v === 'string' ? v.slice(0, 500) : v;
+            budget -= String(text).length;
+            return text;
+          }
+          if (seen.has(v)) { return '[Circular]'; }
+          if (depth >= 4) { return Array.isArray(v) ? `[Array(${v.length})]` : '{…}'; }
+          seen.add(v);
+          if (Array.isArray(v)) {
+            const items = v.slice(0, 50).map((x) => walk(x, depth + 1));
+            if (v.length > 50) { items.push(`… ${v.length - 50} more`); }
+            return items;
+          }
+          const out = {};
+          let count = 0;
+          for (const key in v) {
+            if (count++ >= 50 || budget <= 0) { out['…'] = 'more'; break; }
+            budget -= key.length;
+            try { out[key] = walk(v[key], depth + 1); } catch (e) { out[key] = '?'; }
+          }
+          return out;
+        };
+        try { return JSON.stringify(walk(value, 0)); } catch (e) { return String(value); }
+      };
       const format = (args) => args.map((a) => {
         if (a instanceof Error) { return a.stack || a.message; }
-        if (typeof a === 'object') { try { return JSON.stringify(a); } catch (e) { return String(a); } }
+        if (typeof a === 'object' && a !== null) { return brief(a); }
         return String(a);
       }).join(' ');
       for (const level of ['log', 'info', 'warn', 'error', 'debug']) {

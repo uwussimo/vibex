@@ -52,6 +52,8 @@ final class BrowserTab: NSObject {
     private(set) var isAsleep = false
     /// Awake again, and the page hasn't finished coming back yet.
     private(set) var isWaking = false
+    /// Page zoom (⌘+ / ⌘−), kept while the tab sleeps.
+    private(set) var zoom: CGFloat = 1
 
     static let bufferLimit = 500
     /// How long a tab can sit unused before it sleeps.
@@ -68,6 +70,14 @@ final class BrowserTab: NSObject {
     /// Back/forward list and scroll position, kept for waking.
     @ObservationIgnored private var sleepState: Any?
     @ObservationIgnored private var wakeHasStartedLoading = false
+    /// The page an error page stands in for: reloading tries it again rather than the error page.
+    @ObservationIgnored private(set) var failedURL: URL?
+    /// The load that shows the error page, so its commit doesn't clear `failedURL`.
+    @ObservationIgnored private(set) var errorNavigation: WKNavigation?
+    /// When the web process last ended, to tell a one-off from a page that keeps crashing.
+    @ObservationIgnored private var crashes: [Date] = []
+
+    nonisolated static let zoomLevels: [CGFloat] = [0.5, 0.67, 0.75, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3]
 
     /// With a URL, the tab starts asleep on that page: restored tabs cost nothing until they're opened.
     init(asleepAt url: URL? = nil) {
@@ -106,6 +116,7 @@ final class BrowserTab: NSObject {
         for name in ["vibexConsole", "vibexNetwork", "vibexMedia", "vibexInput"] { controller.add(self, name: name) }
         web.navigationDelegate = navigationDelegate
         web.uiDelegate = ui
+        web.pageZoom = zoom
         liveWebView = web
         observe()
     }
@@ -121,7 +132,76 @@ final class BrowserTab: NSObject {
     /// Leaving the page answers whatever it's still asking, so WebKit is never left waiting.
     func goBack() { ui.cancelAll(); webView.goBack() }
     func goForward() { ui.cancelAll(); webView.goForward() }
-    func reload() { ui.cancelAll(); webView.reload() }
+    /// A dev server's page always reloads from the server: cached scripts and styles are what made
+    /// edits seem not to land. Elsewhere ⌘⇧R does the same.
+    func reload(bypassingCache: Bool = false) {
+        ui.cancelAll()
+        if let failedURL { return load(failedURL) }
+        if bypassingCache || isLocalPage { webView.reloadFromOrigin() } else { webView.reload() }
+    }
+
+    var isLocalPage: Bool {
+        guard let url, let host = url.host() else { return false }
+        return WebViewFactory.isLocal(host)
+    }
+
+    // MARK: - Zoom
+
+    /// `step` +1 / −1 moves to the next zoom level; 0 is actual size.
+    func zoom(by step: Int) {
+        zoom = Self.zoomLevel(from: zoom, step: step)
+        liveWebView?.pageZoom = zoom
+    }
+
+    nonisolated static func zoomLevel(from current: CGFloat, step: Int) -> CGFloat {
+        guard step != 0 else { return 1 }
+        if step > 0 { return zoomLevels.first { $0 > current + 0.001 } ?? zoomLevels.last! }
+        return zoomLevels.last { $0 < current - 0.001 } ?? zoomLevels.first!
+    }
+
+    // MARK: - Failures
+
+    /// Shows what went wrong in place of the page. The address stays the page's, so reload retries it.
+    func showError(_ content: BrowserErrorPage.Content, for url: URL) {
+        failedURL = url
+        let request = URLRequest(url: url)
+        errorNavigation = webView.loadSimulatedRequest(request, responseHTML: BrowserErrorPage.html(content, url: url))
+    }
+
+    /// A navigation committed: unless it's the error page itself, the page is back.
+    func didCommit(_ navigation: WKNavigation?) {
+        guard navigation !== errorNavigation else { return }
+        failedURL = nil
+        errorNavigation = nil
+    }
+
+    /// The page's web process ended (memory, GPU, a WebKit crash), leaving a blank or frozen view.
+    /// In view, the page reloads straight away; a background tab sleeps and reloads when next shown.
+    /// A page that ends three times in a minute gets an explanation instead of a crash loop.
+    func webProcessDidTerminate(inView: Bool, at now: Date = .now) {
+        crashes = crashes.filter { now.timeIntervalSince($0) < 60 } + [now]
+        log(.error, String(localized: "The page's web process ended; Vibex reloaded it."))
+        Log.browser.error("web content process ended (\(self.crashes.count) in the last minute)")
+        guard inView else {
+            // Its web process is gone anyway: sleeping keeps the history and reloads on next use.
+            sleep()
+            return
+        }
+        if crashes.count >= 3, let url = url ?? failedURL {
+            crashes = []
+            showError(BrowserErrorPage.crashed(url: url), for: url)
+        } else {
+            reload()
+        }
+    }
+
+    enum LogLevel: String { case info, error }
+
+    /// A line from Vibex itself in the tab's console, where Claude reads it too.
+    func log(_ level: LogLevel, _ text: String) {
+        console.append(ConsoleEntry(level: level.rawValue, text: "[Vibex] \(text)", date: .now))
+        if console.count > Self.bufferLimit { console.removeFirst(console.count - Self.bufferLimit) }
+    }
 
     private func releaseWebView() {
         liveWebView?.configuration.userContentController.removeAllScriptMessageHandlers()
@@ -194,6 +274,8 @@ final class BrowserTab: NSObject {
 
     func load(_ url: URL) {
         ui.cancelAll()
+        failedURL = nil
+        errorNavigation = nil
         webView.load(URLRequest(url: url))
     }
 

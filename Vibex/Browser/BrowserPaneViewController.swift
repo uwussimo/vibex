@@ -20,13 +20,16 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
     private let dialogHost = NSHostingView(rootView: WebDialogView(dialog: nil))
     private var shownDialogID: UUID?
     private var hasRestored = false
+    private let downloads: BrowserDownloads
 
     var selectedTab: BrowserTab? { tabs.first { $0.id == selectedID } }
     /// The web view of the selected tab, for focus and the responder chain.
     var webView: WKWebView? { selectedTab?.webView }
 
-    init(session: ProjectSession) {
+    /// `downloadsFolder` is for tests; files go to ~/Downloads.
+    init(session: ProjectSession, downloadsFolder: URL? = nil) {
         self.session = session
+        downloads = downloadsFolder.map { BrowserDownloads(folder: $0) } ?? BrowserDownloads()
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -75,6 +78,7 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        downloads.onFinish = { [weak self] name, file in self?.downloadFinished(name: name, file: file) }
         restoreTabs()
         startSleepingIdleTabs()
     }
@@ -313,6 +317,50 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
     }
 
     @objc func reloadPage(_ sender: Any?) { selectedTab?.reload() }
+    @objc func hardReloadPage(_ sender: Any?) { selectedTab?.reload(bypassingCache: true) }
+    @objc func zoomInPage(_ sender: Any?) { selectedTab?.zoom(by: 1) }
+    @objc func zoomOutPage(_ sender: Any?) { selectedTab?.zoom(by: -1) }
+    @objc func actualSizePage(_ sender: Any?) { selectedTab?.zoom(by: 0) }
+
+    @objc func openInDefaultBrowser(_ sender: Any?) {
+        guard let url = selectedTab?.failedURL ?? selectedTab?.url, url.scheme?.hasPrefix("http") == true else { return }
+        NSWorkspace.shared.open(url)
+    }
+
+    /// Cookies, cache, storage and service workers of the selected tab's site, then a fresh load:
+    /// for a dev server stuck on an old service worker or stale storage. Signs you out of that site.
+    @objc func clearSiteData(_ sender: Any?) {
+        guard let tab = selectedTab, let host = tab.url?.host() else { return }
+        Task {
+            let store = WKWebsiteDataStore.default()
+            let types = WKWebsiteDataStore.allWebsiteDataTypes()
+            let records = await store.dataRecords(ofTypes: types).filter { Self.record($0.displayName, matches: host) }
+            await store.removeData(ofTypes: types, for: records)
+            tab.log(.info, String(localized: "Cleared this site's cookies, cache, storage and service workers."))
+            tab.reload(bypassingCache: true)
+            toast(String(localized: "Cleared data for \(host)"), String(localized: "You're signed out of this site."))
+        }
+    }
+
+    /// WebKit names a site's data by its registrable domain ("google.com" holds www.google.com's).
+    nonisolated static func record(_ name: String, matches host: String) -> Bool {
+        let host = host.lowercased(), name = name.lowercased()
+        return host == name || host.hasSuffix("." + name)
+    }
+
+    private func downloadFinished(name: String, file: URL?) {
+        if let file {
+            toast(String(localized: "Downloaded \(name)"), String(localized: "Click to show it in Finder.")) {
+                NSWorkspace.shared.activateFileViewerSelecting([file])
+            }
+        } else {
+            toast(String(localized: "Couldn't download \(name)"), nil)
+        }
+    }
+
+    private func toast(_ title: String, _ message: String?, action: (() -> Void)? = nil) {
+        (view.window?.windowController as? MainWindowController)?.toast.show(title: title, message: message, action: action)
+    }
     @objc func goBack(_ sender: Any?) { selectedTab?.goBack() }
     @objc func goForward(_ sender: Any?) { selectedTab?.goForward() }
     @objc func goHome(_ sender: Any?) { load(WebViewFactory.homeURL) }
@@ -322,6 +370,11 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
         case #selector(goBack(_:)): return webView?.canGoBack ?? false
         case #selector(goForward(_:)): return webView?.canGoForward ?? false
         case #selector(nextTab(_:)), #selector(previousTab(_:)): return tabs.count > 1
+        case #selector(zoomInPage(_:)): return (selectedTab?.zoom ?? 1) < BrowserTab.zoomLevels.last!
+        case #selector(zoomOutPage(_:)): return (selectedTab?.zoom ?? 1) > BrowserTab.zoomLevels.first!
+        case #selector(actualSizePage(_:)): return selectedTab != nil && selectedTab?.zoom != 1
+        case #selector(clearSiteData(_:)): return selectedTab?.url?.host() != nil
+        case #selector(openInDefaultBrowser(_:)): return (selectedTab?.failedURL ?? selectedTab?.url)?.scheme?.hasPrefix("http") == true
         default: return true
         }
     }
@@ -333,6 +386,8 @@ final class BrowserPaneViewController: NSViewController, NSMenuItemValidation {
 
 extension BrowserPaneViewController: WKNavigationDelegate {
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) async -> WKNavigationActionPolicy {
+        // A download link (<a download>, or one the page marked so) saves the file instead.
+        if navigationAction.shouldPerformDownload { return .download }
         guard let url = navigationAction.request.url, let scheme = url.scheme else { return .allow }
         // Vibex serves its own new-tab page; only other schemes (mailto:, apps) go to macOS.
         if ["http", "https", "about", "blob", "data", NewTabPage.scheme].contains(scheme) {
@@ -346,14 +401,51 @@ extension BrowserPaneViewController: WKNavigationDelegate {
     }
 
     func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
-        tab(for: webView)?.ui.pageDidChange()
+        guard let tab = tab(for: webView) else { return }
+        tab.ui.pageDidChange()
+        tab.didCommit(navigation)
+    }
+
+    /// What WebKit can't show (an archive, an attachment) is saved, not dropped.
+    func webView(_ webView: WKWebView, decidePolicyFor navigationResponse: WKNavigationResponse) async -> WKNavigationResponsePolicy {
+        if !navigationResponse.canShowMIMEType { return .download }
+        let disposition = (navigationResponse.response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Content-Disposition") ?? ""
+        if disposition.lowercased().hasPrefix("attachment") { return .download }
+        return .allow
+    }
+
+    func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+        downloads.track(download)
+    }
+
+    func webView(_ webView: WKWebView, navigationResponse: WKNavigationResponse, didBecome download: WKDownload) {
+        downloads.track(download)
+    }
+
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        guard let tab = tab(for: webView) else { return }
+        tab.webProcessDidTerminate(inView: tab.id == selectedID)
+    }
+
+    /// The page never arrived (server down, bad host, TLS): say so, instead of a blank or stale view.
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) {
+        guard !BrowserErrorPage.isIgnorable(error), let tab = tab(for: webView) else { return }
+        let nsError = error as NSError
+        let url = (nsError.userInfo[NSURLErrorFailingURLErrorKey] as? URL) ?? webView.url ?? tab.url
+        Log.browser.error("load failed: \(error.localizedDescription, privacy: .public)")
+        guard let url, url.scheme?.hasPrefix("http") == true else { return }
+        tab.log(.error, "\(url.absoluteString): \(error.localizedDescription)")
+        tab.showError(BrowserErrorPage.content(for: error, url: url), for: url)
     }
 
     private func tab(for webView: WKWebView) -> BrowserTab? {
         tabs.first { $0.owns(webView) }
     }
 
+    /// Failed after the page committed: what arrived stays on screen; the console says what broke.
     func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) {
+        guard !BrowserErrorPage.isIgnorable(error) else { return }
         Log.browser.error("navigation failed: \(error.localizedDescription, privacy: .public)")
+        tab(for: webView)?.log(.error, error.localizedDescription)
     }
 }

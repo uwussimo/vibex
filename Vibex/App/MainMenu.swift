@@ -152,12 +152,21 @@ enum MainMenu {
         let menu = NSMenu(title: String(localized: "Browser"))
         menu.addItem(withTitle: String(localized: "Open Location…"), action: #selector(BrowserPaneViewController.openLocation(_:)), keyEquivalent: "l")
         menu.addItem(withTitle: String(localized: "Reload Page"), action: #selector(BrowserPaneViewController.reloadPage(_:)), keyEquivalent: "r")
+        let hard = menu.addItem(withTitle: String(localized: "Reload Without Cache"), action: #selector(BrowserPaneViewController.hardReloadPage(_:)), keyEquivalent: "r")
+        hard.keyEquivalentModifierMask = [.command, .shift]
+        menu.addItem(.separator())
+        menu.addItem(withTitle: String(localized: "Zoom In"), action: #selector(BrowserPaneViewController.zoomInPage(_:)), keyEquivalent: "=")
+        menu.addItem(withTitle: String(localized: "Zoom Out"), action: #selector(BrowserPaneViewController.zoomOutPage(_:)), keyEquivalent: "-")
+        menu.addItem(withTitle: String(localized: "Actual Size"), action: #selector(BrowserPaneViewController.actualSizePage(_:)), keyEquivalent: "0")
         menu.addItem(.separator())
         menu.addItem(withTitle: String(localized: "Back"), action: #selector(BrowserPaneViewController.goBack(_:)), keyEquivalent: "[")
         menu.addItem(withTitle: String(localized: "Forward"), action: #selector(BrowserPaneViewController.goForward(_:)), keyEquivalent: "]")
         menu.addItem(.separator())
         let home = menu.addItem(withTitle: String(localized: "Go to Netflix"), action: #selector(BrowserPaneViewController.goHome(_:)), keyEquivalent: "n")
         home.keyEquivalentModifierMask = [.command, .shift]
+        menu.addItem(.separator())
+        menu.addItem(withTitle: String(localized: "Open in Default Browser"), action: #selector(BrowserPaneViewController.openInDefaultBrowser(_:)), keyEquivalent: "")
+        menu.addItem(withTitle: String(localized: "Clear Data for This Site"), action: #selector(BrowserPaneViewController.clearSiteData(_:)), keyEquivalent: "")
         return item(menu)
     }
 

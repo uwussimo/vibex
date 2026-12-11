@@ -24,15 +24,15 @@ enum WebViewFactory {
         let webView = WKWebView(frame: .zero, configuration: configuration)
         webView.allowsBackForwardNavigationGestures = true
         webView.allowsMagnification = true
-        webView.underPageBackgroundColor = .black
-        #if DEBUG
+        // Right-click › Inspect Element opens Web Inspector, in release builds too: a page that
+        // renders wrong has to be inspectable to be fixed. The area past the page's edges takes the
+        // page's own background (a fixed black showed bands on light pages).
         webView.isInspectable = true
-        #endif
         return webView
     }
 
     /// localhost, 127.0.0.1, a LAN address or a `.local` / `.test` name.
-    static func isLocal(_ host: String) -> Bool {
+    nonisolated static func isLocal(_ host: String) -> Bool {
         let name = host.split(separator: "/").first.map { String($0.split(separator: ":").first ?? "") } ?? host
         return name == "localhost" || name.hasSuffix(".localhost") || name.hasSuffix(".local") || name.hasSuffix(".test")
             || name.hasPrefix("127.") || name.hasPrefix("192.168.") || name.hasPrefix("10.") || name == "0.0.0.0"

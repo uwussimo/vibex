@@ -208,8 +208,8 @@ final class BrowserAutomation {
         return try await waitForLoad(tab, timeout: 10)
     }
 
-    func reload(_ tab: BrowserTab) async throws -> String {
-        tab.reload()
+    func reload(_ tab: BrowserTab, bypassingCache: Bool = false) async throws -> String {
+        tab.reload(bypassingCache: bypassingCache)
         return try await waitForLoad(tab, timeout: 15)
     }
 
