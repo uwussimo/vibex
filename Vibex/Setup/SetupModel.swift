@@ -189,7 +189,7 @@ nonisolated enum SetupProbe {
             // Listing a folder is what triggers its prompt, so only look once the user has asked.
             .folders: fullDisk || (foldersAsked && folders.allSatisfy(canList)),
             .xcode: hasIOSRuntime(),
-            .claude: ClaudeCodeRegistrar.findClaude() != nil,
+            .claude: ClaudeBinary.path() != nil,
             .vibexSkill: [.current, .userOwned].contains(VibexSkill.status),
             .approvalHooks: ClaudeHooks.status == .installed,
             .commandLine: CommandLineTool.installedPath != nil,

@@ -38,6 +38,10 @@ final class ExplorerModel {
     private var ownRepository: GitRepository?
     private var statusTask: Task<Void, Never>?
     private var statusQueued = false
+    private var reloadTask: Task<Void, Never>?
+    private var reloadQueued = false
+    private var ignoredTask: Task<Void, Never>?
+    private var ignoredQueued = false
 
     private struct StatusSnapshot {
         var status: GitStatus
@@ -53,9 +57,14 @@ final class ExplorerModel {
 
     func start() {
         guard watcher == nil else { return }
-        load(root)
-        refreshIgnored()
-        refreshOwnStatus()
+        if children.isEmpty {
+            load(root)
+            refreshIgnored()
+            refreshOwnStatus()
+        } else {
+            // Back after a pause: catch up with what changed while nobody watched.
+            reloadLoaded()
+        }
         watcher = FileWatcher(path: root.path, latency: 0.4) { [weak self] in self?.reloadLoaded() }
     }
 
@@ -248,19 +257,50 @@ final class ExplorerModel {
         children[folder] = Self.list(folder)
     }
 
-    /// Re-lists the folders already open; ones that vanished drop out of the tree.
-    private func reloadLoaded() {
-        for folder in children.keys {
-            if FileManager.default.fileExists(atPath: folder.path) {
-                let list = Self.list(folder)
-                if list != children[folder] { children[folder] = list }
+    /// Re-lists the folders already open; ones that vanished drop out of the tree. FSEvents fire
+    /// this every fraction of a second during a build, so the listing runs off the main actor, one
+    /// pass at a time, with changes that land meanwhile folded into one more pass.
+    func reloadLoaded() {
+        guard reloadTask == nil else {
+            reloadQueued = true
+            return
+        }
+        let folders = Array(children.keys)
+        reloadTask = Task {
+            apply(await Self.relist(folders))
+            reloadTask = nil
+            refreshIgnored()
+            refreshOwnStatus()
+            if reloadQueued {
+                reloadQueued = false
+                reloadLoaded()
+            }
+        }
+    }
+
+    /// Waits for a reload in flight; for tests.
+    func settle() async {
+        while let task = reloadTask { await task.value }
+    }
+
+    private func apply(_ listings: [(folder: URL, nodes: [FileNode]?)]) {
+        for (folder, nodes) in listings {
+            // Collapsed-and-dropped meanwhile: leave it gone.
+            guard children[folder] != nil else { continue }
+            if let nodes {
+                if nodes != children[folder] { children[folder] = nodes }
             } else {
                 children[folder] = nil
                 expanded.remove(folder)
             }
         }
-        refreshIgnored()
-        refreshOwnStatus()
+    }
+
+    /// Each folder's listing, or nil for a folder that no longer exists.
+    @concurrent static func relist(_ folders: [URL]) async -> [(folder: URL, nodes: [FileNode]?)] {
+        folders.map { folder in
+            (folder, FileManager.default.fileExists(atPath: folder.path) ? list(folder) : nil)
+        }
     }
 
     nonisolated static func list(_ folder: URL) -> [FileNode] {
@@ -292,11 +332,21 @@ final class ExplorerModel {
         return Array(text.split(separator: "\n").prefix(20_000).map(String.init))
     }
 
+    /// One `git ls-files` at a time: a build's stream of file events used to start one per batch.
     private func refreshIgnored() {
+        guard ignoredTask == nil else {
+            ignoredQueued = true
+            return
+        }
         let root = root
-        Task {
+        ignoredTask = Task {
             let paths = await Self.ignoredPaths(root)
             if paths != ignored { ignored = paths }
+            ignoredTask = nil
+            if ignoredQueued {
+                ignoredQueued = false
+                refreshIgnored()
+            }
         }
     }
 

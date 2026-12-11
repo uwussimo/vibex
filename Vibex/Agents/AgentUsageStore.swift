@@ -98,7 +98,9 @@ final class AgentUsageStore {
             let started = Date()
             let summary = await engine.refresh(periodDays: days)
             let codex = await Self.readCodex()
-            plan = ClaudePlan.detect()
+            // ~/.claude.json grows to megabytes of project history; parse it off the main actor.
+            let plan = await Self.readPlan()
+            if plan != self.plan { self.plan = plan }
             if summary != self.summary { self.summary = summary }
             checkBudget(summary)
             if codex != self.codex { self.codex = codex }
@@ -109,6 +111,8 @@ final class AgentUsageStore {
     }
 
     @concurrent private static func readCodex() async -> CodexLimits? { CodexLimits.read() }
+
+    @concurrent private static func readPlan() async -> ClaudePlan? { ClaudePlan.detect() }
 
     // MARK: - Budget alerts
 

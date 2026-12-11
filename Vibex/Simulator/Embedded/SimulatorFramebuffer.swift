@@ -15,6 +15,21 @@ final class SimulatorFramebuffer {
     private let usesScreenAPI: Bool
     private let callbackQueue = DispatchQueue(label: "com.yusuf.vibex.framebuffer", qos: .userInteractive)
     private let framePending = OSAllocatedUnfairLock(initialState: false)
+    private let paused = OSAllocatedUnfairLock(initialState: false)
+
+    /// While paused (pane hidden, window covered or minimized), guest frames are dropped on the
+    /// callback queue instead of waking the main thread 60–120 times a second for nothing.
+    /// Resuming delivers one frame so the view catches up with the screen at once.
+    var isPaused: Bool {
+        get { paused.withLock { $0 } }
+        set {
+            let was = paused.withLock { state in
+                defer { state = newValue }
+                return state
+            }
+            if was, !newValue { onFrame() }
+        }
+    }
 
     nonisolated private static let screenAPI = [
         "registerScreenCallbacksWithUUID:callbackQueue:frameCallback:surfacesChangedCallback:propertiesChangedCallback:",
@@ -47,8 +62,10 @@ final class SimulatorFramebuffer {
 
         let token = token
         let pending = framePending
+        let paused = paused
         // These closures run on the callback queue; everything they touch is Sendable or locked.
         let frame: @Sendable () -> Void = { [weak self] in
+            guard !paused.withLock({ $0 }) else { return }
             let shouldSchedule = pending.withLock { flag -> Bool in
                 if flag { return false }
                 flag = true

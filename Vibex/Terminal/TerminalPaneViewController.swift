@@ -47,7 +47,10 @@ final class TerminalPaneViewController: NSViewController {
     var connectServer: (UUID) -> Void = { _ in }
     var isEmpty: Bool { tabs.isEmpty }
     /// False until the saved tabs were restored, so an empty pane at launch isn't taken for a closed one.
-    var hasLoadedTabs: Bool { hasRestored }
+    var hasLoadedTabs: Bool { hasRestored && !isFindingClaude }
+    /// The first tab waits for an off-main lookup of `claude`; meanwhile the pane isn't "closed".
+    private var isFindingClaude = false
+    private var fontSizeObserver: (any NSObjectProtocol)?
     /// What the "Nothing open" state offers when this and the editor area are both empty.
     var emptyActions = PaneEmptyActions(terminal: {}, simulator: {}, browser: {}) {
         didSet { emptyHost?.rootView = PaneEmptyState(actions: emptyActions) }
@@ -106,7 +109,7 @@ final class TerminalPaneViewController: NSViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         observeAttention()
-        NotificationCenter.default.addObserver(forName: AppSettings.terminalFontSizeChanged, object: nil, queue: .main) { [weak self] _ in
+        fontSizeObserver = NotificationCenter.default.addObserver(forName: AppSettings.terminalFontSizeChanged, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self else { return }
                 for tab in self.tabs { tab.terminal?.font = TerminalTheme.font }
@@ -122,7 +125,12 @@ final class TerminalPaneViewController: NSViewController {
         }
     }
 
-    // The pane lives as long as the window, so the monitor is never removed.
+    /// A closed window's pane must not leave its click monitor and observer running for every
+    /// click and every font change for the rest of the session.
+    isolated deinit {
+        if let clickMonitor { NSEvent.removeMonitor(clickMonitor) }
+        if let fontSizeObserver { NotificationCenter.default.removeObserver(fontSizeObserver) }
+    }
 
     /// Redraws the tab dots whenever a session starts or stops waiting.
     private func observeAttention() {
@@ -153,11 +161,28 @@ final class TerminalPaneViewController: NSViewController {
         for directory in directories { openTab(directory: directory) }
         if directories.isEmpty, session.state.terminalClosed != true {
             // A new project starts with Claude Code running if it's installed; otherwise with a shell.
-            if AppSettings.startProjectsWithClaude, ClaudeCodeRegistrar.findClaude() != nil {
-                runCommandInNewTab("claude", directory: session.project.path)
-            } else {
-                openTab(directory: session.project.path)
+            // Finding `claude` runs a login shell (a second or more with nvm), so a first lookup
+            // happens off the main actor and the tab opens when it answers.
+            guard AppSettings.startProjectsWithClaude else { return openFirstTab(withClaude: false) }
+            if ClaudeBinary.known != nil { return openFirstTab(withClaude: true) }
+            isFindingClaude = true
+            Task {
+                let found = await ClaudeBinary.locate() != nil
+                isFindingClaude = false
+                guard tabs.isEmpty else { return }
+                openFirstTab(withClaude: found)
             }
+            return
+        }
+        syncTabBar()
+        focusCurrentTerminal()
+    }
+
+    private func openFirstTab(withClaude: Bool) {
+        if withClaude {
+            runCommandInNewTab("claude", directory: session.project.path)
+        } else {
+            openTab(directory: session.project.path)
         }
         syncTabBar()
         focusCurrentTerminal()

@@ -42,6 +42,8 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     private var attachRetry: DispatchWorkItem?
     private var stateTimer: Timer?
     private var hasStarted = false
+    private var isTabVisible = true
+    private var occlusionObserver: (any NSObjectProtocol)?
     /// The column width that shows the device whole, framed, at the pane's height; nil until a
     /// device is showing.
     private var naturalWidth: CGFloat?
@@ -105,6 +107,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     override func viewDidAppear() {
         super.viewDidAppear()
         start()
+        observeOcclusion()
     }
 
     /// Idempotent. Called by the workspace too, because a collapsed column never "appears".
@@ -124,7 +127,27 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     }
 
     func setVisible(_ visible: Bool) {
-        displayView.isPaused = !visible
+        isTabVisible = visible
+        updatePaused()
+    }
+
+    /// Frames stream only while someone can see them: the Simulator tab is in front and the window
+    /// isn't covered, minimized or on another Space.
+    private func updatePaused() {
+        let windowVisible = view.window.map { $0.occlusionState.contains(.visible) } ?? true
+        let paused = !isTabVisible || !windowVisible
+        displayView.isPaused = paused
+        framebuffer?.isPaused = paused
+    }
+
+    private func observeOcclusion() {
+        guard occlusionObserver == nil, let window = view.window else { return }
+        occlusionObserver = NotificationCenter.default.addObserver(
+            forName: NSWindow.didChangeOcclusionStateNotification, object: window, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.updatePaused() }
+        }
+        updatePaused()
     }
 
     func focus() {
@@ -132,6 +155,12 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
     }
 
     func prepareForTermination() {
+        // The run loop retains a timer's target: without this a closed window's pane lives on,
+        // polling every three seconds.
+        stateTimer?.invalidate()
+        stateTimer = nil
+        if let occlusionObserver { NotificationCenter.default.removeObserver(occlusionObserver) }
+        occlusionObserver = nil
         detach()
     }
 
@@ -192,6 +221,7 @@ final class SimulatorPaneViewController: NSViewController, NSMenuItemValidation 
                 self?.reportPreferredWidth()
             }
             framebuffer.onFrame = { [weak self] in self?.displayView.frameDidRender() }
+            framebuffer.isPaused = displayView.isPaused
             set(state: .live)
             reportPreferredWidth()
             Log.simulator.info("attached to \(device.name, privacy: .public) \(Int(device.screenSize.width))x\(Int(device.screenSize.height))")

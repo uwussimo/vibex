@@ -30,6 +30,12 @@ import Testing
         #expect(showing(terminalView) && showing(editorView))
         #expect(workspace.panes.terminal && workspace.panes.editor)
 
+        // A simulator booted on this Mac opens its own tab, which would keep the editor column.
+        func closeSimulatorTab() {
+            if workspace.editor.tabs.items.contains(where: { $0.tab == .simulator }) { workspace.editor.close(.simulator) }
+        }
+        closeSimulatorTab()
+
         // Last browser tab closes the editor column.
         let browserID = try #require(workspace.browserPane.tabs.first?.id)
         workspace.editor.close(.browser(browserID))
@@ -54,6 +60,7 @@ import Testing
         #expect(session.state.terminalClosed == true)
 
         // Both closed: the terminal column returns with "Nothing open".
+        closeSimulatorTab()
         workspace.editor.close(.browser(try #require(workspace.browserPane.tabs.first?.id)))
         await wait(0.8)
         #expect(showing(terminalView) && !showing(editorView))

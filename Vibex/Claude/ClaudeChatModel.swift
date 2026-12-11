@@ -456,7 +456,9 @@ final class ClaudeChatModel {
 
     private func start() {
         let process = Self.process(folder: folder, environment: environment, command: Self.commandLine(
-            binary: ClaudeCodeRegistrar.findClaude() ?? "claude", resume: sessionID, mode: mode, model: model, extra: extraArguments))
+            // The login shell below resolves a bare `claude` itself; looking it up here would run
+            // another login shell on the main actor.
+            binary: ClaudeBinary.known ?? "claude", resume: sessionID, mode: mode, model: model, extra: extraArguments))
         let stdin = Pipe(), stdout = Pipe(), stderr = Pipe()
         process.standardInput = stdin
         process.standardOutput = stdout
@@ -471,8 +473,10 @@ final class ClaudeChatModel {
         input = stdin.fileHandleForWriting
         let output = stdout.fileHandleForReading, errors = stderr.fileHandleForReading
         reader = Task { [weak self] in
+            // Both pipes drain at once, so a chatty stderr can't fill its pipe and stall stdout.
+            async let stderrText = Self.drain(errors)
             await Self.read(output) { event in self?.apply(event) }
-            let message = await Self.drain(errors)
+            let message = await stderrText
             self?.ended(process, message: message)
         }
     }

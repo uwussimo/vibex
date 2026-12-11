@@ -91,6 +91,15 @@ final class Runner {
         RunConfig.load(from: project.url) ?? RunDetector.detect(in: project.url)
     }
 
+    /// `resolveConfig()` off the main actor, for status polls that shouldn't read project files on it.
+    func resolveConfigInBackground() async -> RunConfig? {
+        await Self.resolveConfig(in: project.url)
+    }
+
+    @concurrent nonisolated private static func resolveConfig(in folder: URL) async -> RunConfig? {
+        RunConfig.load(from: folder) ?? RunDetector.detect(in: folder)
+    }
+
     // MARK: - Run / stop
 
     func run() {
@@ -278,10 +287,24 @@ final class Runner {
         Log.app.error("run failed: \(title, privacy: .public) — \(detail, privacy: .public)")
     }
 
-    /// Last lines of the transcript with terminal escapes removed.
-    func outputTail(lines: Int = 60) -> String {
-        guard let data = try? Data(contentsOf: logURL) else { return "" }
-        let text = Self.stripANSI(String(decoding: data, as: UTF8.self))
+    /// Last lines of the transcript with terminal escapes removed. Claude polls this through
+    /// `vibex_run_status` while xcodebuild writes tens of megabytes, so it reads only the end of
+    /// the file, off the main actor.
+    func outputTail(lines: Int = 60) async -> String {
+        await Self.tail(of: logURL, lines: lines)
+    }
+
+    @concurrent nonisolated static func tail(of url: URL, lines: Int) async -> String {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return "" }
+        defer { try? handle.close() }
+        guard let size = try? handle.seekToEnd() else { return "" }
+        // About 1 KB a line covers xcodebuild's longest compile commands.
+        let window = UInt64(min(max(lines, 1) * 1024, 1 << 20))
+        let start = size > window ? size - window : 0
+        guard (try? handle.seek(toOffset: start)) != nil, let data = try? handle.readToEnd() else { return "" }
+        var text = Self.stripANSI(String(decoding: data, as: UTF8.self))[...]
+        // Started mid-file: the first line (and any escape sequence in it) is only partly there.
+        if start > 0, let newline = text.firstIndex(of: "\n") { text = text[text.index(after: newline)...] }
         return text.split(separator: "\n", omittingEmptySubsequences: false).suffix(lines).joined(separator: "\n")
     }
 

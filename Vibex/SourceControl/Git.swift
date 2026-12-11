@@ -720,6 +720,8 @@ nonisolated struct GitRepository: Sendable {
         // Read stderr concurrently so a chatty command can't fill its pipe and deadlock.
         let errorData = ErrorBuffer()
         let errorReader = Thread { errorData.set(errors.fileHandleForReading.readDataToEndOfFile()) }
+        // Waited on below: run at the caller's priority so the wait isn't a priority inversion.
+        errorReader.qualityOfService = Thread.current.qualityOfService
         errorReader.start()
 
         var data = Data()
