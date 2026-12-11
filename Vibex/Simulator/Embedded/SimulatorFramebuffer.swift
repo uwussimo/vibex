@@ -16,11 +16,34 @@ final class SimulatorFramebuffer {
     private let callbackQueue = DispatchQueue(label: "com.yusuf.vibex.framebuffer", qos: .userInteractive)
     private let framePending = OSAllocatedUnfairLock(initialState: false)
 
+    nonisolated private static let screenAPI = [
+        "registerScreenCallbacksWithUUID:callbackQueue:frameCallback:surfacesChangedCallback:propertiesChangedCallback:",
+        "unregisterScreenCallbacksWithUUID:",
+    ]
+    nonisolated private static let legacyAPI = [
+        "registerCallbackWithUUID:ioSurfacesChangeCallback:",
+        "registerCallbackWithUUID:damageRectanglesCallback:",
+        "unregisterIOSurfacesChangeCallbackWithUUID:",
+        "unregisterDamageRectanglesCallbackWithUUID:",
+    ]
+
+    /// Nil when `renderable` has every callback either API needs; otherwise the first selector missing
+    /// (from the newer API), so a changed SimulatorKit is reported instead of crashing on first use.
+    nonisolated static func missingSelector(in renderable: AnyObject) -> String? {
+        if screenAPI.allSatisfy({ PrivateAPI.responds(renderable, to: $0) }) { return nil }
+        if legacyAPI.allSatisfy({ PrivateAPI.responds(renderable, to: $0) }) { return nil }
+        return screenAPI.first { !PrivateAPI.responds(renderable, to: $0) }
+    }
+
+    /// The renderable must have passed `missingSelector(in:)` (CoreSimulatorBridge.mainDisplay checks).
     init(renderable: SimDisplayRenderableProxy) {
         self.renderable = renderable
-        usesScreenAPI = (renderable as AnyObject).responds(to: NSSelectorFromString(
-            "registerScreenCallbacksWithUUID:callbackQueue:frameCallback:surfacesChangedCallback:propertiesChangedCallback:"))
-        surface = Self.pick(masked: renderable.maskedFramebufferSurface, primary: renderable.framebufferSurface ?? renderable.ioSurface)
+        let object = renderable as AnyObject
+        usesScreenAPI = Self.screenAPI.allSatisfy { PrivateAPI.responds(object, to: $0) }
+        surface = Self.pick(
+            masked: PrivateAPI.send(object, "maskedFramebufferSurface"),
+            primary: PrivateAPI.send(object, "framebufferSurface") ?? PrivateAPI.send(object, "ioSurface")
+        )
 
         let token = token
         let pending = framePending

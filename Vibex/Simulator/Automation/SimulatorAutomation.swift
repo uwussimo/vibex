@@ -94,6 +94,8 @@ final class SimulatorAutomation {
         let live = try live()
         let from = ratio(live, x: fromX, y: fromY)
         let to = ratio(live, x: toX, y: toY)
+        // From an MCP client: clamp, or a huge or non-finite value traps converting to Int or Duration.
+        let seconds = seconds.clamped(to: 0...30)
         let steps = max(6, Int(seconds * 60))
         let stepDelay = max(0.004, seconds / Double(steps))
         for step in 0...steps {
@@ -152,7 +154,7 @@ final class SimulatorAutomation {
             let ref = "f\(index + 1)"
             refs[ref] = node
             let name = node.label.isEmpty ? node.value : node.label
-            return "\(AXNode.shortRole(node.role)) \"\(name)\" [ref=\(ref)] (\(Int(node.frame.minX)),\(Int(node.frame.minY)) \(Int(node.frame.width))x\(Int(node.frame.height)))\(node.identifier.isEmpty ? "" : " id=\(node.identifier)")"
+            return "\(AXNode.shortRole(node.role)) \"\(name)\" [ref=\(ref)] (\(Int(saturating: node.frame.minX)),\(Int(saturating: node.frame.minY)) \(Int(saturating: node.frame.width))x\(Int(saturating: node.frame.height)))\(node.identifier.isEmpty ? "" : " id=\(node.identifier)")"
         }
         lastRefs.merge(refs) { _, new in new }
         return lines.joined(separator: "\n")
@@ -169,6 +171,8 @@ final class SimulatorAutomation {
         }
         guard let target else { throw ToolError(ref != nil ? "unknown ref \(ref!); call simulator_describe first" : "no element labelled \(label ?? "")") }
         let center = target.center
+        // An element off screen can report CGRect.null, whose origin is infinite.
+        guard center.x.isFinite, center.y.isFinite else { throw ToolError("that element has no position on screen") }
         try await tap(x: center.x, y: center.y)
         let name = target.label.isEmpty ? target.value : target.label
         return "Tapped \(AXNode.shortRole(target.role)) \"\(name)\" at (\(Int(center.x)), \(Int(center.y)))."

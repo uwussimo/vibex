@@ -68,15 +68,18 @@ enum Schema {
 
 extension Dictionary where Key == String, Value == Any {
     func string(_ key: String) -> String? { self[key] as? String }
+    /// Finite numbers only: "nan" and "inf" parse as Doubles, and they trap wherever they meet `Int(_:)`
+    /// or `Duration.seconds(_:)`.
     func double(_ key: String) -> Double? {
-        if let value = self[key] as? Double { return value }
-        if let value = self[key] as? Int { return Double(value) }
-        if let value = self[key] as? String { return Double(value) }
-        return nil
+        let value: Double? = if let value = self[key] as? Double { value }
+            else if let value = self[key] as? Int { Double(value) }
+            else if let value = self[key] as? String { Double(value) }
+            else { nil }
+        return value.flatMap { $0.isFinite ? $0 : nil }
     }
     func int(_ key: String) -> Int? {
         if let value = self[key] as? Int { return value }
-        if let value = self[key] as? Double { return Int(value) }
+        if let value = self[key] as? Double, value.isFinite { return Int(saturating: value) }
         return nil
     }
     func bool(_ key: String) -> Bool? { self[key] as? Bool }

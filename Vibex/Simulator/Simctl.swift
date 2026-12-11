@@ -173,10 +173,10 @@ nonisolated struct Simctl: Sendable {
         process.standardInput = input
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
-        try process.run()
+        let exit = try process.start()
         input.fileHandleForWriting.write(Data(text.utf8))
         try input.fileHandleForWriting.close()
-        process.waitUntilExit()
+        exit.wait()
     }
 
     private func run(_ executable: String, _ arguments: [String]) throws -> Data {

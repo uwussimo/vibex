@@ -378,8 +378,12 @@ enum CodeHighlight {
                 guard span.start + span.length <= utf16.count else { continue }
                 let lower = String(decoding: utf16[0..<span.start], as: UTF16.self).count
                 let length = String(decoding: utf16[span.start..<span.start + span.length], as: UTF16.self).count
-                let start = piece.index(piece.startIndex, offsetByCharacters: lower)
-                let end = piece.index(start, offsetByCharacters: length)
+                // A span that splits a grapheme (decomposed é, an emoji's modifier) counts one
+                // Character too many; stop at the end instead of indexing past it, which traps.
+                let characters = piece.characters
+                guard let start = characters.index(piece.startIndex, offsetBy: lower, limitedBy: piece.endIndex),
+                      let end = characters.index(start, offsetBy: length, limitedBy: piece.endIndex)
+                else { continue }
                 piece[start..<end].foregroundColor = SyntaxPalette.color(span.token)
             }
             result += piece

@@ -49,6 +49,8 @@ nonisolated struct HTTPRequestParser: Sendable {
             headers[name] = value
         }
         let length = Int(headers["content-length"] ?? "0") ?? 0
+        // Negative would make the body range run backwards, which traps; this is before the token check.
+        guard length >= 0 else { throw Failure.malformed }
         guard length <= Self.maxBodyBytes else { throw Failure.tooLarge }
         let bodyStart = headerEnd.upperBound
         guard buffer.count - (bodyStart - buffer.startIndex) >= length else { return nil }

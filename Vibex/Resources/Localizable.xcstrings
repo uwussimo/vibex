@@ -29678,6 +29678,34 @@
         }
       }
     },
+    "This Xcode's simulator works differently from what Vibex knows (%@ is missing). Check for a Vibex update." : {
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Симулятор этой версии Xcode устроен иначе, чем знает Vibex (нет %@). Проверьте, нет ли обновления Vibex."
+          }
+        },
+        "uz" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bu Xcode simulyatori Vibex bilganidan boshqacha ishlaydi (%@ yoʻq). Vibex yangilanishini tekshiring."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El simulador de este Xcode funciona de forma distinta a la que Vibex conoce (falta %@). Busca una actualización de Vibex."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "此 Xcode 的模拟器与 Vibex 已知的方式不同（缺少 %@）。请检查 Vibex 更新。"
+          }
+        }
+      }
+    },
     "Too large to show here (%@)." : {
       "localizations" : {
         "ru" : {

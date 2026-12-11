@@ -55,7 +55,11 @@ final class Runner {
     struct Launch: Equatable { var app: URL; var bundleID: String }
     private(set) var lastLaunch: Launch?
 
-    private unowned let window: MainWindowController
+    /// Weak: a run outlives its window when the project is closed mid-build (the build, the boot
+    /// wait and the launch are all async), and an unowned read after that traps.
+    @ObservationIgnored private weak var window: MainWindowController?
+    /// The project as it was while the window was open, for the log path once it has closed.
+    @ObservationIgnored private var lastProject: Project
     private var tabID: UUID?
     private var pollTask: Task<Void, Never>?
     private var previewTabID: UUID?
@@ -63,10 +67,14 @@ final class Runner {
 
     init(window: MainWindowController) {
         self.window = window
+        lastProject = window.project
     }
 
-    private var project: Project { window.project }
-    private var terminal: TerminalPaneViewController { window.workspace.terminalPane }
+    private var project: Project {
+        if let window { lastProject = window.project }
+        return lastProject
+    }
+    private var terminal: TerminalPaneViewController? { window?.workspace.terminalPane }
 
     var logURL: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -105,7 +113,7 @@ final class Runner {
     func stop(quietly: Bool = false) {
         pollTask?.cancel()
         pollTask = nil
-        if let tabID, terminal.isRunning(tabID) {
+        if let tabID, let terminal, terminal.isRunning(tabID) {
             terminal.terminate(tabID)
             if !quietly { phase = .stopped }
         } else if !quietly, phase.isActive {
@@ -116,7 +124,7 @@ final class Runner {
     // MARK: - Kinds
 
     private func runIOS(_ config: RunConfig) async {
-        let model = window.workspace.simulatorPane.model
+        guard let model = window?.workspace.simulatorPane.model else { return }
         await model.refresh()
         guard let device = model.selectedDevice else {
             fail(String(localized: "No simulator"), detail: String(localized: "Pick a device in the simulator header first."))
@@ -165,7 +173,7 @@ final class Runner {
     }
 
     private func installAndLaunch(app: URL, udid: String) async {
-        let model = window.workspace.simulatorPane.model
+        guard let model = window?.workspace.simulatorPane.model else { return }
         // Wait (up to a minute) for a boot that started with the build.
         for _ in 0..<60 {
             await model.refresh()
@@ -184,7 +192,7 @@ final class Runner {
             // An "after" for Compare once the first screen has had a moment to settle.
             Task { [weak self] in
                 try? await Task.sleep(for: .seconds(3))
-                await self?.window.workspace.simulatorPane.captureSnapshot(label: String(localized: "After run"))
+                await self?.window?.workspace.simulatorPane.captureSnapshot(label: String(localized: "After run"))
             }
         } catch {
             fail(String(localized: "Launch failed"), detail: error.localizedDescription)
@@ -231,6 +239,7 @@ final class Runner {
 
     private func serverIsUp(_ url: URL) {
         phase = .serving(url)
+        guard let window else { return }
         let browser = window.workspace.browserPane
         if let previewTabID, let tab = browser.tab(withID: previewTabID) {
             tab.load(url)
@@ -244,6 +253,7 @@ final class Runner {
     // MARK: - Helpers
 
     private func startTab(_ command: String, onExit: @escaping (Int32?) -> Void) {
+        guard let terminal else { return }
         try? FileManager.default.removeItem(at: logURL)
         tabID = terminal.runProcessTab(
             title: String(localized: "Run"),
@@ -259,12 +269,12 @@ final class Runner {
 
     private func succeed(_ message: String) {
         phase = .succeeded(message)
-        window.toast.show(title: message, message: project.name)
+        window?.toast.show(title: message, message: project.name)
     }
 
     private func fail(_ title: String, detail: String) {
         phase = .failed(title)
-        window.toast.show(title: title, message: detail)
+        window?.toast.show(title: title, message: detail)
         Log.app.error("run failed: \(title, privacy: .public) — \(detail, privacy: .public)")
     }
 

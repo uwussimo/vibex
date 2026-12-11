@@ -10,6 +10,11 @@ nonisolated enum Toolchain {
             fileManager.fileExists(atPath: "\(path)/Library/PrivateFrameworks/SimulatorKit.framework")
         }
         if let env = ProcessInfo.processInfo.environment["DEVELOPER_DIR"], isXcode(env) { return env }
+        // `xcode-select -s` keeps its choice in this symlink. Reading it starts no process, which
+        // matters here: this initializer runs on the main thread, inside dispatch_once.
+        if let link = try? fileManager.destinationOfSymbolicLink(atPath: "/var/db/xcode_select_link"), isXcode(link) {
+            return link
+        }
         if let data = try? Shell.run("/usr/bin/xcode-select", ["-p"]),
            let path = String(data: data, encoding: .utf8)?.trimmingCharacters(in: .whitespacesAndNewlines),
            isXcode(path) {
