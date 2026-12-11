@@ -64,7 +64,8 @@ final class DesignCanvasModel {
     }
 
     func zoom(to scale: Double, around anchor: CGPoint, animated: Bool = false) {
-        let new = min(max(scale, Self.zoomRange.lowerBound), Self.zoomRange.upperBound)
+        // NaN-proof: a NaN zoom would reach the dot grid's Int(_:) and CALayer frames, both of which trap.
+        let new = scale.clamped(to: Self.zoomRange)
         let applied = new / zoom
         offset.width = anchor.x - (anchor.x - offset.width) * applied
         offset.height = anchor.y - (anchor.y - offset.height) * applied

@@ -306,7 +306,7 @@ final class QAExecution {
             let deadline = Date.now.addingTimeInterval(timeout)
             while true {
                 if let tree = await device.treeIfReady(), !QAMatcher.matches(selector, in: tree, screen: device.screen).isEmpty { return }
-                if Date.now > deadline { throw QAFailure(String(localized: "Scrolled for \(Int(timeout)) seconds and didn't find \(selector.summary).")) }
+                if Date.now > deadline { throw QAFailure(String(localized: "Scrolled for \(Int(saturating: timeout)) seconds and didn't find \(selector.summary).")) }
                 // Scrolling down moves the content up.
                 await swipe(Self.opposite(direction), short: true)
                 await device.settle(timeout: 1.5)
@@ -329,7 +329,7 @@ final class QAExecution {
                     let gone = notVisible.map { QAMatcher.matches($0, in: tree, screen: device.screen).isEmpty } ?? true
                     if seen, gone { return }
                 }
-                if Date.now > deadline { throw QAFailure(String(localized: "Waited \(Int(timeout)) seconds for \(visible?.summary ?? notVisible?.summary ?? String(localized: "it")).")) }
+                if Date.now > deadline { throw QAFailure(String(localized: "Waited \(Int(saturating: timeout)) seconds for \(visible?.summary ?? notVisible?.summary ?? String(localized: "it")).")) }
                 try await Task.sleep(for: .milliseconds(400))
             }
         case let .takeScreenshot(name):

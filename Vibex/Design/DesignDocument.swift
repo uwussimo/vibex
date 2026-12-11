@@ -438,8 +438,13 @@ nonisolated struct DesignDevice: Equatable, Sendable {
     init(_ value: Any?, height requested: Any? = nil) {
         var device: DesignDevice
         if let object = value as? [String: Any] {
-            let width = (object["width"] as? Double) ?? (object["width"] as? Int).map(Double.init) ?? 1200
-            device = DesignDevice(name: "\(Int(width))", width: width, height: (object["height"] as? Double) ?? (object["height"] as? Int).map(Double.init), chrome: .none)
+            // A design file is written by hand or by an agent: keep sizes real, so a stray 1e300
+            // can't trap in Int(_:) or lay out a canvas no view can hold.
+            func size(_ value: Any?) -> Double? {
+                ((value as? Double) ?? (value as? Int).map(Double.init)).map { $0.clamped(to: 1...20_000) }
+            }
+            let width = size(object["width"]) ?? 1200
+            device = DesignDevice(name: "\(Int(width))", width: width, height: size(object["height"]), chrome: .none)
         } else {
             switch (value as? String)?.lowercased() ?? "iphone" {
             case "iphone-small", "iphone-se": device = DesignDevice(name: "iPhone SE", width: 375, height: 667, chrome: .phone)

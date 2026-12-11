@@ -153,7 +153,7 @@ nonisolated enum QAFlowParser {
             return .unsupported(String(localized: "A step that isn't one command"))
         }
         let options = argument as? [String: Any] ?? [:]
-        func number(_ key: String) -> Double? { (options[key] as? Double) ?? (options[key] as? Int).map(Double.init) }
+        func number(_ key: String) -> Double? { ((options[key] as? Double) ?? (options[key] as? Int).map(Double.init)).flatMap { $0.isFinite ? $0 : nil } }
         // Maestro's timeouts are in milliseconds.
         func timeout(_ fallback: Double) -> Double { number("timeout").map { $0 / 1000 } ?? fallback }
 
