@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.12.3",
+  "name": "Vibex 2.12.3",
+  "date": "2026-12-11T10:13:04Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.3",
+  "body": "Clicking the simulator no longer crashes Vibex, plus fixes for other crashes and slowdowns.\n\n**Simulator**\n- Clicking, dragging or scrolling on the simulator no longer crashes the app. On Xcode 26, SimulatorKit builds no message for a drag, and Vibex used to pass that empty message on. A move is now sent as a touch at the new spot, and an empty message is never sent.\n- Xcode 27 support: touches and typing now go through Xcode 27's new simulator input service, since Xcode 27 turned off the old one. Home and Lock still work. Two-finger pinch isn't available on Xcode 27 yet.\n- If a new Xcode changes the simulator's private interfaces, the pane shows an \"unsupported Xcode\" message instead of crashing.\n- The simulator stops drawing while its tab is hidden or the window is covered or minimized.\n\n**Stability**\n- Fixed a possible crash at launch while Vibex looked up Xcode's location.\n- Closing a project while an iOS run is in progress no longer crashes.\n- Malformed requests to the MCP server, and odd numbers from tools, no longer crash the app.\n\n**Speed**\n- A command that prints a lot of error output can no longer hang Vibex.\n- New windows no longer wait on your login shell to find `claude`.\n- File changes during builds are handled in the background, and the Files sidebar re-lists folders in the background.\n- `vibex_run_status` reads only the end of a long build log.\n- Closed windows no longer leave work running in the background.\n",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.3/Vibex-2.12.3.dmg"
+ },
+ {
   "tag": "v2.12.2",
   "name": "Vibex 2.12.2",
   "date": "2026-12-09T13:14:29Z",
