@@ -1,0 +1,36 @@
+{
+  "name": "Commit — sheet",
+  "group": "Main",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$background",
+  "root": { "type": "layer", "width": "fill", "height": "fill", "children": [
+    { "type": "column", "width": "fill", "height": "fill", "place": "top", "padding": [64, 20, 0, 20], "gap": "$md", "children": [
+      { "type": "text", "text": "Changes", "style": "headline" },
+      { "type": "text", "text": "Adds a flame that grows with the streak, shows the count under each habit, and moves the checkmark so long names fit.", "style": "body" }
+    ] },
+    { "type": "row", "width": "fill", "height": "fill", "fill": "$scrim", "place": "center" },
+    { "name": "Sheet", "type": "column", "width": "fill", "place": "bottom", "padding": [8, 24, 40, 24], "gap": "$xl", "radius": 36, "fill": "$background", "children": [
+      { "type": "row", "width": "fill", "justify": "center", "children": [ { "type": "row", "width": 36, "height": 5, "radius": "full", "fill": "$borderStrong" } ] },
+      { "type": "column", "width": "fill", "gap": "$xs", "children": [
+        { "type": "text", "text": "Commit 5 files", "style": "largeTitle" },
+        { "type": "text", "text": "+64 −19 on feat/streaks", "style": "subhead" } ] },
+      { "type": "column", "width": "fill", "gap": "$sm", "children": [
+        { "type": "text", "text": "Message, written by Claude", "style": "caption" },
+        { "type": "column", "width": "fill", "padding": "$lg", "radius": "$md", "fill": "$card", "border": { "color": "$borderStrong", "width": 1 }, "gap": "$xs", "children": [
+          { "type": "text", "text": "Add streak flames to the Today list", "style": "headline" },
+          { "type": "text", "text": "The flame grows with the streak and the count sits under each habit's name.", "style": "subhead" } ] }
+      ] },
+      { "type": "column", "width": "fill", "children": [
+        { "type": "divider" },
+        { "type": "row", "width": "fill", "padding": [16, 0], "gap": "$md", "align": "center", "children": [
+          { "type": "column", "width": "fill", "gap": "$xxs", "children": [
+            { "type": "text", "text": "Push to GitHub", "style": "body" },
+            { "type": "text", "text": "origin/feat/streaks", "style": "caption" } ] },
+          { "type": "toggle", "isOn": true } ] },
+        { "type": "divider" }
+      ] },
+      { "type": "Button", "props": { "label": "Commit and push" }, "width": "fill" }
+    ] }
+  ] }
+}

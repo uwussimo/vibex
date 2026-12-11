@@ -1,0 +1,43 @@
+{
+  "name": "Done — task finished",
+  "group": "Main",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "name": "Hero", "type": "column", "width": "fill", "style": "hero", "radius": 32, "padding": [60, 20, 28, 20], "gap": "$xl", "children": [
+      { "type": "CircleButton", "variant": "glass", "props": { "icon": "xmark" } },
+      { "type": "column", "gap": "$sm", "children": [
+        { "type": "row", "gap": "$sm", "align": "center", "children": [
+          { "type": "icon", "icon": "checkmark.circle.fill", "size": 17, "color": "#7FD3A4" },
+          { "type": "text", "text": "Finished in 4 min 12 s", "size": 15, "color": "$onDarkMuted" } ] },
+        { "type": "text", "text": "Streak flames are live on iPhone 17 Pro.", "size": 36, "tracking": -1, "lineHeight": 1.1, "color": "$onDark" }
+      ] },
+      { "type": "row", "width": "fill", "gap": "$md", "children": [
+        { "type": "column", "width": "fill", "gap": "$sm", "align": "center", "children": [
+          { "type": "column", "width": "fill", "height": 120, "radius": "$md", "fill": "$glass", "border": { "color": "$glassEdge", "width": 1 }, "padding": "$md", "gap": "$sm", "children": [
+            { "type": "text", "text": "Morning run", "size": 13, "color": "$onDark" },
+            { "type": "row", "width": "fill", "height": 6, "radius": "full", "fill": "$glassStrong" },
+            { "type": "row", "width": 80, "height": 6, "radius": "full", "fill": "$glassStrong" } ] },
+          { "type": "text", "text": "Before", "size": 13, "color": "$onDarkMuted" } ] },
+        { "type": "column", "width": "fill", "gap": "$sm", "align": "center", "children": [
+          { "type": "column", "width": "fill", "height": 120, "radius": "$md", "fill": "$paper", "padding": "$md", "gap": "$sm", "children": [
+            { "type": "text", "text": "Morning run", "size": 13, "weight": "semibold", "color": "$ink" },
+            { "type": "row", "gap": "$xs", "align": "center", "children": [
+              { "type": "icon", "icon": "flame.fill", "size": 13, "color": "#B8461A" },
+              { "type": "text", "text": "12-day streak", "size": 13, "color": "#B8461A" } ] } ] },
+          { "type": "text", "text": "After", "size": 13, "color": "$onDark" } ] }
+      ] }
+    ] },
+    { "type": "column", "width": "fill", "padding": [24, 20, 0, 20], "gap": "$lg", "children": [
+      { "type": "StatusLine", "props": { "label": "Build passed on iPhone 17 Pro" } },
+      { "type": "StatusLine", "props": { "label": "148 tests passed" } },
+      { "type": "StatusLine", "props": { "icon": "doc.on.doc", "label": "5 files changed · +64 −19", "tone": "$text" } }
+    ] },
+    { "type": "spacer" },
+    { "type": "column", "width": "fill", "padding": [0, 20, 40, 20], "gap": "$sm", "children": [
+      { "type": "Button", "props": { "label": "Review and commit" }, "width": "fill" },
+      { "type": "Button", "variant": "plain", "props": { "label": "Ask for a change" }, "width": "fill", "height": 44 }
+    ] }
+  ] }
+}

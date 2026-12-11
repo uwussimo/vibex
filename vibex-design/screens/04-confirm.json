@@ -1,0 +1,29 @@
+{
+  "name": "Confirm code",
+  "group": "Onboarding",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "OnboardBar", "props": { "w": 120, "step": "2 of 4" } },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [24, 24, 24, 24], "gap": "$sm", "children": [
+      { "type": "text", "text": "Does your Mac show this code?", "style": "largeTitle" },
+      { "type": "text", "text": "Matching codes mean nobody is listening in between.", "style": "subhead" },
+      { "type": "row", "height": 24 },
+      { "type": "row", "width": "fill", "gap": "$sm", "align": "center", "children": [
+        { "type": "CodeDigit", "props": { "d": "4" } },
+        { "type": "CodeDigit", "props": { "d": "8" } },
+        { "type": "CodeDigit", "props": { "d": "2" } },
+        { "type": "row", "width": 12, "height": 2, "radius": "full", "fill": "$borderStrong" },
+        { "type": "CodeDigit", "props": { "d": "9" } },
+        { "type": "CodeDigit", "props": { "d": "1" } },
+        { "type": "CodeDigit", "props": { "d": "3" } }
+      ] },
+      { "type": "row", "width": "fill", "gap": "$sm", "align": "center", "padding": [16, 0], "children": [
+        { "type": "icon", "icon": "laptopcomputer", "size": 15, "color": "$muted" },
+        { "type": "text", "text": "Showing on MacBook Pro now", "style": "subhead" } ] },
+      { "type": "spacer" },
+      { "type": "Button", "props": { "label": "Yes, they match" }, "width": "fill" },
+      { "type": "Button", "variant": "plain", "props": { "label": "They don't match" }, "width": "fill", "height": 44 }
+    ] }
+  ] }
+}

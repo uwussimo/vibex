@@ -1,0 +1,33 @@
+{
+  "name": "Sessions — all quiet",
+  "group": "Main",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "name": "Hero", "type": "column", "width": "fill", "height": 400, "style": "hero", "radius": 32, "padding": [60, 20, 28, 20], "justify": "between", "children": [
+      { "type": "row", "width": "fill", "align": "center", "justify": "between", "children": [
+        { "type": "row", "gap": "$sm", "align": "center", "padding": ["$sm", "$md"], "radius": "full", "fill": "$glass", "border": { "color": "$glassEdge", "width": 1 }, "children": [
+          { "type": "icon", "icon": "laptopcomputer", "size": 14, "color": "$onDark" },
+          { "type": "text", "text": "MacBook Pro", "size": 15, "color": "$onDark" },
+          { "type": "icon", "icon": "chevron.down", "size": 10, "color": "$onDark" } ] },
+        { "type": "CircleButton", "variant": "glass", "props": { "icon": "gearshape" } }
+      ] },
+      { "type": "column", "gap": "$sm", "children": [
+        { "type": "text", "text": "All quiet.", "size": 40, "tracking": -1.2, "color": "$onDark" },
+        { "type": "text", "text": "Claude finished 4 tasks today. Nothing is waiting for you.", "size": 17, "lineHeight": 1.35, "color": "$onDarkMuted" }
+      ] }
+    ] },
+    { "type": "column", "width": "fill", "padding": [24, 20, 0, 20], "children": [
+      { "type": "SectionTitle", "props": { "title": "Finished today", "meta": "4" } },
+      { "type": "InboxRow", "props": { "icon": "checkmark.circle", "title": "Streak flames", "detail": "habits-ios · build and tests passed", "action": "Review", "tone": "$green" } },
+      { "type": "divider" },
+      { "type": "InboxRow", "props": { "icon": "checkmark.circle", "title": "Pricing above the fold", "detail": "habits-web · committed at 11:20", "action": "Open", "tone": "$green" } }
+    ] },
+    { "type": "spacer" },
+    { "type": "column", "width": "fill", "padding": [0, 20, 12, 20], "children": [
+      { "type": "Button", "props": { "label": "Give Claude a task" }, "icon": "plus", "width": "fill" } ] },
+    { "type": "TabBar" },
+    { "type": "row", "height": 20 }
+  ] }
+}

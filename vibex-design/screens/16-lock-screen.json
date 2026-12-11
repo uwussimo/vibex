@@ -1,0 +1,129 @@
+{
+ "name": "Lock Screen",
+ "group": "Main",
+ "device": "iphone",
+ "safeArea": false,
+ "background": "$dusk",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "style": "hero",
+  "padding": [
+   72,
+   12,
+   40,
+   12
+  ],
+  "gap": "$md",
+  "children": [
+   {
+    "type": "column",
+    "width": "fill",
+    "align": "center",
+    "gap": 0,
+    "children": [
+     {
+      "type": "text",
+      "text": "Friday 11 December",
+      "size": 17,
+      "color": "$onDarkMuted"
+     },
+     {
+      "type": "text",
+      "text": "9:41",
+      "size": 96,
+      "weight": "semibold",
+      "tracking": -3,
+      "color": "$onDark"
+     }
+    ]
+   },
+   {
+    "type": "spacer"
+   },
+   {
+    "name": "Live Activity",
+    "type": "column",
+    "width": "fill",
+    "gap": "$md",
+    "padding": "$lg",
+    "radius": "$lg",
+    "fill": "#17171ACC",
+    "border": {
+     "color": "$glassEdge",
+     "width": 1
+    },
+    "children": [
+     {
+      "type": "row",
+      "width": "fill",
+      "gap": "$md",
+      "align": "center",
+      "children": [
+       {
+        "type": "AppIcon",
+        "props": {
+         "size": 38
+        }
+       },
+       {
+        "type": "column",
+        "width": "fill",
+        "gap": 0,
+        "children": [
+         {
+          "type": "text",
+          "text": "habits-ios · step 4 of 7",
+          "size": 15,
+          "color": "$onDark"
+         },
+         {
+          "type": "text",
+          "text": "Editing HabitRow.swift",
+          "size": 13,
+          "color": "$onDarkMuted"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "2:41",
+        "size": 15,
+        "color": "$onDark"
+       }
+      ]
+     },
+     {
+      "type": "row",
+      "width": "fill",
+      "height": 4,
+      "radius": "full",
+      "fill": "$glassStrong",
+      "children": [
+       {
+        "type": "row",
+        "width": 180,
+        "height": 4,
+        "radius": "full",
+        "fill": "$onDark"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "LockNotice",
+    "props": {
+     "title": "api wants to edit .env.example",
+     "body": "+ RATE_LIMIT_WINDOW=60",
+     "when": "2m ago"
+    }
+   },
+   {
+    "type": "row",
+    "height": 24
+   }
+  ]
+ }
+}

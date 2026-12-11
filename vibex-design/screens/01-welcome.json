@@ -1,0 +1,115 @@
+{
+ "name": "Welcome",
+ "group": "Onboarding",
+ "device": "iphone",
+ "safeArea": false,
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "children": [
+   {
+    "name": "Hero",
+    "type": "column",
+    "width": "fill",
+    "height": 380,
+    "style": "hero",
+    "radius": 32,
+    "padding": [
+     96,
+     24,
+     28,
+     24
+    ],
+    "gap": "$md",
+    "justify": "end",
+    "children": [
+     {
+      "type": "row",
+      "gap": "$md",
+      "align": "center",
+      "children": [
+       {
+        "type": "AppIcon",
+        "props": {
+         "size": 62
+        }
+       },
+       {
+        "type": "Wordmark",
+        "props": {
+         "size": 44,
+         "color": "$onDark"
+        }
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Claude builds on your Mac. You keep up from your phone.",
+      "size": 28,
+      "tracking": -0.6,
+      "lineHeight": 1.15,
+      "color": "$onDark"
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "height": "fill",
+    "padding": [
+     32,
+     24,
+     40,
+     24
+    ],
+    "gap": "$xl",
+    "children": [
+     {
+      "type": "FeatureRow",
+      "props": {
+       "icon": "hand.tap",
+       "title": "Approve in a tap",
+       "detail": "Commands wait for you, wherever you are."
+      }
+     },
+     {
+      "type": "FeatureRow",
+      "props": {
+       "icon": "iphone",
+       "title": "See the app as it's built",
+       "detail": "The simulator on your Mac, live on your phone."
+      }
+     },
+     {
+      "type": "FeatureRow",
+      "props": {
+       "icon": "lock",
+       "title": "Private by design",
+       "detail": "Your Mac is the server. Code never leaves it."
+      }
+     },
+     {
+      "type": "spacer"
+     },
+     {
+      "type": "Button",
+      "props": {
+       "label": "Find my Mac"
+      },
+      "width": "fill"
+     },
+     {
+      "type": "text",
+      "text": "Needs Vibex 2.9 or later on your Mac.",
+      "style": "caption",
+      "textAlign": "center",
+      "width": "fill"
+     }
+    ]
+   }
+  ]
+ }
+}

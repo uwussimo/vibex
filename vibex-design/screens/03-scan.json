@@ -1,0 +1,28 @@
+{
+  "name": "Scan code",
+  "group": "Onboarding",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$dusk",
+  "root": { "type": "layer", "width": "fill", "height": "fill", "children": [
+    { "type": "column", "width": "fill", "height": "fill", "style": "hero", "place": "center" },
+    { "type": "CircleButton", "variant": "glass", "props": { "icon": "xmark" }, "place": "topLeft", "x": 20, "y": 60 },
+    { "type": "layer", "width": 248, "height": 248, "place": "center", "y": -40, "children": [
+      { "type": "row", "width": 248, "height": 248, "radius": 36, "fill": "$glass", "place": "center" },
+      { "type": "row", "width": 48, "height": 4, "radius": "full", "fill": "$onDark", "place": "topLeft", "x": 16, "y": 16 },
+      { "type": "row", "width": 4, "height": 48, "radius": "full", "fill": "$onDark", "place": "topLeft", "x": 16, "y": 16 },
+      { "type": "row", "width": 48, "height": 4, "radius": "full", "fill": "$onDark", "place": "topRight", "x": -16, "y": 16 },
+      { "type": "row", "width": 4, "height": 48, "radius": "full", "fill": "$onDark", "place": "topRight", "x": -16, "y": 16 },
+      { "type": "row", "width": 48, "height": 4, "radius": "full", "fill": "$onDark", "place": "bottomLeft", "x": 16, "y": -16 },
+      { "type": "row", "width": 4, "height": 48, "radius": "full", "fill": "$onDark", "place": "bottomLeft", "x": 16, "y": -16 },
+      { "type": "row", "width": 48, "height": 4, "radius": "full", "fill": "$onDark", "place": "bottomRight", "x": -16, "y": -16 },
+      { "type": "row", "width": 4, "height": 48, "radius": "full", "fill": "$onDark", "place": "bottomRight", "x": -16, "y": -16 }
+    ] },
+    { "type": "column", "width": "fill", "place": "bottom", "padding": [0, 24, 48, 24], "gap": "$xl", "children": [
+      { "type": "column", "width": "fill", "gap": "$sm", "children": [
+        { "type": "text", "text": "Scan the code on your Mac", "size": 28, "tracking": -0.6, "color": "$onDark", "textAlign": "center", "width": "fill" },
+        { "type": "text", "text": "Vibex › Settings › Remote Access", "size": 15, "color": "$onDarkMuted", "textAlign": "center", "width": "fill" } ] },
+      { "type": "Button", "variant": "glass", "props": { "label": "Type the code instead" }, "width": "fill" }
+    ] }
+  ] }
+}

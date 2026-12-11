@@ -1,0 +1,2221 @@
+{
+ "name": "Vibex Mobile",
+ "font": "Google Sans",
+ "tokens": {
+  "background": "#FBFBF9",
+  "surface": "#F4F3F0",
+  "raised": "#EBEAE6",
+  "card": "#FFFFFF",
+  "terminal": "#F7F6F3",
+  "text": "#17171A",
+  "muted": "#615F66",
+  "faint": "#7A7980",
+  "border": "#E4E2DD",
+  "borderStrong": "#D3D1CB",
+  "primary": "#17171A",
+  "onPrimary": "#FFFFFF",
+  "paper": "#FBFBF9",
+  "ink": "#17171A",
+  "dusk": "#1D232B",
+  "duskMid": "#3A4654",
+  "duskLight": "#7D8A97",
+  "onDark": "#FFFFFF",
+  "onDarkMuted": "#FFFFFFC7",
+  "glass": "#FFFFFF1F",
+  "glassStrong": "#FFFFFF24",
+  "glassEdge": "#FFFFFF38",
+  "material": "#FBFBF9E6",
+  "scrim": "#17171A66",
+  "green": "#1F7546",
+  "greenSoft": "#1F75460F",
+  "orange": "#A8561A",
+  "orangeSoft": "#A8561A14",
+  "orangeOnDark": "#F2B27A",
+  "red": "#C23B33",
+  "redSoft": "#C23B330D",
+  "link": "#2F6FDB",
+  "clear": "#00000000",
+  "radii": {
+   "xs": 4,
+   "sm": 8,
+   "md": 14,
+   "lg": 22,
+   "xl": 28
+  },
+  "spacing": {
+   "xxs": 2,
+   "xs": 4,
+   "sm": 8,
+   "md": 12,
+   "lg": 16,
+   "xl": 24,
+   "xxl": 32,
+   "xxxl": 48
+  }
+ },
+ "styles": {
+  "display": {
+   "size": 40,
+   "weight": "regular",
+   "tracking": -1.2,
+   "lineHeight": 1.08,
+   "color": "$text"
+  },
+  "largeTitle": {
+   "size": 32,
+   "weight": "regular",
+   "tracking": -0.8,
+   "lineHeight": 1.1,
+   "color": "$text"
+  },
+  "title": {
+   "size": 22,
+   "weight": "regular",
+   "tracking": -0.4,
+   "color": "$text"
+  },
+  "headline": {
+   "size": 17,
+   "weight": "semibold",
+   "tracking": -0.2,
+   "color": "$text"
+  },
+  "body": {
+   "size": 17,
+   "tracking": -0.2,
+   "lineHeight": 1.35,
+   "color": "$text"
+  },
+  "subhead": {
+   "size": 15,
+   "color": "$muted",
+   "lineHeight": 1.35
+  },
+  "caption": {
+   "size": 13,
+   "color": "$muted"
+  },
+  "mono": {
+   "size": 13,
+   "font": "mono",
+   "lineHeight": 1.45,
+   "color": "$text"
+  },
+  "hero": {
+   "fill": {
+    "gradient": [
+     "#141920",
+     "#262F39",
+     "#3F4B58"
+    ],
+    "angle": 180
+   }
+  }
+ },
+ "components": {
+  "Wordmark": {
+   "type": "text",
+   "text": "vibex",
+   "size": "{{size}}",
+   "weight": "bold",
+   "tracking": -1.6,
+   "color": "{{color}}",
+   "props": {
+    "size": 44,
+    "color": "$text"
+   },
+   "preview": {
+    "width": 160
+   }
+  },
+  "Button": {
+   "type": "button",
+   "text": "{{label}}",
+   "variant": "primary",
+   "fill": "$primary",
+   "color": "$onPrimary",
+   "size": 17,
+   "weight": "semibold",
+   "radius": "full",
+   "height": 54,
+   "padding": [
+    0,
+    "$xl"
+   ],
+   "props": {
+    "label": "Allow"
+   },
+   "variants": {
+    "secondary": {
+     "fill": "$card",
+     "color": "$text",
+     "border": {
+      "color": "$borderStrong",
+      "width": 1
+     }
+    },
+    "onDark": {
+     "fill": "$paper",
+     "color": "$ink"
+    },
+    "glass": {
+     "fill": "$glassStrong",
+     "color": "$onDark",
+     "border": {
+      "color": "$glassEdge",
+      "width": 1
+     }
+    },
+    "plain": {
+     "fill": "$clear",
+     "color": "$text",
+     "variant": "ghost"
+    },
+    "pill": {
+     "fill": "$card",
+     "color": "$text",
+     "border": {
+      "color": "$borderStrong",
+      "width": 1
+     },
+     "height": 44,
+     "size": 15,
+     "padding": [
+      0,
+      "$lg"
+     ]
+    }
+   }
+  },
+  "CircleButton": {
+   "type": "row",
+   "width": 48,
+   "height": 48,
+   "radius": "full",
+   "fill": "$material",
+   "align": "center",
+   "justify": "center",
+   "border": {
+    "color": "$border",
+    "width": 1
+   },
+   "shadow": "sm",
+   "props": {
+    "icon": "chevron.left"
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "{{icon}}",
+     "size": 18,
+     "color": "$text"
+    }
+   ],
+   "variants": {
+    "glass": {
+     "fill": "$glassStrong",
+     "border": {
+      "color": "$glassEdge",
+      "width": 1
+     },
+     "children": [
+      {
+       "type": "icon",
+       "icon": "{{icon}}",
+       "size": 18,
+       "color": "$onDark"
+      }
+     ]
+    }
+   },
+   "preview": {
+    "width": 64
+   }
+  },
+  "GlassTile": {
+   "type": "column",
+   "width": "fill",
+   "height": 116,
+   "padding": "$lg",
+   "radius": "$lg",
+   "fill": "$glass",
+   "justify": "between",
+   "border": {
+    "color": "$glassEdge",
+    "width": 1
+   },
+   "props": {
+    "icon": "apple.terminal",
+    "label": "Terminal"
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "{{icon}}",
+     "size": 24,
+     "color": "$onDark"
+    },
+    {
+     "type": "text",
+     "text": "{{label}}",
+     "size": 17,
+     "color": "$onDark"
+    }
+   ],
+   "preview": {
+    "width": 180
+   }
+  },
+  "SectionTitle": {
+   "type": "row",
+   "width": "fill",
+   "align": "end",
+   "props": {
+    "title": "Working now",
+    "meta": ""
+   },
+   "children": [
+    {
+     "type": "text",
+     "text": "{{title}}",
+     "style": "title",
+     "width": "fill"
+    },
+    {
+     "type": "text",
+     "text": "{{meta}}",
+     "style": "caption"
+    }
+   ]
+  },
+  "SessionRow": {
+   "type": "column",
+   "width": "fill",
+   "gap": "$md",
+   "padding": [
+    "$lg",
+    0
+   ],
+   "props": {
+    "icon": "iphone",
+    "project": "habits-ios",
+    "step": "Editing HabitRow.swift",
+    "time": "2:41",
+    "progress": 150,
+    "steps": "4 of 7"
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": "fill",
+     "gap": "$md",
+     "align": "center",
+     "children": [
+      {
+       "type": "row",
+       "width": 52,
+       "height": 52,
+       "radius": "full",
+       "fill": "$surface",
+       "border": {
+        "color": "$border",
+        "width": 1
+       },
+       "align": "center",
+       "justify": "center",
+       "children": [
+        {
+         "type": "icon",
+         "icon": "{{icon}}",
+         "size": 20,
+         "color": "$text"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{project}}",
+         "style": "body"
+        },
+        {
+         "type": "text",
+         "text": "{{step}}",
+         "style": "subhead",
+         "lines": 1
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "{{time}}",
+       "style": "caption"
+      },
+      {
+       "type": "icon",
+       "icon": "chevron.right",
+       "size": 13,
+       "color": "$faint"
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "width": "fill",
+     "gap": "$md",
+     "align": "center",
+     "padding": [
+      0,
+      0,
+      0,
+      64
+     ],
+     "children": [
+      {
+       "type": "row",
+       "width": "fill",
+       "height": 3,
+       "radius": "full",
+       "fill": "$raised",
+       "children": [
+        {
+         "type": "row",
+         "width": "{{progress}}",
+         "height": 3,
+         "radius": "full",
+         "fill": "$primary"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "{{steps}}",
+       "style": "caption"
+      }
+     ]
+    }
+   ]
+  },
+  "InfoRow": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$lg",
+   "padding": [
+    "$lg",
+    0
+   ],
+   "align": "center",
+   "props": {
+    "label": "Route",
+    "value": "Direct, 18 ms",
+    "action": "Change"
+   },
+   "children": [
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{label}}",
+       "style": "subhead"
+      },
+      {
+       "type": "text",
+       "text": "{{value}}",
+       "style": "body"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "variant": "pill",
+     "props": {
+      "label": "{{action}}"
+     }
+    }
+   ],
+   "variants": {
+    "readonly": {
+     "children": [
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{label}}",
+         "style": "subhead"
+        },
+        {
+         "type": "text",
+         "text": "{{value}}",
+         "style": "body"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "StepRow": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$lg",
+   "padding": [
+    "$md",
+    0
+   ],
+   "align": "start",
+   "props": {
+    "icon": "doc.text.magnifyingglass",
+    "title": "Read TodayView.swift",
+    "detail": "214 lines",
+    "time": "0:08"
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": 36,
+     "height": 36,
+     "radius": "full",
+     "fill": "$surface",
+     "align": "center",
+     "justify": "center",
+     "children": [
+      {
+       "type": "icon",
+       "icon": "{{icon}}",
+       "size": 15,
+       "color": "$text"
+      }
+     ]
+    },
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{title}}",
+       "style": "body"
+      },
+      {
+       "type": "text",
+       "text": "{{detail}}",
+       "style": "subhead"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "{{time}}",
+     "style": "caption"
+    }
+   ],
+   "variants": {
+    "now": {
+     "children": [
+      {
+       "type": "row",
+       "width": 36,
+       "height": 36,
+       "radius": "full",
+       "fill": "$primary",
+       "align": "center",
+       "justify": "center",
+       "children": [
+        {
+         "type": "icon",
+         "icon": "{{icon}}",
+         "size": 15,
+         "color": "$onPrimary"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{title}}",
+         "style": "headline"
+        },
+        {
+         "type": "text",
+         "text": "{{detail}}",
+         "style": "subhead"
+        }
+       ]
+      },
+      {
+       "type": "text",
+       "text": "{{time}}",
+       "style": "caption"
+      }
+     ]
+    }
+   }
+  },
+  "ApprovalCard": {
+   "type": "column",
+   "width": "fill",
+   "gap": "$lg",
+   "padding": "$xl",
+   "radius": "$xl",
+   "fill": "$glass",
+   "border": {
+    "color": "$glassEdge",
+    "width": 1
+   },
+   "props": {
+    "project": "habits-ios",
+    "ask": "Wants to rebuild the app",
+    "command": "xcodebuild -scheme Habits build"
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": "fill",
+     "gap": "$sm",
+     "align": "center",
+     "children": [
+      {
+       "type": "row",
+       "width": 8,
+       "height": 8,
+       "radius": "full",
+       "fill": "$orangeOnDark"
+      },
+      {
+       "type": "text",
+       "text": "{{project}}",
+       "size": 15,
+       "color": "$onDarkMuted",
+       "width": "fill"
+      },
+      {
+       "type": "text",
+       "text": "now",
+       "size": 13,
+       "color": "$onDarkMuted"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "{{ask}}",
+     "size": 22,
+     "tracking": -0.5,
+     "color": "$onDark"
+    },
+    {
+     "type": "text",
+     "text": "$ {{command}}",
+     "size": 13,
+     "font": "mono",
+     "color": "$onDarkMuted"
+    },
+    {
+     "type": "row",
+     "width": "fill",
+     "gap": "$sm",
+     "children": [
+      {
+       "type": "Button",
+       "variant": "glass",
+       "props": {
+        "label": "Not now"
+       },
+       "width": "fill"
+      },
+      {
+       "type": "Button",
+       "variant": "onDark",
+       "props": {
+        "label": "Allow"
+       },
+       "icon": "faceid",
+       "width": "fill"
+      }
+     ]
+    }
+   ]
+  },
+  "InboxRow": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$md",
+   "padding": [
+    "$lg",
+    0
+   ],
+   "align": "center",
+   "props": {
+    "icon": "apple.terminal",
+    "title": "api wants to edit .env.example",
+    "detail": "Adds RATE_LIMIT_WINDOW=60",
+    "action": "Review",
+    "tone": "$orange"
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": 44,
+     "height": 44,
+     "radius": "full",
+     "fill": "$surface",
+     "align": "center",
+     "justify": "center",
+     "children": [
+      {
+       "type": "icon",
+       "icon": "{{icon}}",
+       "size": 17,
+       "color": "{{tone}}"
+      }
+     ]
+    },
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{title}}",
+       "style": "body"
+      },
+      {
+       "type": "text",
+       "text": "{{detail}}",
+       "style": "subhead",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "variant": "pill",
+     "props": {
+      "label": "{{action}}"
+     }
+    }
+   ]
+  },
+  "StatusLine": {
+   "type": "row",
+   "gap": "$sm",
+   "align": "center",
+   "props": {
+    "icon": "checkmark.circle.fill",
+    "label": "Build passed",
+    "tone": "$green"
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "{{icon}}",
+     "size": 17,
+     "color": "{{tone}}"
+    },
+    {
+     "type": "text",
+     "text": "{{label}}",
+     "style": "body"
+    }
+   ]
+  },
+  "MacRow": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$lg",
+   "padding": [
+    "$lg",
+    0
+   ],
+   "align": "center",
+   "props": {
+    "icon": "laptopcomputer",
+    "name": "MacBook Pro",
+    "detail": "Direct · 18 ms · 2 agents working",
+    "dot": "$green"
+   },
+   "children": [
+    {
+     "type": "layer",
+     "width": 56,
+     "height": 56,
+     "children": [
+      {
+       "type": "row",
+       "width": 56,
+       "height": 56,
+       "radius": "full",
+       "fill": "$surface",
+       "border": {
+        "color": "$border",
+        "width": 1
+       },
+       "align": "center",
+       "justify": "center",
+       "place": "center",
+       "children": [
+        {
+         "type": "icon",
+         "icon": "{{icon}}",
+         "size": 22,
+         "color": "$text"
+        }
+       ]
+      },
+      {
+       "type": "row",
+       "width": 14,
+       "height": 14,
+       "radius": "full",
+       "fill": "{{dot}}",
+       "border": {
+        "color": "$background",
+        "width": 3
+       },
+       "place": "bottomRight"
+      }
+     ]
+    },
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{name}}",
+       "style": "body"
+      },
+      {
+       "type": "text",
+       "text": "{{detail}}",
+       "style": "subhead",
+       "lines": 1
+      }
+     ]
+    },
+    {
+     "type": "icon",
+     "icon": "chevron.right",
+     "size": 13,
+     "color": "$faint"
+    }
+   ]
+  },
+  "TabItem": {
+   "type": "column",
+   "width": "fill",
+   "height": 56,
+   "gap": "$xxs",
+   "align": "center",
+   "justify": "center",
+   "radius": "full",
+   "props": {
+    "icon": "terminal",
+    "label": "Sessions"
+   },
+   "children": [
+    {
+     "type": "row",
+     "height": 24,
+     "align": "center",
+     "children": [
+      {
+       "type": "icon",
+       "icon": "{{icon}}",
+       "size": 21,
+       "color": "$text"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "{{label}}",
+     "size": 12,
+     "weight": "medium",
+     "color": "$text"
+    }
+   ],
+   "variants": {
+    "active": {
+     "fill": "$raised"
+    }
+   },
+   "preview": {
+    "width": 96
+   }
+  },
+  "TabBar": {
+   "type": "row",
+   "width": "fill",
+   "padding": [
+    0,
+    "$lg",
+    "$xs",
+    "$lg"
+   ],
+   "children": [
+    {
+     "type": "row",
+     "width": "fill",
+     "padding": "$xs",
+     "radius": "full",
+     "fill": "$material",
+     "border": {
+      "color": "$border",
+      "width": 1
+     },
+     "shadow": "md",
+     "children": [
+      {
+       "type": "TabItem",
+       "variant": "active",
+       "props": {
+        "icon": "terminal",
+        "label": "Sessions"
+       }
+      },
+      {
+       "type": "TabItem",
+       "props": {
+        "icon": "tray",
+        "label": "Inbox"
+       }
+      },
+      {
+       "type": "TabItem",
+       "props": {
+        "icon": "iphone",
+        "label": "Devices"
+       }
+      },
+      {
+       "type": "TabItem",
+       "props": {
+        "icon": "chart.bar",
+        "label": "Usage"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "PhoneFrame": {
+   "type": "column",
+   "width": 264,
+   "height": 544,
+   "radius": 48,
+   "fill": "#0B0B0C",
+   "padding": 8,
+   "children": [
+    {
+     "type": "MiniApp",
+     "radius": 40,
+     "clip": true
+    }
+   ],
+   "preview": {
+    "width": 240
+   }
+  },
+  "KeyCap": {
+   "type": "row",
+   "height": 44,
+   "minWidth": 44,
+   "padding": [
+    0,
+    "$md"
+   ],
+   "radius": "full",
+   "fill": "$card",
+   "align": "center",
+   "justify": "center",
+   "border": {
+    "color": "$border",
+    "width": 1
+   },
+   "props": {
+    "key": "esc"
+   },
+   "children": [
+    {
+     "type": "text",
+     "text": "{{key}}",
+     "size": 15,
+     "weight": "medium",
+     "color": "$text",
+     "font": "mono"
+    }
+   ],
+   "variants": {
+    "on": {
+     "fill": "$primary",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{key}}",
+       "size": 15,
+       "weight": "medium",
+       "color": "$onPrimary",
+       "font": "mono"
+      }
+     ]
+    }
+   },
+   "preview": {
+    "width": 72
+   }
+  },
+  "TermLine": {
+   "type": "text",
+   "text": "{{line}}",
+   "style": "mono",
+   "color": "$muted",
+   "width": "fill",
+   "props": {
+    "line": "⏺ Read(Habits/Today/TodayView.swift)"
+   },
+   "variants": {
+    "prompt": {
+     "color": "$text"
+    },
+    "success": {
+     "color": "$green"
+    },
+    "warning": {
+     "color": "$orange"
+    }
+   }
+  },
+  "SidebarItem": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$sm",
+   "height": 32,
+   "padding": [
+    0,
+    "$sm"
+   ],
+   "radius": 6,
+   "align": "center",
+   "props": {
+    "icon": "gearshape.fill",
+    "label": "General",
+    "tint": "#8E8E93"
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": 22,
+     "height": 22,
+     "radius": 6,
+     "fill": "{{tint}}",
+     "align": "center",
+     "justify": "center",
+     "children": [
+      {
+       "type": "icon",
+       "icon": "{{icon}}",
+       "size": 12,
+       "color": "#FFFFFF"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "{{label}}",
+     "size": 13,
+     "color": "$text"
+    }
+   ],
+   "variants": {
+    "selected": {
+     "fill": "$raised"
+    }
+   },
+   "preview": {
+    "width": 220
+   }
+  },
+  "MacSetting": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$lg",
+   "padding": [
+    "$md",
+    "$lg"
+   ],
+   "align": "center",
+   "props": {
+    "label": "How your phone reaches this Mac",
+    "value": "Vibex Relay, end-to-end encrypted",
+    "action": "Change…"
+   },
+   "children": [
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{label}}",
+       "size": 13,
+       "color": "$text"
+      },
+      {
+       "type": "text",
+       "text": "{{value}}",
+       "size": 13,
+       "color": "$muted"
+      }
+     ]
+    },
+    {
+     "type": "button",
+     "text": "{{action}}",
+     "variant": "secondary",
+     "size": 13,
+     "height": 26,
+     "radius": 6,
+     "fill": "$card",
+     "color": "$text",
+     "padding": [
+      0,
+      "$md"
+     ],
+     "border": {
+      "color": "$borderStrong",
+      "width": 1
+     }
+    }
+   ],
+   "preview": {
+    "width": 560
+   }
+  },
+  "MiniApp": {
+   "type": "column",
+   "width": "fill",
+   "height": "fill",
+   "fill": "$paper",
+   "padding": [
+    40,
+    16,
+    12,
+    16
+   ],
+   "gap": 12,
+   "children": [
+    {
+     "type": "text",
+     "text": "Friday, 11 Dec",
+     "size": 11,
+     "weight": "semibold",
+     "color": "#6C6C70"
+    },
+    {
+     "type": "text",
+     "text": "Today",
+     "size": 26,
+     "weight": "bold",
+     "color": "$ink",
+     "tracking": -0.5
+    },
+    {
+     "type": "row",
+     "gap": 12,
+     "padding": 12,
+     "radius": 14,
+     "fill": "#FFFFFF",
+     "align": "center",
+     "width": "fill",
+     "children": [
+      {
+       "type": "row",
+       "width": 32,
+       "height": 32,
+       "radius": 8,
+       "fill": "#C4501F22",
+       "align": "center",
+       "justify": "center",
+       "children": [
+        {
+         "type": "icon",
+         "icon": "figure.run",
+         "size": 15,
+         "color": "#C4501F"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "text": "Morning run",
+         "size": 13,
+         "weight": "semibold",
+         "color": "$ink"
+        },
+        {
+         "type": "row",
+         "gap": 4,
+         "align": "center",
+         "children": [
+          {
+           "type": "icon",
+           "icon": "flame.fill",
+           "size": 10,
+           "color": "#B8461A"
+          },
+          {
+           "type": "text",
+           "text": "12-day streak",
+           "size": 11,
+           "color": "#B8461A"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "icon",
+       "icon": "checkmark.circle.fill",
+       "size": 20,
+       "color": "#2F9E62"
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "gap": 12,
+     "padding": 12,
+     "radius": 14,
+     "fill": "#FFFFFF",
+     "align": "center",
+     "width": "fill",
+     "children": [
+      {
+       "type": "row",
+       "width": 32,
+       "height": 32,
+       "radius": 8,
+       "fill": "#3E7BFA22",
+       "align": "center",
+       "justify": "center",
+       "children": [
+        {
+         "type": "icon",
+         "icon": "book.fill",
+         "size": 15,
+         "color": "#3E7BFA"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "text": "Read 20 pages",
+         "size": 13,
+         "weight": "semibold",
+         "color": "$ink"
+        },
+        {
+         "type": "row",
+         "gap": 4,
+         "align": "center",
+         "children": [
+          {
+           "type": "icon",
+           "icon": "flame.fill",
+           "size": 10,
+           "color": "#B8461A"
+          },
+          {
+           "type": "text",
+           "text": "5-day streak",
+           "size": 11,
+           "color": "#B8461A"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "icon",
+       "icon": "circle",
+       "size": 20,
+       "color": "#8E8E93"
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "gap": 12,
+     "padding": 12,
+     "radius": 14,
+     "fill": "#FFFFFF",
+     "align": "center",
+     "width": "fill",
+     "children": [
+      {
+       "type": "row",
+       "width": 32,
+       "height": 32,
+       "radius": 8,
+       "fill": "#1B7FAD22",
+       "align": "center",
+       "justify": "center",
+       "children": [
+        {
+         "type": "icon",
+         "icon": "drop.fill",
+         "size": 15,
+         "color": "#1B7FAD"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": 2,
+       "children": [
+        {
+         "type": "text",
+         "text": "Drink water",
+         "size": 13,
+         "weight": "semibold",
+         "color": "$ink"
+        },
+        {
+         "type": "text",
+         "text": "Start a streak today",
+         "size": 11,
+         "color": "#6C6C70"
+        }
+       ]
+      },
+      {
+       "type": "icon",
+       "icon": "circle",
+       "size": 20,
+       "color": "#8E8E93"
+      }
+     ]
+    },
+    {
+     "type": "spacer"
+    }
+   ],
+   "preview": {
+    "width": 260
+   }
+  },
+  "OnboardBar": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$md",
+   "align": "center",
+   "padding": [
+    8,
+    20
+   ],
+   "props": {
+    "w": 64,
+    "step": "1 of 4"
+   },
+   "children": [
+    {
+     "type": "CircleButton"
+    },
+    {
+     "type": "row",
+     "width": "fill",
+     "height": 4,
+     "radius": "full",
+     "fill": "$raised",
+     "children": [
+      {
+       "type": "row",
+       "width": "{{w}}",
+       "height": 4,
+       "radius": "full",
+       "fill": "$primary"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "{{step}}",
+     "style": "caption"
+    }
+   ]
+  },
+  "FeatureRow": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$lg",
+   "align": "start",
+   "props": {
+    "icon": "hand.tap",
+    "title": "Approve in a tap",
+    "detail": "Claude asks, you answer from wherever you are."
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": 44,
+     "height": 44,
+     "radius": "full",
+     "fill": "$surface",
+     "border": {
+      "color": "$border",
+      "width": 1
+     },
+     "align": "center",
+     "justify": "center",
+     "children": [
+      {
+       "type": "icon",
+       "icon": "{{icon}}",
+       "size": 18,
+       "color": "$text"
+      }
+     ]
+    },
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{title}}",
+       "style": "headline"
+      },
+      {
+       "type": "text",
+       "text": "{{detail}}",
+       "style": "subhead"
+      }
+     ]
+    }
+   ]
+  },
+  "CodeDigit": {
+   "type": "row",
+   "width": "fill",
+   "height": 72,
+   "radius": "$md",
+   "fill": "$card",
+   "border": {
+    "color": "$borderStrong",
+    "width": 1
+   },
+   "align": "center",
+   "justify": "center",
+   "props": {
+    "d": "4"
+   },
+   "children": [
+    {
+     "type": "text",
+     "text": "{{d}}",
+     "size": 36,
+     "tracking": -1,
+     "color": "$text"
+    }
+   ],
+   "preview": {
+    "width": 64
+   }
+  },
+  "OptionRow": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$md",
+   "padding": "$lg",
+   "radius": "$md",
+   "fill": "$card",
+   "border": {
+    "color": "$border",
+    "width": 1
+   },
+   "align": "start",
+   "props": {
+    "title": "Monthly first",
+    "detail": "$4.99 a month, yearly as the saving"
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "circle",
+     "size": 22,
+     "color": "$faint"
+    },
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{title}}",
+       "style": "body"
+      },
+      {
+       "type": "text",
+       "text": "{{detail}}",
+       "style": "subhead"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "selected": {
+     "border": {
+      "color": "$primary",
+      "width": 2
+     },
+     "children": [
+      {
+       "type": "icon",
+       "icon": "checkmark.circle.fill",
+       "size": 22,
+       "color": "$text"
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{title}}",
+         "style": "headline"
+        },
+        {
+         "type": "text",
+         "text": "{{detail}}",
+         "style": "subhead"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "DiffLine": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$sm",
+   "padding": [
+    4,
+    12,
+    4,
+    4
+   ],
+   "align": "center",
+   "props": {
+    "n": "16",
+    "code": "HStack(spacing: 12) {"
+   },
+   "children": [
+    {
+     "type": "text",
+     "text": "{{n}}",
+     "size": 12,
+     "font": "mono",
+     "color": "$muted",
+     "width": 28,
+     "textAlign": "end"
+    },
+    {
+     "type": "text",
+     "text": " ",
+     "size": 12,
+     "font": "mono",
+     "color": "$muted",
+     "width": 12
+    },
+    {
+     "type": "text",
+     "text": "{{code}}",
+     "size": 12,
+     "font": "mono",
+     "color": "$text",
+     "width": "fill",
+     "lines": 1
+    }
+   ],
+   "variants": {
+    "added": {
+     "fill": "$greenSoft",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{n}}",
+       "size": 12,
+       "font": "mono",
+       "color": "$muted",
+       "width": 28,
+       "textAlign": "end"
+      },
+      {
+       "type": "text",
+       "text": "+",
+       "size": 12,
+       "font": "mono",
+       "color": "$green",
+       "width": 12
+      },
+      {
+       "type": "text",
+       "text": "{{code}}",
+       "size": 12,
+       "font": "mono",
+       "color": "$text",
+       "width": "fill",
+       "lines": 1
+      }
+     ]
+    },
+    "removed": {
+     "fill": "$redSoft",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{n}}",
+       "size": 12,
+       "font": "mono",
+       "color": "$muted",
+       "width": 28,
+       "textAlign": "end"
+      },
+      {
+       "type": "text",
+       "text": "−",
+       "size": 12,
+       "font": "mono",
+       "color": "$red",
+       "width": 12
+      },
+      {
+       "type": "text",
+       "text": "{{code}}",
+       "size": 12,
+       "font": "mono",
+       "color": "$text",
+       "width": "fill",
+       "lines": 1
+      }
+     ]
+    }
+   }
+  },
+  "ProjectChip": {
+   "type": "row",
+   "gap": "$sm",
+   "height": 44,
+   "padding": [
+    0,
+    "$lg"
+   ],
+   "radius": "full",
+   "fill": "$card",
+   "border": {
+    "color": "$borderStrong",
+    "width": 1
+   },
+   "align": "center",
+   "props": {
+    "icon": "iphone",
+    "label": "habits-ios"
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "{{icon}}",
+     "size": 14,
+     "color": "$text"
+    },
+    {
+     "type": "text",
+     "text": "{{label}}",
+     "size": 15,
+     "color": "$text"
+    }
+   ],
+   "variants": {
+    "selected": {
+     "fill": "$primary",
+     "border": {
+      "color": "$primary",
+      "width": 1
+     },
+     "children": [
+      {
+       "type": "icon",
+       "icon": "{{icon}}",
+       "size": 14,
+       "color": "$onPrimary"
+      },
+      {
+       "type": "text",
+       "text": "{{label}}",
+       "size": 15,
+       "color": "$onPrimary"
+      }
+     ]
+    }
+   },
+   "preview": {
+    "width": 160
+   }
+  },
+  "LockNotice": {
+   "type": "column",
+   "width": "fill",
+   "gap": "$md",
+   "padding": "$lg",
+   "radius": "$lg",
+   "fill": "#FFFFFFD9",
+   "border": {
+    "color": "#FFFFFF66",
+    "width": 1
+   },
+   "props": {
+    "title": "habits-ios wants to rebuild",
+    "body": "xcodebuild -scheme Habits build",
+    "when": "now"
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": "fill",
+     "gap": "$md",
+     "align": "start",
+     "children": [
+      {
+       "type": "AppIcon",
+       "props": {
+        "size": 48
+       }
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "row",
+         "width": "fill",
+         "children": [
+          {
+           "type": "text",
+           "text": "Vibex",
+           "size": 15,
+           "weight": "semibold",
+           "color": "$ink",
+           "width": "fill"
+          },
+          {
+           "type": "text",
+           "text": "{{when}}",
+           "size": 13,
+           "color": "#3C3C43"
+          }
+         ]
+        },
+        {
+         "type": "text",
+         "text": "{{title}}",
+         "size": 15,
+         "color": "$ink"
+        },
+        {
+         "type": "text",
+         "text": "{{body}}",
+         "size": 13,
+         "font": "mono",
+         "color": "#3C3C43"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "width": "fill",
+     "gap": "$sm",
+     "children": [
+      {
+       "type": "button",
+       "text": "Not now",
+       "size": 15,
+       "weight": "semibold",
+       "height": 44,
+       "radius": "full",
+       "fill": "#17171A14",
+       "color": "$ink",
+       "width": "fill"
+      },
+      {
+       "type": "button",
+       "text": "Allow",
+       "icon": "faceid",
+       "size": 15,
+       "weight": "semibold",
+       "height": 44,
+       "radius": "full",
+       "fill": "$ink",
+       "color": "$paper",
+       "width": "fill"
+      }
+     ]
+    }
+   ],
+   "preview": {
+    "width": 360
+   }
+  },
+  "PlanOption": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$md",
+   "padding": "$lg",
+   "radius": "$md",
+   "fill": "$card",
+   "border": {
+    "color": "$border",
+    "width": 1
+   },
+   "align": "center",
+   "props": {
+    "title": "Monthly",
+    "detail": "Billed every month",
+    "price": "$5.99",
+    "per": "a month"
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "circle",
+     "size": 22,
+     "color": "$faint"
+    },
+    {
+     "type": "column",
+     "width": "fill",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{title}}",
+       "style": "headline"
+      },
+      {
+       "type": "text",
+       "text": "{{detail}}",
+       "style": "subhead"
+      }
+     ]
+    },
+    {
+     "type": "column",
+     "align": "end",
+     "gap": "$xxs",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{price}}",
+       "style": "headline"
+      },
+      {
+       "type": "text",
+       "text": "{{per}}",
+       "style": "caption"
+      }
+     ]
+    }
+   ],
+   "variants": {
+    "selected": {
+     "border": {
+      "color": "$primary",
+      "width": 2
+     },
+     "children": [
+      {
+       "type": "icon",
+       "icon": "checkmark.circle.fill",
+       "size": 22,
+       "color": "$text"
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{title}}",
+         "style": "headline"
+        },
+        {
+         "type": "text",
+         "text": "{{detail}}",
+         "style": "subhead"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "align": "end",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{price}}",
+         "style": "headline"
+        },
+        {
+         "type": "text",
+         "text": "{{per}}",
+         "style": "caption"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "Laurel": {
+   "type": "row",
+   "width": "fill",
+   "gap": "$xs",
+   "align": "center",
+   "justify": "center",
+   "padding": [
+    "$md",
+    "$sm"
+   ],
+   "radius": "$md",
+   "fill": "$surface",
+   "props": {
+    "top": "4.8 rating",
+    "bottom": "App Store"
+   },
+   "preview": {
+    "width": 170
+   },
+   "children": [
+    {
+     "type": "icon",
+     "icon": "laurel.leading",
+     "size": 28,
+     "color": "$text"
+    },
+    {
+     "type": "column",
+     "align": "center",
+     "gap": 0,
+     "children": [
+      {
+       "type": "text",
+       "text": "{{top}}",
+       "style": "headline"
+      },
+      {
+       "type": "text",
+       "text": "{{bottom}}",
+       "style": "caption"
+      }
+     ]
+    },
+    {
+     "type": "icon",
+     "icon": "laurel.trailing",
+     "size": 28,
+     "color": "$text"
+    }
+   ]
+  },
+  "Review": {
+   "type": "column",
+   "width": 300,
+   "height": 152,
+   "gap": "$sm",
+   "padding": "$md",
+   "radius": "$md",
+   "fill": "$surface",
+   "props": {
+    "icon": "faceid",
+    "tag": "Face ID approvals",
+    "quote": "Claude asked to run a migration while I was at lunch. One look at Face ID and it kept going.",
+    "name": "Daniel Reyes",
+    "role": "backend lead"
+   },
+   "children": [
+    {
+     "type": "row",
+     "children": [
+      {
+       "type": "row",
+       "gap": "$xs",
+       "align": "center",
+       "padding": [
+        "$xxs",
+        "$sm"
+       ],
+       "radius": "full",
+       "fill": "$card",
+       "border": {
+        "color": "$border",
+        "width": 1
+       },
+       "children": [
+        {
+         "type": "icon",
+         "icon": "{{icon}}",
+         "size": 13,
+         "color": "$text"
+        },
+        {
+         "type": "text",
+         "text": "{{tag}}",
+         "size": 13,
+         "weight": "semibold",
+         "color": "$text"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "{{quote}}",
+     "style": "subhead",
+     "color": "$text",
+     "lineHeight": 21,
+     "lines": 3
+    },
+    {
+     "type": "spacer"
+    },
+    {
+     "type": "row",
+     "width": "fill",
+     "align": "center",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{name}}, {{role}}",
+       "style": "caption",
+       "width": "fill"
+      },
+      {
+       "type": "row",
+       "gap": 2,
+       "children": [
+        {
+         "type": "icon",
+         "icon": "star.fill",
+         "size": 12,
+         "color": "$text"
+        },
+        {
+         "type": "icon",
+         "icon": "star.fill",
+         "size": 12,
+         "color": "$text"
+        },
+        {
+         "type": "icon",
+         "icon": "star.fill",
+         "size": 12,
+         "color": "$text"
+        },
+        {
+         "type": "icon",
+         "icon": "star.fill",
+         "size": 12,
+         "color": "$text"
+        },
+        {
+         "type": "icon",
+         "icon": "star.fill",
+         "size": 12,
+         "color": "$text"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "PlanFeatured": {
+   "type": "column",
+   "width": "fill",
+   "radius": "$md",
+   "fill": "$card",
+   "border": {
+    "color": "$primary",
+    "width": 2
+   },
+   "clip": true,
+   "props": {
+    "badge": "Save 30%",
+    "title": "Yearly",
+    "detail": "Billed $49.99 a year",
+    "price": "$4.17",
+    "per": "a month"
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": "fill",
+     "justify": "center",
+     "padding": [
+      "$xs",
+      "$md"
+     ],
+     "fill": "$primary",
+     "children": [
+      {
+       "type": "text",
+       "text": "{{badge}}",
+       "size": 13,
+       "weight": "semibold",
+       "color": "$onPrimary"
+      }
+     ]
+    },
+    {
+     "type": "row",
+     "width": "fill",
+     "gap": "$md",
+     "padding": "$md",
+     "align": "center",
+     "children": [
+      {
+       "type": "icon",
+       "icon": "checkmark.circle.fill",
+       "size": 22,
+       "color": "$text"
+      },
+      {
+       "type": "column",
+       "width": "fill",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{title}}",
+         "style": "headline"
+        },
+        {
+         "type": "text",
+         "text": "{{detail}}",
+         "style": "subhead"
+        }
+       ]
+      },
+      {
+       "type": "column",
+       "align": "end",
+       "gap": "$xxs",
+       "children": [
+        {
+         "type": "text",
+         "text": "{{price}}",
+         "style": "headline"
+        },
+        {
+         "type": "text",
+         "text": "{{per}}",
+         "style": "caption"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "PageDots": {
+   "type": "row",
+   "gap": 8,
+   "justify": "center",
+   "width": "fill",
+   "preview": {
+    "width": 120
+   },
+   "children": [
+    {
+     "type": "row",
+     "width": 16,
+     "height": 6,
+     "radius": "full",
+     "fill": "$text"
+    },
+    {
+     "type": "row",
+     "width": 6,
+     "height": 6,
+     "radius": "full",
+     "fill": "$borderStrong"
+    },
+    {
+     "type": "row",
+     "width": 6,
+     "height": 6,
+     "radius": "full",
+     "fill": "$borderStrong"
+    },
+    {
+     "type": "row",
+     "width": 6,
+     "height": 6,
+     "radius": "full",
+     "fill": "$borderStrong"
+    }
+   ]
+  },
+  "AppIcon": {
+   "type": "image",
+   "src": "web/public/icon-1024.png",
+   "fit": "fit",
+   "width": "{{size}}",
+   "height": "{{size}}",
+   "props": {
+    "size": 64
+   },
+   "preview": {
+    "width": 64
+   }
+  }
+ }
+}

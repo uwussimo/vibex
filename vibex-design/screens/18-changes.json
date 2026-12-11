@@ -1,0 +1,229 @@
+{
+ "name": "Changes",
+ "group": "Main",
+ "device": "iphone",
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "children": [
+   {
+    "type": "row",
+    "width": "fill",
+    "padding": [
+     8,
+     20
+    ],
+    "align": "center",
+    "children": [
+     {
+      "type": "CircleButton"
+     },
+     {
+      "type": "column",
+      "width": "fill",
+      "align": "center",
+      "gap": 0,
+      "children": [
+       {
+        "type": "text",
+        "text": "Changes",
+        "style": "headline"
+       },
+       {
+        "type": "text",
+        "text": "habits-ios · feat/streaks",
+        "style": "caption"
+       }
+      ]
+     },
+     {
+      "type": "row",
+      "width": 48
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     16,
+     20,
+     0,
+     20
+    ],
+    "gap": "$lg",
+    "children": [
+     {
+      "type": "text",
+      "text": "Adds a flame that grows with the streak, shows the count under each habit, and moves the checkmark so long names fit.",
+      "style": "body"
+     },
+     {
+      "type": "row",
+      "width": "fill",
+      "gap": "$sm",
+      "children": [
+       {
+        "type": "ProjectChip",
+        "variant": "selected",
+        "props": {
+         "icon": "doc.text",
+         "label": "HabitRow.swift"
+        }
+       },
+       {
+        "type": "ProjectChip",
+        "props": {
+         "icon": "doc.on.doc",
+         "label": "4 more files"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "height": "fill",
+    "padding": [
+     16,
+     0,
+     0,
+     0
+    ],
+    "children": [
+     {
+      "type": "column",
+      "width": "fill",
+      "height": "fill",
+      "padding": [
+       8,
+       0
+      ],
+      "fill": "$terminal",
+      "border": {
+       "color": "$border",
+       "width": 1
+      },
+      "children": [
+       {
+        "type": "DiffLine",
+        "props": {
+         "n": "16",
+         "code": "HStack(spacing: 12) {"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "props": {
+         "n": "17",
+         "code": "    Text(habit.emoji)"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "variant": "removed",
+        "props": {
+         "n": "18",
+         "code": "    Text(habit.name).font(.headline)"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "variant": "removed",
+        "props": {
+         "n": "19",
+         "code": "    OldStreakBadge(days: habit.streak)"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "variant": "added",
+        "props": {
+         "n": "18",
+         "code": "    VStack(alignment: .leading) {"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "variant": "added",
+        "props": {
+         "n": "19",
+         "code": "        Text(habit.name).lineLimit(1)"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "variant": "added",
+        "props": {
+         "n": "20",
+         "code": "        StreakFlame(days: habit.streak)"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "variant": "added",
+        "props": {
+         "n": "21",
+         "code": "    }"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "props": {
+         "n": "22",
+         "code": "    Spacer(minLength: 8)"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "props": {
+         "n": "23",
+         "code": "    CheckButton(isOn: habit.isDone)"
+        }
+       },
+       {
+        "type": "DiffLine",
+        "props": {
+         "n": "24",
+         "code": "}"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "row",
+    "width": "fill",
+    "gap": "$sm",
+    "padding": [
+     12,
+     20,
+     8,
+     20
+    ],
+    "children": [
+     {
+      "type": "Button",
+      "variant": "secondary",
+      "props": {
+       "label": "Ask Claude"
+      },
+      "width": "fill"
+     },
+     {
+      "type": "Button",
+      "props": {
+       "label": "Commit"
+      },
+      "width": "fill"
+     }
+    ]
+   }
+  ]
+ }
+}

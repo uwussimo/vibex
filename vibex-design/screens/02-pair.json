@@ -1,0 +1,24 @@
+{
+  "name": "Find your Mac",
+  "group": "Onboarding",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "OnboardBar", "props": { "w": 60, "step": "1 of 4" } },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [24, 24, 24, 24], "gap": "$sm", "children": [
+      { "type": "text", "text": "Find your Mac", "style": "largeTitle" },
+      { "type": "text", "text": "Macs with Remote Access on, on this Wi-Fi.", "style": "subhead" },
+      { "type": "row", "height": 12 },
+      { "type": "MacRow", "props": { "detail": "Yusuf's · Vibex 2.9" } },
+      { "type": "divider" },
+      { "type": "MacRow", "props": { "icon": "macstudio", "name": "Studio", "detail": "Vibex 2.9", "dot": "$green" } },
+      { "type": "divider" },
+      { "type": "row", "width": "fill", "gap": "$sm", "align": "center", "padding": [16, 0], "children": [
+        { "type": "icon", "icon": "magnifyingglass", "size": 15, "color": "$muted" },
+        { "type": "text", "text": "Still looking…", "style": "subhead" } ] },
+      { "type": "spacer" },
+      { "type": "Button", "props": { "label": "Pair with MacBook Pro" }, "width": "fill" },
+      { "type": "Button", "variant": "plain", "props": { "label": "Not here? Scan the code on your Mac" }, "width": "fill", "height": 44 }
+    ] }
+  ] }
+}

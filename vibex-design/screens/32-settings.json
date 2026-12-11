@@ -1,0 +1,29 @@
+{
+  "name": "Settings",
+  "group": "Connect",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "row", "width": "fill", "padding": [8, 20], "align": "center", "children": [
+      { "type": "CircleButton" },
+      { "type": "text", "text": "Settings", "style": "headline", "textAlign": "center", "width": "fill" },
+      { "type": "row", "width": 48 }
+    ] },
+    { "type": "column", "width": "fill", "padding": [16, 20, 0, 20], "children": [
+      { "type": "InfoRow", "props": { "label": "Plan", "value": "Pro yearly, renews 11 Dec 2027", "action": "Manage" } },
+      { "type": "divider" },
+      { "type": "InfoRow", "props": { "label": "Macs", "value": "MacBook Pro, Studio", "action": "Manage" } },
+      { "type": "divider" },
+      { "type": "InfoRow", "props": { "label": "Notify me about", "value": "Approvals, questions, finished tasks", "action": "Change" } },
+      { "type": "divider" },
+      { "type": "InfoRow", "props": { "label": "Quiet hours", "value": "Off", "action": "Set" } },
+      { "type": "divider" },
+      { "type": "InfoRow", "props": { "label": "Approvals", "value": "Face ID every time", "action": "Change" } },
+      { "type": "divider" },
+      { "type": "InfoRow", "props": { "label": "Appearance", "value": "Match the Mac", "action": "Change" } },
+      { "type": "divider" },
+      { "type": "InfoRow", "variant": "readonly", "props": { "label": "Version", "value": "Vibex 1.0 · open source, MIT" } }
+    ] },
+    { "type": "spacer" }
+  ] }
+}

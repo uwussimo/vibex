@@ -1,0 +1,28 @@
+{
+  "name": "Can't reach Mac",
+  "group": "Connect",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "name": "Hero", "type": "column", "width": "fill", "height": 420, "style": "hero", "radius": 32, "padding": [60, 20, 28, 20], "justify": "between", "children": [
+      { "type": "row", "gap": "$sm", "align": "center", "padding": ["$sm", "$md"], "radius": "full", "fill": "$glass", "border": { "color": "$glassEdge", "width": 1 }, "children": [
+        { "type": "icon", "icon": "laptopcomputer", "size": 14, "color": "$onDark" },
+        { "type": "text", "text": "MacBook Pro", "size": 15, "color": "$onDark" } ] },
+      { "type": "column", "gap": "$sm", "children": [
+        { "type": "text", "text": "Your Mac went quiet.", "size": 36, "tracking": -1, "color": "$onDark" },
+        { "type": "text", "text": "Last heard from at 16:02. Claude keeps working on the Mac; you'll catch up when it's back.", "size": 15, "lineHeight": 1.4, "color": "$onDarkMuted" } ] }
+    ] },
+    { "type": "column", "width": "fill", "padding": [24, 20, 0, 20], "gap": "$lg", "children": [
+      { "type": "StatusLine", "props": { "label": "This phone is online" } },
+      { "type": "StatusLine", "props": { "label": "Vibex Relay is up" } },
+      { "type": "StatusLine", "props": { "icon": "moon.fill", "label": "Mac is likely asleep or offline", "tone": "$orange" } }
+    ] },
+    { "type": "spacer" },
+    { "type": "column", "width": "fill", "padding": [0, 20, 40, 20], "gap": "$sm", "children": [
+      { "type": "text", "text": "Keep Awake › While connected on the Mac stops this from happening.", "style": "caption", "textAlign": "center", "width": "fill" },
+      { "type": "Button", "props": { "label": "Try again" }, "width": "fill" },
+      { "type": "Button", "variant": "plain", "props": { "label": "Switch to another Mac" }, "width": "fill", "height": 44 }
+    ] }
+  ] }
+}

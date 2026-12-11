@@ -1,0 +1,37 @@
+{
+  "name": "Your Mac",
+  "group": "Connect",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "row", "width": "fill", "padding": [8, 20], "align": "center", "children": [
+      { "type": "CircleButton" },
+      { "type": "text", "text": "Your Mac", "style": "headline", "textAlign": "center", "width": "fill" },
+      { "type": "row", "width": 48 }
+    ] },
+    { "type": "column", "width": "fill", "padding": [16, 20, 0, 20], "gap": "$xl", "children": [
+      { "type": "row", "width": "fill", "align": "center", "gap": "$lg", "children": [
+        { "type": "column", "width": "fill", "gap": "$xs", "children": [
+          { "type": "text", "text": "MacBook Pro", "size": 40, "tracking": -1.2, "color": "$text" },
+          { "type": "row", "gap": "$sm", "align": "center", "children": [
+            { "type": "row", "width": 8, "height": 8, "radius": "full", "fill": "$green" },
+            { "type": "text", "text": "Online · 2 agents working", "style": "subhead" } ] } ] },
+        { "type": "row", "width": 72, "height": 72, "radius": "$lg", "fill": "$surface", "border": { "color": "$border", "width": 1 }, "align": "center", "justify": "center", "children": [
+          { "type": "icon", "icon": "laptopcomputer", "size": 32, "color": "$text" } ] }
+      ] },
+      { "type": "Button", "props": { "label": "Open terminal" }, "icon": "apple.terminal", "width": "fill" },
+      { "type": "column", "width": "fill", "children": [
+        { "type": "InfoRow", "props": { "label": "Connection", "value": "Direct on this Wi-Fi · 18 ms", "action": "Details" } },
+        { "type": "divider" },
+        { "type": "InfoRow", "props": { "label": "Keep the Mac awake", "value": "While this phone is connected", "action": "Change" } },
+        { "type": "divider" },
+        { "type": "InfoRow", "props": { "label": "This phone can", "value": "Approve, type and tap", "action": "Change" } },
+        { "type": "divider" },
+        { "type": "InfoRow", "props": { "label": "Other Macs", "value": "Studio · Office Mac mini", "action": "Switch" } }
+      ] }
+    ] },
+    { "type": "spacer" },
+    { "type": "Button", "variant": "plain", "props": { "label": "Unpair this phone" }, "color": "$red", "width": "fill", "height": 44 },
+    { "type": "row", "height": 8 }
+  ] }
+}

@@ -1,0 +1,149 @@
+{
+ "name": "Sessions — needs you",
+ "group": "Main",
+ "device": "iphone",
+ "safeArea": false,
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "children": [
+   {
+    "name": "Hero",
+    "type": "column",
+    "width": "fill",
+    "style": "hero",
+    "radius": 32,
+    "padding": [
+     60,
+     20,
+     20,
+     20
+    ],
+    "gap": "$xl",
+    "children": [
+     {
+      "type": "row",
+      "width": "fill",
+      "align": "center",
+      "children": [
+       {
+        "type": "row",
+        "gap": "$sm",
+        "align": "center",
+        "padding": [
+         "$sm",
+         "$md"
+        ],
+        "radius": "full",
+        "fill": "$glass",
+        "border": {
+         "color": "$glassEdge",
+         "width": 1
+        },
+        "children": [
+         {
+          "type": "icon",
+          "icon": "laptopcomputer",
+          "size": 14,
+          "color": "$onDark"
+         },
+         {
+          "type": "text",
+          "text": "MacBook Pro",
+          "size": 15,
+          "color": "$onDark"
+         },
+         {
+          "type": "icon",
+          "icon": "chevron.down",
+          "size": 10,
+          "color": "$onDarkMuted"
+         }
+        ]
+       },
+       {
+        "type": "CircleButton",
+        "variant": "glass",
+        "props": {
+         "icon": "plus"
+        }
+       }
+      ],
+      "justify": "between"
+     },
+     {
+      "type": "column",
+      "gap": "$sm",
+      "children": [
+       {
+        "type": "text",
+        "text": "One thing needs you.",
+        "size": 36,
+        "tracking": -1,
+        "lineHeight": 1.1,
+        "color": "$onDark"
+       },
+       {
+        "type": "text",
+        "text": "Two agents are working. Nothing else is waiting.",
+        "size": 15,
+        "color": "$onDarkMuted"
+       }
+      ]
+     },
+     {
+      "type": "ApprovalCard"
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     24,
+     20,
+     0,
+     20
+    ],
+    "children": [
+     {
+      "type": "SectionTitle",
+      "props": {
+       "title": "Working now",
+       "meta": "2"
+      }
+     },
+     {
+      "type": "SessionRow"
+     },
+     {
+      "type": "divider"
+     },
+     {
+      "type": "SessionRow",
+      "props": {
+       "icon": "server.rack",
+       "project": "api",
+       "step": "Running 148 tests",
+       "time": "0:52",
+       "progress": 70,
+       "steps": "2 of 5"
+      }
+     }
+    ]
+   },
+   {
+    "type": "spacer"
+   },
+   {
+    "type": "TabBar"
+   },
+   {
+    "type": "row",
+    "height": 20
+   }
+  ]
+ }
+}

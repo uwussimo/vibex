@@ -1,0 +1,259 @@
+{
+ "name": "Terminal",
+ "group": "Main",
+ "device": "iphone",
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "children": [
+   {
+    "type": "row",
+    "width": "fill",
+    "padding": [
+     8,
+     20
+    ],
+    "align": "center",
+    "children": [
+     {
+      "type": "CircleButton"
+     },
+     {
+      "type": "column",
+      "width": "fill",
+      "align": "center",
+      "gap": 0,
+      "children": [
+       {
+        "type": "text",
+        "text": "claude",
+        "style": "headline"
+       },
+       {
+        "type": "text",
+        "text": "habits-ios · direct · 18 ms",
+        "style": "caption"
+       }
+      ]
+     },
+     {
+      "type": "CircleButton",
+      "props": {
+       "icon": "ellipsis"
+      }
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "height": "fill",
+    "padding": [
+     16,
+     20
+    ],
+    "gap": "$xxs",
+    "children": [
+     {
+      "type": "TermLine",
+      "variant": "prompt",
+      "props": {
+       "line": "> add streak flames to the Today list"
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": " "
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": "⏺ Read(Habits/Today/TodayView.swift)"
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": "  ⎿  Read 214 lines"
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": "⏺ Write(Habits/Today/StreakFlame.swift)"
+      }
+     },
+     {
+      "type": "TermLine",
+      "variant": "success",
+      "props": {
+       "line": "  ⎿  Wrote 42 lines"
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": "⏺ Update(Habits/Today/HabitRow.swift)"
+      }
+     },
+     {
+      "type": "TermLine",
+      "variant": "success",
+      "props": {
+       "line": "  ⎿  +18 −4"
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": " "
+      }
+     },
+     {
+      "type": "TermLine",
+      "variant": "prompt",
+      "props": {
+       "line": "⏺ Bash(xcodebuild -scheme Habits build)"
+      }
+     },
+     {
+      "type": "TermLine",
+      "variant": "warning",
+      "props": {
+       "line": "  ⎿  Do you want to proceed?"
+      }
+     },
+     {
+      "type": "TermLine",
+      "variant": "prompt",
+      "props": {
+       "line": "     ❯ 1. Yes"
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": "       2. Yes, and don't ask again"
+      }
+     },
+     {
+      "type": "TermLine",
+      "props": {
+       "line": "       3. No, and tell Claude what to do"
+      }
+     }
+    ]
+   },
+   {
+    "name": "Key bar",
+    "type": "row",
+    "width": "fill",
+    "gap": "$sm",
+    "padding": [
+     8,
+     20
+    ],
+    "children": [
+     {
+      "type": "KeyCap",
+      "props": {
+       "key": "esc"
+      }
+     },
+     {
+      "type": "KeyCap",
+      "props": {
+       "key": "tab"
+      }
+     },
+     {
+      "type": "KeyCap",
+      "variant": "on",
+      "props": {
+       "key": "ctrl"
+      }
+     },
+     {
+      "type": "KeyCap",
+      "props": {
+       "key": "↑"
+      }
+     },
+     {
+      "type": "KeyCap",
+      "props": {
+       "key": "↓"
+      }
+     },
+     {
+      "type": "KeyCap",
+      "props": {
+       "key": "/"
+      }
+     }
+    ]
+   },
+   {
+    "type": "row",
+    "width": "fill",
+    "padding": [
+     4,
+     20,
+     8,
+     20
+    ],
+    "children": [
+     {
+      "type": "row",
+      "width": "fill",
+      "height": 54,
+      "gap": "$sm",
+      "padding": [
+       0,
+       8,
+       0,
+       20
+      ],
+      "radius": "full",
+      "fill": "$card",
+      "border": {
+       "color": "$borderStrong",
+       "width": 1
+      },
+      "align": "center",
+      "children": [
+       {
+        "type": "text",
+        "text": "Type to Claude…",
+        "style": "body",
+        "color": "$muted",
+        "width": "fill"
+       },
+       {
+        "type": "row",
+        "width": 42,
+        "height": 42,
+        "radius": "full",
+        "fill": "$primary",
+        "align": "center",
+        "justify": "center",
+        "children": [
+         {
+          "type": "icon",
+          "icon": "arrow.up",
+          "size": 17,
+          "color": "$onPrimary"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

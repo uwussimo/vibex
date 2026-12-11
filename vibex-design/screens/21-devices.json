@@ -1,0 +1,26 @@
+{
+  "name": "Devices — live",
+  "group": "Main",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$dusk",
+  "root": { "type": "column", "width": "fill", "height": "fill", "style": "hero", "children": [
+    { "type": "row", "width": "fill", "padding": [60, 20, 0, 20], "align": "center", "children": [
+      { "type": "column", "width": "fill", "gap": "$xxs", "children": [
+        { "type": "text", "text": "iPhone 17 Pro", "size": 22, "tracking": -0.4, "color": "$onDark" },
+        { "type": "text", "text": "Live from MacBook Pro · 60 fps", "size": 13, "color": "$onDarkMuted" } ] },
+      { "type": "CircleButton", "variant": "glass", "props": { "icon": "rectangle.on.rectangle" } }
+    ] },
+    { "type": "row", "width": "fill", "height": "fill", "justify": "center", "align": "center", "children": [
+      { "type": "PhoneFrame" } ] },
+    { "type": "column", "width": "fill", "padding": [0, 20, 40, 20], "gap": "$lg", "children": [
+      { "type": "text", "text": "Touch the screen to tap the simulator on your Mac.", "size": 13, "color": "$onDarkMuted", "textAlign": "center", "width": "fill" },
+      { "type": "row", "width": "fill", "gap": "$sm", "align": "center", "children": [
+        { "type": "CircleButton", "variant": "glass", "props": { "icon": "house" } },
+        { "type": "CircleButton", "variant": "glass", "props": { "icon": "lock" } },
+        { "type": "CircleButton", "variant": "glass", "props": { "icon": "camera" } },
+        { "type": "Button", "variant": "onDark", "props": { "label": "Run again" }, "icon": "play.fill", "width": "fill" }
+      ] }
+    ] }
+  ] }
+}

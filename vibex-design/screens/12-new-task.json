@@ -1,0 +1,47 @@
+{
+  "name": "New task",
+  "group": "Main",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "row", "width": "fill", "padding": [8, 20], "align": "center", "children": [
+      { "type": "CircleButton", "props": { "icon": "xmark" } },
+      { "type": "text", "text": "New task", "style": "headline", "textAlign": "center", "width": "fill" },
+      { "type": "row", "width": 48 }
+    ] },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [16, 20, 0, 20], "gap": "$xl", "children": [
+      { "type": "column", "width": "fill", "gap": "$md", "children": [
+        { "type": "text", "text": "Project", "style": "subhead" },
+        { "type": "row", "width": "fill", "gap": "$sm", "children": [
+          { "type": "ProjectChip", "variant": "selected", "props": { "icon": "iphone", "label": "habits-ios" } },
+          { "type": "ProjectChip", "props": { "icon": "globe", "label": "habits-web" } },
+          { "type": "ProjectChip", "props": { "icon": "server.rack", "label": "api" } } ] }
+      ] },
+      { "type": "column", "width": "fill", "gap": "$md", "children": [
+        { "type": "text", "text": "What should Claude do?", "style": "subhead" },
+        { "type": "column", "width": "fill", "height": 196, "padding": "$lg", "radius": "$lg", "fill": "$card", "border": { "color": "$borderStrong", "width": 1 }, "children": [
+          { "type": "text", "text": "Add a weekly summary to the Insights tab: best streak, habits done, and a small bar chart for the last 7 days.", "style": "body" },
+          { "type": "spacer" },
+          { "type": "row", "width": "fill", "gap": "$lg", "align": "center", "children": [
+            { "type": "icon", "icon": "mic", "size": 19, "color": "$muted" },
+            { "type": "icon", "icon": "photo", "size": 19, "color": "$muted" },
+            { "type": "spacer" },
+            { "type": "text", "text": "Opus 5.5", "style": "caption" } ] }
+        ] }
+      ] },
+      { "type": "column", "width": "fill", "children": [
+        { "type": "divider" },
+        { "type": "row", "width": "fill", "padding": [16, 0], "gap": "$md", "align": "center", "children": [
+          { "type": "column", "width": "fill", "gap": "$xxs", "children": [
+            { "type": "text", "text": "Show me a plan first", "style": "body" },
+            { "type": "text", "text": "Claude waits for your OK before changing code", "style": "caption" } ] },
+          { "type": "toggle", "isOn": true } ] },
+        { "type": "divider" }
+      ] },
+      { "type": "spacer" },
+      { "type": "column", "width": "fill", "gap": "$sm", "padding": [0, 0, 8, 0], "children": [
+        { "type": "Button", "props": { "label": "Start on MacBook Pro" }, "width": "fill" },
+        { "type": "text", "text": "Runs in a new terminal tab in habits-ios.", "style": "caption", "textAlign": "center", "width": "fill" } ] }
+    ] }
+  ] }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Mac — Settings › Remote Access",
+  "group": "Mac (server)",
+  "device": { "width": 960, "height": 680 },
+  "safeArea": false,
+  "background": "$background",
+  "root": { "type": "row", "width": "fill", "height": "fill", "align": "stretch", "children": [
+    { "name": "Sidebar", "type": "column", "width": 220, "height": "fill", "fill": "$surface", "border": { "color": "$border", "width": 1 }, "padding": [16, 12], "gap": "$xxs", "children": [
+      { "type": "row", "gap": "$sm", "padding": [0, 4, 20, 4], "children": [
+        { "type": "row", "width": 12, "height": 12, "radius": "full", "fill": "#FF5F57" },
+        { "type": "row", "width": 12, "height": 12, "radius": "full", "fill": "#FEBC2E" },
+        { "type": "row", "width": 12, "height": 12, "radius": "full", "fill": "#28C840" } ] },
+      { "type": "SidebarItem", "props": { "icon": "checklist", "label": "Get Started", "tint": "#34A853" } },
+      { "type": "SidebarItem", "props": { "icon": "gearshape.fill", "label": "General", "tint": "#8E8E93" } },
+      { "type": "SidebarItem", "props": { "icon": "terminal.fill", "label": "Terminal", "tint": "#17171A" } },
+      { "type": "SidebarItem", "props": { "icon": "cup.and.saucer.fill", "label": "Keep Awake", "tint": "#C26A1E" } },
+      { "type": "SidebarItem", "variant": "selected", "props": { "icon": "iphone.radiowaves.left.and.right", "label": "Remote Access", "tint": "#2F6FDB" } }
+    ] },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [40, 48], "gap": "$xl", "children": [
+      { "type": "row", "width": "fill", "align": "center", "gap": "$xl", "children": [
+        { "type": "column", "width": "fill", "gap": "$xs", "children": [
+          { "type": "row", "gap": "$md", "align": "center", "children": [
+            { "type": "text", "text": "Remote Access", "size": 32, "tracking": -0.8, "color": "$text" },
+            { "type": "row", "padding": ["$xxs", "$sm"], "radius": "full", "border": { "color": "$borderStrong", "width": 1 }, "children": [
+              { "type": "text", "text": "Pro", "size": 13, "weight": "semibold", "color": "$text" } ] } ] },
+          { "type": "text", "text": "Check on Claude, approve commands and use the simulator from your phone.", "size": 13, "color": "$muted" } ] },
+        { "type": "toggle", "isOn": true }
+      ] },
+      { "type": "row", "width": "fill", "gap": "$xl", "padding": 24, "radius": "$md", "fill": "$card", "border": { "color": "$border", "width": 1 }, "align": "center", "children": [
+        { "type": "column", "width": "fill", "gap": "$sm", "children": [
+          { "type": "row", "gap": "$sm", "align": "center", "children": [
+            { "type": "row", "width": 8, "height": 8, "radius": "full", "fill": "$green" },
+            { "type": "text", "text": "Reachable from anywhere", "size": 13, "color": "$green" } ] },
+          { "type": "text", "text": "Pair a phone", "size": 22, "tracking": -0.4, "color": "$text" },
+          { "type": "text", "text": "Open Vibex on your iPhone. It finds this Mac on the same Wi-Fi, or scan this code. Then subscribe to Pro in the iPhone app.", "size": 13, "color": "$muted", "lineHeight": 1.45 },
+          { "type": "text", "text": "Code 482 913 · expires in 4:52", "size": 13, "color": "$text" }
+        ] },
+        { "type": "row", "width": 132, "height": 132, "radius": "$sm", "fill": "$card", "border": { "color": "$border", "width": 1 }, "align": "center", "justify": "center", "children": [
+          { "type": "icon", "icon": "qrcode", "size": 108, "color": "$ink" } ] }
+      ] },
+      { "type": "column", "width": "fill", "radius": "$md", "fill": "$card", "border": { "color": "$border", "width": 1 }, "children": [
+        { "type": "MacSetting", "props": { "label": "Vibex Pro", "value": "Yearly, renews 11 Dec 2027 · billed by the App Store on your iPhone", "action": "Manage…" } },
+        { "type": "divider" },
+        { "type": "MacSetting" },
+        { "type": "divider" },
+        { "type": "MacSetting", "props": { "label": "Keep this Mac awake", "value": "While a phone is connected", "action": "Change…" } },
+        { "type": "divider" },
+        { "type": "MacSetting", "props": { "label": "Yusuf's iPhone 17 Pro", "value": "Approve, type and tap · Face ID for every approval · seen now", "action": "Remove…" } },
+        { "type": "divider" },
+        { "type": "MacSetting", "props": { "label": "iPad Air", "value": "View only · seen Monday", "action": "Remove…" } }
+      ] }
+    ] }
+  ] }
+}

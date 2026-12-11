@@ -1,0 +1,175 @@
+{
+ "name": "Inbox",
+ "group": "Main",
+ "device": "iphone",
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "children": [
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     24,
+     20,
+     0,
+     20
+    ],
+    "gap": "$xs",
+    "children": [
+     {
+      "type": "text",
+      "text": "Inbox",
+      "size": 40,
+      "tracking": -1.2,
+      "color": "$text"
+     },
+     {
+      "type": "text",
+      "text": "Two requests, one question.",
+      "style": "subhead"
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     16,
+     20,
+     0,
+     20
+    ],
+    "children": [
+     {
+      "type": "InboxRow",
+      "props": {
+       "title": "Rebuild habits-ios",
+       "detail": "habits-ios · xcodebuild for iPhone 17 Pro",
+       "action": "Review"
+      }
+     },
+     {
+      "type": "divider"
+     },
+     {
+      "type": "InboxRow",
+      "props": {
+       "icon": "doc.badge.gearshape",
+       "title": "Edit .env.example",
+       "detail": "api · adds RATE_LIMIT_WINDOW=60",
+       "action": "Review"
+      }
+     },
+     {
+      "type": "divider"
+     },
+     {
+      "type": "InboxRow",
+      "props": {
+       "icon": "bubble.left.and.text.bubble.right",
+       "title": "Yearly or monthly first?",
+       "detail": "habits-web · a question about the pricing table",
+       "action": "Reply"
+      }
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     32,
+     20,
+     0,
+     20
+    ],
+    "children": [
+     {
+      "type": "SectionTitle",
+      "props": {
+       "title": "Earlier today",
+       "meta": ""
+      }
+     },
+     {
+      "type": "InboxRow",
+      "props": {
+       "icon": "checkmark.circle",
+       "title": "habits-web finished",
+       "detail": "Pricing above the fold · 4 files",
+       "action": "Open",
+       "tone": "$green"
+      }
+     },
+     {
+      "type": "divider"
+     },
+     {
+      "type": "InboxRow",
+      "props": {
+       "icon": "xmark.circle",
+       "title": "2 tests failed in api",
+       "detail": "RateLimiter resets the window early",
+       "action": "Fix",
+       "tone": "$red"
+      }
+     }
+    ]
+   },
+   {
+    "type": "spacer"
+   },
+   {
+    "type": "TabBar",
+    "children": [
+     {
+      "type": "row",
+      "width": "fill",
+      "padding": "$xs",
+      "radius": "full",
+      "fill": "$material",
+      "border": {
+       "color": "$border",
+       "width": 1
+      },
+      "shadow": "md",
+      "children": [
+       {
+        "type": "TabItem",
+        "props": {
+         "icon": "terminal",
+         "label": "Sessions"
+        }
+       },
+       {
+        "type": "TabItem",
+        "variant": "active",
+        "props": {
+         "icon": "tray",
+         "label": "Inbox"
+        }
+       },
+       {
+        "type": "TabItem",
+        "props": {
+         "icon": "iphone",
+         "label": "Devices"
+        }
+       },
+       {
+        "type": "TabItem",
+        "props": {
+         "icon": "chart.bar",
+         "label": "Usage"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

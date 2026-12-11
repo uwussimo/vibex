@@ -1,0 +1,23 @@
+{
+  "name": "All set",
+  "group": "Onboarding",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "name": "Hero", "type": "column", "width": "fill", "height": 460, "style": "hero", "radius": 32, "padding": [96, 24, 32, 24], "gap": "$lg", "justify": "end", "children": [
+      { "type": "row", "width": 64, "height": 64, "radius": "full", "fill": "$glass", "border": { "color": "$glassEdge", "width": 1 }, "align": "center", "justify": "center", "children": [
+        { "type": "icon", "icon": "checkmark", "size": 26, "color": "$onDark" } ] },
+      { "type": "text", "text": "You're paired with MacBook Pro.", "size": 36, "tracking": -1, "lineHeight": 1.1, "color": "$onDark" },
+      { "type": "text", "text": "Two agents are working on it right now.", "size": 17, "color": "$onDarkMuted" }
+    ] },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [28, 24, 40, 24], "gap": "$lg", "children": [
+      { "type": "StatusLine", "props": { "label": "Connected directly · 18 ms" } },
+      { "type": "StatusLine", "props": { "label": "Notifications on" } },
+      { "type": "StatusLine", "props": { "label": "Face ID for approvals" } },
+      { "type": "StatusLine", "props": { "label": "Vibex Pro yearly, renews 11 Dec 2027" } },
+      { "type": "spacer" },
+      { "type": "Button", "props": { "label": "See what Claude is doing" }, "width": "fill" }
+    ] }
+  ] }
+}

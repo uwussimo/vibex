@@ -1,0 +1,22 @@
+{
+  "name": "Notifications",
+  "group": "Onboarding",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "OnboardBar", "props": { "w": 180, "step": "3 of 4" } },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [24, 24, 24, 24], "gap": "$sm", "children": [
+      { "type": "text", "text": "Hear from Claude when it needs you", "style": "largeTitle" },
+      { "type": "text", "text": "Only for approvals, questions and finished tasks. Never for progress.", "style": "subhead" },
+      { "type": "row", "height": 24 },
+      { "type": "column", "width": "fill", "padding": [32, 16], "radius": "$xl", "style": "hero", "gap": "$md", "align": "center", "children": [
+        { "type": "text", "text": "9:41", "size": 48, "tracking": -1.5, "color": "$onDark" },
+        { "type": "LockNotice" }
+      ] },
+      { "type": "text", "text": "You can answer right from the Lock Screen.", "style": "caption", "textAlign": "center", "width": "fill" },
+      { "type": "spacer" },
+      { "type": "Button", "props": { "label": "Turn on notifications" }, "width": "fill" },
+      { "type": "Button", "variant": "plain", "props": { "label": "Not now" }, "width": "fill", "height": 44 }
+    ] }
+  ] }
+}

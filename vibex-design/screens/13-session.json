@@ -1,0 +1,158 @@
+{
+ "name": "Session — habits-ios",
+ "group": "Main",
+ "device": "iphone",
+ "safeArea": false,
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "children": [
+   {
+    "name": "Hero",
+    "type": "layer",
+    "width": "fill",
+    "height": 476,
+    "style": "hero",
+    "radius": 32,
+    "clip": true,
+    "children": [
+     {
+      "type": "PhoneFrame",
+      "place": "top",
+      "y": 64,
+      "height": 412
+     },
+     {
+      "type": "CircleButton",
+      "variant": "glass",
+      "place": "topLeft",
+      "x": 20,
+      "y": 60
+     },
+     {
+      "type": "column",
+      "width": "fill",
+      "place": "bottom",
+      "padding": [
+       160,
+       20,
+       20,
+       20
+      ],
+      "gap": "$lg",
+      "fill": {
+       "gradient": [
+        "#141920",
+        "#141920F0",
+        "#14192000"
+       ],
+       "angle": 0
+      },
+      "children": [
+       {
+        "type": "column",
+        "gap": "$xs",
+        "children": [
+         {
+          "type": "text",
+          "text": "habits-ios",
+          "size": 36,
+          "tracking": -1,
+          "color": "$onDark"
+         },
+         {
+          "type": "text",
+          "text": "Adding streak flames · step 4 of 7",
+          "size": 15,
+          "color": "$onDarkMuted"
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": "fill",
+        "gap": "$sm",
+        "children": [
+         {
+          "type": "GlassTile",
+          "props": {
+           "icon": "apple.terminal",
+           "label": "Terminal"
+          },
+          "height": 96
+         },
+         {
+          "type": "GlassTile",
+          "props": {
+           "icon": "plusminus",
+           "label": "Changes"
+          },
+          "height": 96
+         },
+         {
+          "type": "GlassTile",
+          "props": {
+           "icon": "stop.circle",
+           "label": "Stop"
+          },
+          "height": 96
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     24,
+     20,
+     0,
+     20
+    ],
+    "children": [
+     {
+      "type": "SectionTitle",
+      "props": {
+       "title": "What Claude did",
+       "meta": "2:41"
+      }
+     },
+     {
+      "type": "StepRow",
+      "variant": "now",
+      "props": {
+       "icon": "square.and.pencil",
+       "title": "Editing HabitRow.swift",
+       "detail": "Moving the checkmark so long names fit",
+       "time": "now"
+      }
+     },
+     {
+      "type": "StepRow",
+      "props": {
+       "icon": "camera.viewfinder",
+       "title": "Checked the simulator",
+       "detail": "The flame overlapped long habit names",
+       "time": "2:02"
+      }
+     }
+    ]
+   },
+   {
+    "type": "spacer"
+   },
+   {
+    "type": "TabBar"
+   },
+   {
+    "type": "row",
+    "height": 20
+   }
+  ]
+ }
+}

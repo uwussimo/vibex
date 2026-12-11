@@ -1,0 +1,215 @@
+{
+ "name": "Usage",
+ "group": "Main",
+ "device": "iphone",
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "children": [
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     24,
+     20,
+     0,
+     20
+    ],
+    "gap": "$xl",
+    "children": [
+     {
+      "type": "text",
+      "text": "Usage",
+      "size": 40,
+      "tracking": -1.2,
+      "color": "$text"
+     },
+     {
+      "type": "column",
+      "width": "fill",
+      "gap": "$md",
+      "children": [
+       {
+        "type": "row",
+        "gap": "$sm",
+        "align": "end",
+        "children": [
+         {
+          "type": "text",
+          "text": "62%",
+          "size": 72,
+          "tracking": -3,
+          "color": "$text"
+         },
+         {
+          "type": "text",
+          "text": "of this session",
+          "style": "subhead",
+          "padding": [
+           0,
+           0,
+           12,
+           0
+          ]
+         }
+        ]
+       },
+       {
+        "type": "row",
+        "width": "fill",
+        "height": 6,
+        "radius": "full",
+        "fill": "$raised",
+        "children": [
+         {
+          "type": "row",
+          "width": 218,
+          "height": 6,
+          "radius": "full",
+          "fill": "$primary"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "text": "Resets at 4:10 PM. You'll get a notification at 80%.",
+        "style": "subhead"
+       }
+      ]
+     },
+     {
+      "type": "column",
+      "width": "fill",
+      "children": [
+       {
+        "type": "divider"
+       },
+       {
+        "type": "InfoRow",
+        "variant": "readonly",
+        "props": {
+         "label": "Worth at API prices this month",
+         "value": "$1,284 · 6.4× your plan"
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "type": "InfoRow",
+        "variant": "readonly",
+        "props": {
+         "label": "Most used project",
+         "value": "habits-ios · $612"
+        }
+       },
+       {
+        "type": "divider"
+       },
+       {
+        "type": "InfoRow",
+        "variant": "readonly",
+        "props": {
+         "label": "Codex this week",
+         "value": "34% · resets Monday"
+        }
+       },
+       {
+        "type": "divider"
+       }
+      ]
+     },
+     {
+      "type": "column",
+      "width": "fill",
+      "gap": "$md",
+      "children": [
+       {
+        "type": "SectionTitle",
+        "props": {
+         "title": "Last 14 days",
+         "meta": "$ per day"
+        }
+       },
+       {
+        "type": "chart",
+        "chart": "bar",
+        "color": "$primary",
+        "height": 88,
+        "values": [
+         22,
+         31,
+         14,
+         6,
+         25,
+         38,
+         41,
+         29,
+         17,
+         33,
+         46,
+         52,
+         39,
+         44
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "spacer"
+   },
+   {
+    "type": "TabBar",
+    "children": [
+     {
+      "type": "row",
+      "width": "fill",
+      "padding": "$xs",
+      "radius": "full",
+      "fill": "$material",
+      "border": {
+       "color": "$border",
+       "width": 1
+      },
+      "shadow": "md",
+      "children": [
+       {
+        "type": "TabItem",
+        "props": {
+         "icon": "terminal",
+         "label": "Sessions"
+        }
+       },
+       {
+        "type": "TabItem",
+        "props": {
+         "icon": "tray",
+         "label": "Inbox"
+        }
+       },
+       {
+        "type": "TabItem",
+        "props": {
+         "icon": "iphone",
+         "label": "Devices"
+        }
+       },
+       {
+        "type": "TabItem",
+        "variant": "active",
+        "props": {
+         "icon": "chart.bar",
+         "label": "Usage"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

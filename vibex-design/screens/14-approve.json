@@ -1,0 +1,39 @@
+{
+  "name": "Approve — sheet",
+  "group": "Main",
+  "device": "iphone",
+  "safeArea": false,
+  "background": "$dusk",
+  "root": { "type": "layer", "width": "fill", "height": "fill", "children": [
+    { "type": "column", "width": "fill", "height": "fill", "style": "hero", "place": "top", "padding": [60, 20, 0, 20], "gap": "$lg", "children": [
+      { "type": "text", "text": "habits-ios", "size": 36, "tracking": -1, "color": "$onDark" },
+      { "type": "text", "text": "Adding streak flames · step 5 of 7", "size": 15, "color": "$onDarkMuted" }
+    ] },
+    { "type": "row", "width": "fill", "height": "fill", "fill": "$scrim", "place": "center" },
+    { "name": "Sheet", "type": "column", "width": "fill", "place": "bottom", "padding": [8, 24, 40, 24], "gap": "$xl", "radius": 36, "fill": "$background", "children": [
+      { "type": "row", "width": "fill", "justify": "center", "children": [ { "type": "row", "width": 36, "height": 5, "radius": "full", "fill": "$borderStrong" } ] },
+      { "type": "column", "width": "fill", "gap": "$sm", "children": [
+        { "type": "row", "gap": "$sm", "align": "center", "children": [
+          { "type": "icon", "icon": "apple.terminal.fill", "size": 15, "color": "$orange" },
+          { "type": "text", "text": "Claude wants to run a command", "size": 15, "color": "$orange" } ] },
+        { "type": "text", "text": "Rebuild habits-ios for iPhone 17 Pro", "style": "largeTitle" },
+        { "type": "text", "text": "Compiles the app and installs it on the simulator on your Mac. Nothing leaves the Mac, and no files outside the project change.", "style": "subhead" }
+      ] },
+      { "type": "column", "width": "fill", "padding": "$lg", "radius": "$md", "fill": "$terminal", "border": { "color": "$border", "width": 1 }, "children": [
+        { "type": "text", "text": "$ xcodebuild -scheme Habits -destination 'name=iPhone 17 Pro' build", "style": "mono" } ] },
+      { "type": "column", "width": "fill", "children": [
+        { "type": "divider" },
+        { "type": "row", "width": "fill", "padding": ["$lg", 0], "align": "center", "gap": "$md", "children": [
+          { "type": "column", "width": "fill", "gap": "$xxs", "children": [
+            { "type": "text", "text": "Always allow xcodebuild", "style": "body" },
+            { "type": "text", "text": "Only in habits-ios", "style": "caption" } ] },
+          { "type": "toggle", "isOn": false } ] },
+        { "type": "divider" }
+      ] },
+      { "type": "column", "width": "fill", "gap": "$sm", "children": [
+        { "type": "Button", "props": { "label": "Allow" }, "icon": "faceid", "width": "fill" },
+        { "type": "Button", "variant": "plain", "props": { "label": "Tell Claude to do something else" }, "width": "fill", "height": 44 }
+      ] }
+    ] }
+  ] }
+}

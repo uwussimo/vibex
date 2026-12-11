@@ -1,0 +1,291 @@
+{
+ "name": "Vibex Pro — proof",
+ "group": "Onboarding",
+ "device": "iphone",
+ "background": "$background",
+ "root": {
+  "type": "column",
+  "width": "fill",
+  "height": "fill",
+  "padding": [
+   0,
+   0,
+   8,
+   0
+  ],
+  "children": [
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     0,
+     20
+    ],
+    "children": [
+     {
+      "type": "row",
+      "width": "fill",
+      "align": "center",
+      "justify": "between",
+      "children": [
+       {
+        "type": "row",
+        "gap": "$sm",
+        "align": "center",
+        "padding": [
+         "$xs",
+         "$md"
+        ],
+        "radius": "full",
+        "fill": "$surface",
+        "border": {
+         "color": "$border",
+         "width": 1
+        },
+        "children": [
+         {
+          "type": "row",
+          "width": 8,
+          "height": 8,
+          "radius": "full",
+          "fill": "$orange"
+         },
+         {
+          "type": "text",
+          "text": "Claude is waiting on you · 4 min",
+          "size": 13,
+          "color": "$text"
+         }
+        ]
+       },
+       {
+        "type": "Button",
+        "variant": "plain",
+        "props": {
+         "label": "Restore"
+        },
+        "size": 15,
+        "height": 44,
+        "padding": [
+         0,
+         "$xs"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     4,
+     20,
+     0,
+     20
+    ],
+    "gap": "$md",
+    "children": [
+     {
+      "type": "row",
+      "width": "fill",
+      "justify": "center",
+      "children": [
+       {
+        "type": "AppIcon",
+        "props": {
+         "size": 62
+        }
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "text": "Approve Claude's work from your iPhone.",
+      "style": "largeTitle",
+      "textAlign": "center",
+      "width": "fill",
+      "lineHeight": 36
+     },
+     {
+      "type": "row",
+      "width": "fill",
+      "gap": "$sm",
+      "children": [
+       {
+        "type": "Laurel",
+        "props": {
+         "top": "4.8 rating",
+         "bottom": "312 reviews"
+        }
+       },
+       {
+        "type": "Laurel",
+        "props": {
+         "top": "2,431",
+         "bottom": "developers"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     16,
+     0,
+     16,
+     0
+    ],
+    "gap": "$md",
+    "children": [
+     {
+      "name": "Review carousel",
+      "type": "row",
+      "width": "fill",
+      "gap": "$sm",
+      "padding": [
+       0,
+       0,
+       0,
+       20
+      ],
+      "children": [
+       {
+        "type": "Review"
+       },
+       {
+        "type": "row",
+        "width": 65,
+        "clip": true,
+        "children": [
+         {
+          "type": "Review",
+          "props": {
+           "icon": "iphone",
+           "tag": "Live simulator",
+           "quote": "I tap through the build on the simulator from my couch. The Mac might as well be in my pocket.",
+           "name": "Aiko Tanaka",
+           "role": "iOS developer"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "PageDots"
+     }
+    ]
+   },
+   {
+    "type": "spacer"
+   },
+   {
+    "type": "column",
+    "width": "fill",
+    "padding": [
+     0,
+     20
+    ],
+    "children": [
+     {
+      "type": "column",
+      "width": "fill",
+      "gap": "$sm",
+      "children": [
+       {
+        "type": "PlanFeatured"
+       },
+       {
+        "type": "PlanOption",
+        "padding": "$md",
+        "props": {
+         "title": "Monthly",
+         "detail": "Billed every month",
+         "price": "$5.99",
+         "per": "a month"
+        }
+       }
+      ]
+     },
+     {
+      "type": "row",
+      "width": "fill",
+      "gap": "$sm",
+      "align": "center",
+      "justify": "center",
+      "padding": [
+       12,
+       0,
+       8,
+       0
+      ],
+      "children": [
+       {
+        "type": "icon",
+        "icon": "checkmark",
+        "size": 15,
+        "color": "$text"
+       },
+       {
+        "type": "text",
+        "text": "Cancel anytime in iPhone Settings",
+        "style": "subhead",
+        "color": "$text"
+       }
+      ]
+     },
+     {
+      "type": "Button",
+      "props": {
+       "label": "Subscribe for $49.99 a year"
+      },
+      "width": "fill"
+     },
+     {
+      "type": "row",
+      "width": "fill",
+      "justify": "center",
+      "align": "center",
+      "children": [
+       {
+        "type": "text",
+        "text": "Renews yearly.",
+        "style": "caption"
+       },
+       {
+        "type": "Button",
+        "variant": "plain",
+        "props": {
+         "label": "Terms"
+        },
+        "size": 13,
+        "height": 44,
+        "padding": [
+         0,
+         "$xs"
+        ]
+       },
+       {
+        "type": "Button",
+        "variant": "plain",
+        "props": {
+         "label": "Privacy"
+        },
+        "size": 13,
+        "height": 44,
+        "padding": [
+         0,
+         "$xs"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

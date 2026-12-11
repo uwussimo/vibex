@@ -1,0 +1,27 @@
+{
+  "name": "Face ID",
+  "group": "Onboarding",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "OnboardBar", "props": { "w": 240, "step": "4 of 4" } },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [24, 24, 24, 24], "gap": "$sm", "children": [
+      { "type": "text", "text": "Only you can say yes", "style": "largeTitle" },
+      { "type": "text", "text": "Your phone can run commands on your Mac, so every approval and anything you type asks for Face ID.", "style": "subhead" },
+      { "type": "row", "width": "fill", "height": "fill", "align": "center", "justify": "center", "children": [
+        { "type": "row", "width": 132, "height": 132, "radius": "full", "fill": "$surface", "border": { "color": "$border", "width": 1 }, "align": "center", "justify": "center", "children": [
+          { "type": "icon", "icon": "faceid", "size": 60, "color": "$text" } ] } ] },
+      { "type": "column", "width": "fill", "children": [
+        { "type": "divider" },
+        { "type": "row", "width": "fill", "padding": [16, 0], "gap": "$md", "align": "center", "children": [
+          { "type": "column", "width": "fill", "gap": "$xxs", "children": [
+            { "type": "text", "text": "Look but don't touch", "style": "body" },
+            { "type": "text", "text": "View only. Approve and type from the Mac.", "style": "caption" } ] },
+          { "type": "toggle", "isOn": false } ] },
+        { "type": "divider" }
+      ] },
+      { "type": "row", "height": 16 },
+      { "type": "Button", "props": { "label": "Use Face ID" }, "icon": "faceid", "width": "fill" }
+    ] }
+  ] }
+}

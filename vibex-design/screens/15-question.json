@@ -1,0 +1,30 @@
+{
+  "name": "Claude asks",
+  "group": "Main",
+  "device": "iphone",
+  "background": "$background",
+  "root": { "type": "column", "width": "fill", "height": "fill", "children": [
+    { "type": "row", "width": "fill", "padding": [8, 20], "align": "center", "children": [
+      { "type": "CircleButton" },
+      { "type": "column", "width": "fill", "align": "center", "gap": 0, "children": [
+        { "type": "text", "text": "habits-web", "style": "headline" },
+        { "type": "text", "text": "Pricing page · waiting 14 min", "style": "caption" } ] },
+      { "type": "row", "width": 48 }
+    ] },
+    { "type": "column", "width": "fill", "height": "fill", "padding": [24, 20, 0, 20], "gap": "$md", "children": [
+      { "type": "row", "gap": "$sm", "align": "center", "children": [
+        { "type": "icon", "icon": "bubble.left.and.text.bubble.right", "size": 15, "color": "$orange" },
+        { "type": "text", "text": "Claude has a question", "size": 15, "color": "$orange" } ] },
+      { "type": "text", "text": "Which price should the pricing table lead with?", "style": "largeTitle" },
+      { "type": "text", "text": "Most visitors come from mobile, where only the first column shows above the fold.", "style": "subhead" },
+      { "type": "row", "height": 8 },
+      { "type": "OptionRow", "variant": "selected", "props": { "title": "Yearly first", "detail": "$39.99 a year, shown as $3.33 a month" } },
+      { "type": "OptionRow", "props": { "title": "Monthly first", "detail": "$4.99 a month, yearly as the saving" } },
+      { "type": "OptionRow", "props": { "title": "Let visitors switch", "detail": "A Monthly / Yearly toggle above the table" } },
+      { "type": "spacer" },
+      { "type": "column", "width": "fill", "gap": "$sm", "padding": [0, 0, 8, 0], "children": [
+        { "type": "Button", "props": { "label": "Answer: Yearly first" }, "width": "fill" },
+        { "type": "Button", "variant": "plain", "props": { "label": "Write my own answer" }, "width": "fill", "height": 44 } ] }
+    ] }
+  ] }
+}
