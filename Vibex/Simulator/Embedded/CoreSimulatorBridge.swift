@@ -62,10 +62,14 @@ enum CoreSimulatorError: Error, LocalizedError {
 /// Vibex needs: devices, their main display, an input client, and the Indigo HID message builders.
 /// This is the same machinery Simulator.app and idb use; nothing here needs Simulator.app running.
 final class CoreSimulatorBridge {
-    typealias MouseMessageFn = @convention(c) (UnsafeMutablePointer<CGPoint>?, UnsafeMutablePointer<CGPoint>?, UInt32, UInt, CGSize, UInt32) -> UnsafeMutableRawPointer
+    // Every builder may return NULL (an argument it doesn't accept, or a changed prototype in a new
+    // Xcode). Declared optional so a NULL is caught here, never sent: SimulatorKit dereferences it on
+    // its HID queue and the whole app crashes.
+    /// `(point, second point or nil, target, NSEventType, NSSize the points are divided by, edge)`.
+    typealias MouseMessageFn = @convention(c) (UnsafeMutablePointer<CGPoint>?, UnsafeMutablePointer<CGPoint>?, UInt32, UInt, CGSize, UInt32) -> UnsafeMutableRawPointer?
     typealias KeyboardMessageFn = @convention(c) (AnyObject) -> UnsafeMutableRawPointer?
-    typealias ButtonMessageFn = @convention(c) (Int32, Int32, Int32) -> UnsafeMutableRawPointer
-    typealias KeyboardArbitraryFn = @convention(c) (Int32, Int32) -> UnsafeMutableRawPointer
+    typealias ButtonMessageFn = @convention(c) (Int32, Int32, Int32) -> UnsafeMutableRawPointer?
+    typealias KeyboardArbitraryFn = @convention(c) (Int32, Int32) -> UnsafeMutableRawPointer?
 
     static var developerDir: String { Toolchain.developerDir }
 

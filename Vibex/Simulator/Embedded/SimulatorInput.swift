@@ -26,27 +26,73 @@ final class SimulatorInput {
 
     let udid: String
     private let bridge: CoreSimulatorBridge
-    private let client: SimHIDClientProxy
+    private let device: CoreSimulatorBridge.Device
     private let queue = DispatchQueue(label: "com.yusuf.vibex.hid", qos: .userInteractive)
+    /// Xcode 27's touch and keyboard route; nil on older Xcodes, where Indigo does everything.
+    private let dtuhid: DTUHIDTransport?
+    /// The legacy Indigo client. On Xcode 27 only hardware buttons use it, so it's opened on the
+    /// first button press rather than up front.
+    private var legacyClient: SimHIDClientProxy?
+    /// Whether a finger is down on the `dtuhid` route, so a repeated "down" becomes a move.
+    private var touching = false
+    private var warnedAboutTwoFingers = false
 
     init(bridge: CoreSimulatorBridge, device: CoreSimulatorBridge.Device) throws {
         self.bridge = bridge
+        self.device = device
         udid = device.udid
-        client = try bridge.makeHIDClient(for: device)
+        if DTUHIDTransport.isRequired {
+            dtuhid = DTUHIDTransport(device: device.object)
+            Log.simulator.info("Simulator input goes through dtuhidd (CoreSimulator 1155.4 or later)")
+        } else {
+            dtuhid = nil
+            legacyClient = try bridge.makeHIDClient(for: device)
+        }
+    }
+
+    private func legacy() -> SimHIDClientProxy? {
+        if let legacyClient { return legacyClient }
+        do {
+            legacyClient = try bridge.makeHIDClient(for: device)
+        } catch {
+            Log.simulator.error("Could not open the legacy HID client: \(error.localizedDescription, privacy: .public)")
+        }
+        return legacyClient
     }
 
     /// One or two fingers, at 0…1 ratios of the screen. Sent as SimulatorKit's builder lays the message
     /// out, so it stays right whatever record size the installed Xcode uses.
     func fingers(_ first: CGPoint, _ second: CGPoint? = nil, phase: Phase) {
         var a = Self.clamped(first)
-        let message: UnsafeMutableRawPointer
+        if let dtuhid {
+            // dtuhidd takes one contact. Rather than turn a pinch into a stray drag, it's skipped.
+            guard second == nil else {
+                if !warnedAboutTwoFingers {
+                    warnedAboutTwoFingers = true
+                    Log.simulator.info("Two-finger gestures aren't available through dtuhidd yet")
+                }
+                return
+            }
+            switch phase {
+            case .began:
+                touching = true
+                dtuhid.touch(x: a.x, y: a.y, phase: .start)
+            case .moved:
+                guard touching else { return }
+                dtuhid.touch(x: a.x, y: a.y, phase: .position)
+            case .ended:
+                guard touching else { return }
+                touching = false
+                dtuhid.touch(x: a.x, y: a.y, phase: .end)
+            }
+            return
+        }
         if let second {
             var b = Self.clamped(second)
-            message = bridge.mouseMessage(&a, &b, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0)
+            send(bridge.mouseMessage(&a, &b, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0))
         } else {
-            message = bridge.mouseMessage(&a, nil, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0)
+            send(bridge.mouseMessage(&a, nil, 0x32, phase.eventType, CGSize(width: 1, height: 1), 0))
         }
-        send(message)
     }
 
     private static func clamped(_ point: CGPoint) -> CGPoint {
@@ -56,7 +102,14 @@ final class SimulatorInput {
     /// `ratio` is 0…1 from the top-left of the screen. A move is a `down` at the new position.
     func touch(ratio: CGPoint, down: Bool) {
         var point = CGPoint(x: min(max(ratio.x, 0), 1), y: min(max(ratio.y, 0), 1))
-        let source = bridge.mouseMessage(&point, nil, 0x32, UInt(down ? 1 : 2), CGSize(width: 1, height: 1), 0)
+        if dtuhid != nil {
+            fingers(point, phase: down ? (touching ? .moved : .began) : .ended)
+            return
+        }
+        guard let source = bridge.mouseMessage(&point, nil, 0x32, UInt(down ? 1 : 2), CGSize(width: 1, height: 1), 0) else {
+            Log.simulator.error("SimulatorKit built no touch message")
+            return
+        }
         source.storeBytes(of: Double(point.x), toByteOffset: 0x3c, as: Double.self)
         source.storeBytes(of: Double(point.y), toByteOffset: 0x44, as: Double.self)
         let message = IndigoEnvelope.singleTouch(contact: UnsafeRawBufferPointer(start: source + 0x30, count: IndigoEnvelope.touchSize))
@@ -67,8 +120,12 @@ final class SimulatorInput {
     /// A Mac key press or release. SimulatorKit maps it by key code, so it doesn't matter which
     /// keyboard layout the Mac uses. Modifiers don't go through here: see `usage(_:down:)`.
     func key(_ event: NSEvent) {
-        guard let message = bridge.keyboardMessage(event) else { return }
-        send(message)
+        if let dtuhid {
+            guard let usage = MacKeyUsage.usage(forKeyCode: event.keyCode) else { return }
+            dtuhid.key(usage: usage, down: event.type == .keyDown)
+            return
+        }
+        send(bridge.keyboardMessage(event))
     }
 
     /// Releases a key that went down, for when the keyboard moves elsewhere while it's held.
@@ -82,6 +139,7 @@ final class SimulatorInput {
     /// A raw HID keyboard usage down or up: Shift, Control, Option, Caps Lock, Command. SimulatorKit's
     /// NSEvent builder ignores modifier changes, so they're sent like this.
     func usage(_ usage: UInt32, down: Bool) {
+        if let dtuhid { return dtuhid.key(usage: usage, down: down) }
         send(bridge.keyboardArbitrary(Int32(bitPattern: usage), down ? 1 : 2))
     }
 
@@ -103,9 +161,9 @@ final class SimulatorInput {
 
     /// One HID usage down or up, with an optional shift.
     func keyStroke(_ stroke: HIDKeyboard.Stroke, down: Bool) {
-        if stroke.shift, down { send(bridge.keyboardArbitrary(Int32(HIDKeyboard.leftShift), 1)) }
-        send(bridge.keyboardArbitrary(Int32(bitPattern: stroke.usage), down ? 1 : 2))
-        if stroke.shift, !down { send(bridge.keyboardArbitrary(Int32(HIDKeyboard.leftShift), 2)) }
+        if stroke.shift, down { usage(HIDKeyboard.leftShift, down: true) }
+        usage(stroke.usage, down: down)
+        if stroke.shift, !down { usage(HIDKeyboard.leftShift, down: false) }
     }
 
     /// Types text with the US layout. Returns the characters it could not type.
@@ -129,6 +187,7 @@ final class SimulatorInput {
         return true
     }
 
+    /// Hardware buttons stay on Indigo even on Xcode 27, where dtuhidd doesn't carry them.
     func button(_ button: Button, down: Bool) {
         send(bridge.buttonMessage(button.rawValue, down ? 1 : 2, 0x33))
     }
@@ -138,7 +197,17 @@ final class SimulatorInput {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.08) { [weak self] in self?.button(button, down: false) }
     }
 
-    private func send(_ message: UnsafeMutableRawPointer) {
+    /// Sends a builder's message on the legacy client. A NULL from the builder is dropped here: passed
+    /// on, SimulatorKit dereferences it on its HID queue and the app crashes.
+    private func send(_ message: UnsafeMutableRawPointer?) {
+        guard let message else {
+            Log.simulator.error("SimulatorKit built no HID message; not sending it")
+            return
+        }
+        guard let client = legacy() else {
+            free(message)
+            return
+        }
         client.send(message: message, freeWhenDone: true, completionQueue: queue) { error in
             if let error { Log.simulator.error("HID send failed: \(error.localizedDescription, privacy: .public)") }
         }
