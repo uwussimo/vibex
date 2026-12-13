@@ -6,9 +6,7 @@ nonisolated enum Toolchain {
     /// Command Line Tools, which have no simulators), then the default Xcode location.
     static let developerDir: String = {
         let fileManager = FileManager.default
-        func isXcode(_ path: String) -> Bool {
-            fileManager.fileExists(atPath: "\(path)/Library/PrivateFrameworks/SimulatorKit.framework")
-        }
+        func isXcode(_ path: String) -> Bool { simulatorKit(inDeveloperDir: path) != nil }
         if let env = ProcessInfo.processInfo.environment["DEVELOPER_DIR"], isXcode(env) { return env }
         // `xcode-select -s` keeps its choice in this symlink. Reading it starts no process, which
         // matters here: this initializer runs on the main thread, inside dispatch_once.
@@ -30,6 +28,19 @@ nonisolated enum Toolchain {
         }
         return fallback
     }()
+
+    /// SimulatorKit.framework of the Xcode whose Developer folder is `developerDir`, or nil when it has
+    /// none. Xcode 26 and earlier keep it in Developer/Library/PrivateFrameworks; Xcode 27.2 has it in
+    /// Contents/SharedFrameworks, next to the Developer folder.
+    static func simulatorKit(inDeveloperDir developerDir: String, fileManager: FileManager = .default) -> String? {
+        let candidates = [
+            "\(developerDir)/Library/PrivateFrameworks/SimulatorKit.framework",
+            "\(developerDir)/../SharedFrameworks/SimulatorKit.framework",
+        ]
+        return candidates
+            .map { ($0 as NSString).standardizingPath }
+            .first { fileManager.fileExists(atPath: $0) }
+    }
 
     /// `Vibex.app/Contents/Resources/tools/bin`: simslim and XcodeGen bundled with release builds.
     static var bundledBin: String? {
