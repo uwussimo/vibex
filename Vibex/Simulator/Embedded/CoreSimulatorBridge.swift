@@ -99,8 +99,9 @@ final class CoreSimulatorBridge {
     private init() throws {
         let coreSimulator = "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/CoreSimulator"
         guard dlopen(coreSimulator, RTLD_NOW) != nil else { throw CoreSimulatorError.frameworkMissing("CoreSimulator") }
-        let simulatorKitPath = "\(Self.developerDir)/Library/PrivateFrameworks/SimulatorKit.framework/SimulatorKit"
-        guard let simulatorKit = dlopen(simulatorKitPath, RTLD_NOW) else { throw CoreSimulatorError.frameworkMissing("SimulatorKit") }
+        guard let framework = Toolchain.simulatorKit(inDeveloperDir: Self.developerDir),
+              let simulatorKit = dlopen("\(framework)/SimulatorKit", RTLD_NOW)
+        else { throw CoreSimulatorError.frameworkMissing("SimulatorKit") }
 
         func symbol<T>(_ name: String, as type: T.Type) throws -> T {
             guard let address = dlsym(simulatorKit, name) else { throw CoreSimulatorError.symbolMissing(name) }
