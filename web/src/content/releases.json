@@ -1,5 +1,13 @@
 [
  {
+  "tag": "v2.12.5",
+  "name": "Vibex 2.12.5",
+  "date": "2026-12-14T07:13:35Z",
+  "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.5",
+  "body": "The simulator works on Xcode 27.2.\n\n- Xcode 27.2 moved SimulatorKit to `Xcode.app/Contents/SharedFrameworks`, so the simulator pane said \"Could not load SimulatorKit\". Vibex now finds it in either place, and older Xcodes work as before. Thanks to @YodgorGA (#1).\n",
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.5/Vibex-2.12.5.dmg"
+ },
+ {
   "tag": "v2.12.4",
   "name": "Vibex 2.12.4",
   "date": "2026-12-11T14:45:38Z",
