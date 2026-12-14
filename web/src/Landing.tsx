@@ -2,6 +2,7 @@ import type { T } from './i18n';
 import { Island, INSTALL, REPO } from './shell';
 import { CopyButton, glyph, act, Apple, Book, Up, Github } from './icons';
 import { PermitScreen, Phone, Tablet } from './phone';
+import { Contributors } from './contributors';
 
 const ACT_LABELS: Record<string, string> = { terminal: 'Terminal', simulator: 'Simulator', browser: 'Browser', design: 'Design', qa: 'QA', files: 'Files', git: 'Git', skills: 'Skills', mcp: 'MCP', servers: 'Servers' };
 const WHY_ICONS = ['eye', 'browser', 'devices', 'check', 'design', 'diff', 'bell', 'moon', 'gauge'];
@@ -374,6 +375,7 @@ export function Landing({ t }: { t: T }) {
       <Rest t={t} />
       <Start t={t} />
       <OpenSource t={t} />
+      <Contributors t={t} />
       <Faq t={t} />
       <Final t={t} />
     </main>

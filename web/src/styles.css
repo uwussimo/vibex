@@ -568,6 +568,25 @@ html[data-theme="dark"] .marquee img { filter: grayscale(1) invert(1); }
 .log-body .prose h2 { font-size: 13px; margin-top: 20px; color: var(--text-subtle); font-weight: 500; letter-spacing: 0; }
 .log-body .prose h2:first-child { margin-top: 0; }
 .log-actions { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+.log-contrib { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 12.5px; color: var(--text-muted); flex-wrap: wrap; }
+.log-contrib-label { color: var(--text-subtle); font-weight: 500; }
+.log-contrib-names a { color: var(--text); font-weight: 500; }
+.log-contrib-names a:hover { color: var(--accent); }
+.avatar { display: block; flex: none; border-radius: 50%; background: var(--chip-bg); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); object-fit: cover; }
+.avatar-stack { display: inline-flex; }
+.avatar-stack a + a { margin-left: -6px; }
+.avatar-stack .avatar { box-shadow: 0 0 0 2px var(--card-bg, #fff); transition: transform 150ms var(--ease-smooth-out, ease); }
+.avatar-stack a:hover .avatar { transform: translateY(-1px); }
+.contrib-grid { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 880px; }
+.contrib-grid li { flex: 0 1 210px; min-width: 0; }
+.contrib-card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--card-shadow), inset 0 0 0 1px var(--card-border); transition: box-shadow 150ms var(--ease-smooth-out, ease), transform 150ms var(--ease-smooth-out, ease); }
+.contrib-card:hover { transform: translateY(-1px); box-shadow: var(--card-shadow), inset 0 0 0 1px var(--card-border), 0 6px 20px -8px rgba(0, 0, 0, 0.18); }
+.contrib-text { display: flex; flex-direction: column; min-width: 0; }
+.contrib-login { font-size: 14px; font-weight: 500; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contrib-commits { font-size: 12.5px; color: var(--text-subtle); }
+.contrib-cta { text-align: center; margin-top: 20px; }
+.contrib-cta .btn { display: inline-flex; }
+@media (prefers-reduced-motion: reduce) { .contrib-card, .avatar-stack .avatar { transition: none; } .contrib-card:hover, .avatar-stack a:hover .avatar { transform: none; } }
 .log-more { text-align: center; padding: 24px 0 0; font-size: 13px; }
 .log-more a { color: var(--accent); }
 @media (max-width: 720px) {

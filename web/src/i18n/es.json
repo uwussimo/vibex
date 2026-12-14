@@ -224,5 +224,14 @@
  "log.all": "Todas las versiones en GitHub",
  "log.download": "Descargar",
  "demo.elapsed": "transcurrido",
- "demo.done": "Encontrado, arreglado y comprobado en"
+ "demo.done": "Encontrado, arreglado y comprobado en",
+ "log.contributors": "Colaboradores",
+ "contrib.bar": "Colaboradores",
+ "contrib.title": "Lo construyen quienes lo usan",
+ "contrib.sub": "Cada nombre aquí envió código que hoy está en Vibex. Un arreglo para tu propia configuración también es bienvenido.",
+ "contrib.commits_one": "{n} commit",
+ "contrib.commits_few": "{n} commits",
+ "contrib.commits_many": "{n} commits",
+ "contrib.commits_other": "{n} commits",
+ "contrib.cta": "Enviar un pull request"
 }

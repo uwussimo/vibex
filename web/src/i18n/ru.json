@@ -224,5 +224,14 @@
  "log.all": "Все релизы на GitHub",
  "log.download": "Скачать",
  "demo.elapsed": "прошло",
- "demo.done": "Найдено, исправлено и проверено за"
+ "demo.done": "Найдено, исправлено и проверено за",
+ "log.contributors": "Участники",
+ "contrib.bar": "Участники",
+ "contrib.title": "Делают те, кто им пользуется",
+ "contrib.sub": "Код каждого из них уже в Vibex. Исправление под вашу настройку тоже пригодится.",
+ "contrib.commits_one": "{n} коммит",
+ "contrib.commits_few": "{n} коммита",
+ "contrib.commits_many": "{n} коммитов",
+ "contrib.commits_other": "{n} коммита",
+ "contrib.cta": "Отправить pull request"
 }

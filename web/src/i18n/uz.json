@@ -224,5 +224,14 @@
  "log.all": "GitHub’dagi barcha relizlar",
  "log.download": "Yuklab olish",
  "demo.elapsed": "oʻtdi",
- "demo.done": "Topildi, tuzatildi va tekshirildi:"
+ "demo.done": "Topildi, tuzatildi va tekshirildi:",
+ "log.contributors": "Hissa qoʻshganlar",
+ "contrib.bar": "Hissa qoʻshganlar",
+ "contrib.title": "Undan foydalanadiganlar yaratadi",
+ "contrib.sub": "Bu yerdagi har bir kishining kodi bugun Vibexda. Oʻz sozlamangiz uchun tuzatish ham qabul qilinadi.",
+ "contrib.commits_one": "{n} ta commit",
+ "contrib.commits_few": "{n} ta commit",
+ "contrib.commits_many": "{n} ta commit",
+ "contrib.commits_other": "{n} ta commit",
+ "contrib.cta": "Pull request yuborish"
 }

@@ -3,9 +3,16 @@ import releases from './content/releases.json';
 import type { T } from './i18n';
 import { Island, REPO } from './shell';
 import { Apple, Github } from './icons';
+import { ReleaseContributors } from './contributors';
 
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const slug = (tag: string) => tag.replace(/[^a-z0-9.]+/gi, '-');
+
+/** @login and #123 link to GitHub, as they do in the release there. Code spans are left alone. */
+export const linkify = (body: string) =>
+  body.split(/(```[\s\S]*?```|`[^`\n]*`)/).map((part, i) => i % 2 ? part : part
+    .replace(/(^|[^\w@/\[])@([A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38})(?![\w-])/g, '$1[@$2](https://github.com/$2)')
+    .replace(/(^|[\s(])#(\d+)\b/g, `$1[#$2](${REPO}/pull/$2)`)).join('');
 
 export function Changelog({ t }: { t: T }) {
   return (
@@ -25,7 +32,8 @@ export function Changelog({ t }: { t: T }) {
             </div>
             <div className="log-body">
               <h2>{r.name}</h2>
-              <div className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(r.body, { async: false }) as string }} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(linkify(r.body), { async: false }) as string }} />
+              <ReleaseContributors people={r.contributors ?? []} t={t} />
               <div className="log-actions">
                 {i === 0 && r.dmg && (
                   <Island name="beam" className="beam-btn" props={{ size: 'sm', borderRadius: 26 }}>

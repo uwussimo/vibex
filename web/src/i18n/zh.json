@@ -224,5 +224,14 @@
  "log.all": "在 GitHub 上查看全部版本",
  "log.download": "下载",
  "demo.elapsed": "已用时",
- "demo.done": "发现、修复并验证，用时"
+ "demo.done": "发现、修复并验证，用时",
+ "log.contributors": "贡献者",
+ "contrib.bar": "贡献者",
+ "contrib.title": "由使用它的人构建",
+ "contrib.sub": "这里的每个人都提交过如今在 Vibex 中的代码。针对你自己环境的修复也同样欢迎。",
+ "contrib.commits_one": "{n} 次提交",
+ "contrib.commits_few": "{n} 次提交",
+ "contrib.commits_many": "{n} 次提交",
+ "contrib.commits_other": "{n} 次提交",
+ "contrib.cta": "提交 Pull Request"
 }

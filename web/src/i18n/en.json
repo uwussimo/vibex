@@ -224,5 +224,14 @@
  "log.all": "All releases on GitHub",
  "log.download": "Download",
  "demo.elapsed": "elapsed",
- "demo.done": "Found, fixed and checked in"
+ "demo.done": "Found, fixed and checked in",
+ "log.contributors": "Contributors",
+ "contrib.bar": "Contributors",
+ "contrib.title": "Built by the people who use it",
+ "contrib.sub": "Every name here sent code that's in Vibex today. A fix for your own setup is welcome too.",
+ "contrib.commits_one": "{n} commit",
+ "contrib.commits_few": "{n} commits",
+ "contrib.commits_many": "{n} commits",
+ "contrib.commits_other": "{n} commits",
+ "contrib.cta": "Send a pull request"
 }

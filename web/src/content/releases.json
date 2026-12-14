@@ -5,7 +5,14 @@
   "date": "2026-12-14T07:13:35Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.5",
   "body": "The simulator works on Xcode 27.2.\n\n- Xcode 27.2 moved SimulatorKit to `Xcode.app/Contents/SharedFrameworks`, so the simulator pane said \"Could not load SimulatorKit\". Vibex now finds it in either place, and older Xcodes work as before. Thanks to @YodgorGA (#1).\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.5/Vibex-2.12.5.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.5/Vibex-2.12.5.dmg",
+  "contributors": [
+   {
+    "login": "YodgorGA",
+    "avatar": "https://avatars.githubusercontent.com/u/87568951?v=4",
+    "url": "https://github.com/YodgorGA"
+   }
+  ]
  },
  {
   "tag": "v2.12.4",
@@ -13,7 +20,8 @@
   "date": "2026-12-11T14:45:38Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.4",
   "body": "A browser that recovers on its own and tells you what went wrong.\n\n**Fixes**\n- A page whose web process crashed (memory, GPU, a WebKit crash) now reloads by itself instead of staying blank or frozen. A page that keeps crashing shows an explanation.\n- A page that can't load now says why instead of going blank: \"Nothing is running at localhost:5173\" for a stopped dev server, or a bad address, being offline, or a certificate problem. Reload tries the page again.\n- Pages on localhost and other local dev servers always reload fresh from the server, including when Claude reloads, so edits show up.\n- Downloads work: files are saved to Downloads without overwriting anything. Click the notice to show the file in Finder.\n- No more black bands when you scroll past the edge of a light page.\n- Pages that log large objects to the console are no longer slowed down by Vibex.\n\n**New**\n- Right-click › Inspect Element opens Web Inspector.\n- Browser menu: Reload Without Cache (⌘⇧R), Zoom In / Zoom Out / Actual Size (⌘= ⌘- ⌘0), Clear Data for This Site, and Open in Default Browser.\n- Claude's `browser_reload` tool takes `hard: true` to skip the cache on any site.\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.4/Vibex-2.12.4.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.4/Vibex-2.12.4.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.12.3",
@@ -21,7 +29,8 @@
   "date": "2026-12-11T10:13:04Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.3",
   "body": "Clicking the simulator no longer crashes Vibex, plus fixes for other crashes and slowdowns.\n\n**Simulator**\n- Clicking, dragging or scrolling on the simulator no longer crashes the app. On Xcode 26, SimulatorKit builds no message for a drag, and Vibex used to pass that empty message on. A move is now sent as a touch at the new spot, and an empty message is never sent.\n- Xcode 27 support: touches and typing now go through Xcode 27's new simulator input service, since Xcode 27 turned off the old one. Home and Lock still work. Two-finger pinch isn't available on Xcode 27 yet.\n- If a new Xcode changes the simulator's private interfaces, the pane shows an \"unsupported Xcode\" message instead of crashing.\n- The simulator stops drawing while its tab is hidden or the window is covered or minimized.\n\n**Stability**\n- Fixed a possible crash at launch while Vibex looked up Xcode's location.\n- Closing a project while an iOS run is in progress no longer crashes.\n- Malformed requests to the MCP server, and odd numbers from tools, no longer crash the app.\n\n**Speed**\n- A command that prints a lot of error output can no longer hang Vibex.\n- New windows no longer wait on your login shell to find `claude`.\n- File changes during builds are handled in the background, and the Files sidebar re-lists folders in the background.\n- `vibex_run_status` reads only the end of a long build log.\n- Closed windows no longer leave work running in the background.\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.3/Vibex-2.12.3.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.3/Vibex-2.12.3.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.12.2",
@@ -29,7 +38,8 @@
   "date": "2026-12-09T13:14:29Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.2",
   "body": "## Fixed\n\n- **Smooth pinch-zoom on the Design canvas.** Zooming no longer redraws the board while your fingers are on the trackpad. The board scales on the GPU and sharpens once when you lift them. In our test, the slowest event in a pinch from fit to 100% dropped from 518 ms to under 1 ms. Screens far out of view now stay ready, so zooming back out doesn't rebuild them, and each screen is drawn in a single Metal pass.",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.2/Vibex-2.12.2.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.2/Vibex-2.12.2.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.12.1",
@@ -37,7 +47,8 @@
   "date": "2026-12-09T12:42:08Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.1",
   "body": "## Fixed\n\n- **Design shows your screens again.** In 2.12.0, a design larger than the canvas, which is most of them, was drawn off screen, so the canvas looked empty or jumped around while Claude added screens. The board now starts where the canvas places it, and fit, pan and zoom work as intended.",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.1/Vibex-2.12.1.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.1/Vibex-2.12.1.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.12.0",
@@ -45,7 +56,8 @@
   "date": "2026-12-09T11:40:23Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.12.0",
   "body": "## What's new\n\n- **A faster Design canvas.** Panning and pinching no longer redraw every screen; in our test, a pan step went from 24 ms to under 1 ms. When Claude saves a file, only that screen reloads. New shortcuts: ⇧1 fits everything, ⌘0 goes to 100%, ⌘+ and ⌘- zoom in steps, and a two-finger double-tap switches between 100% and fit.\n- **Better designs from Claude.** The design agent follows concrete rules for type, spacing and colour, and writes button labels and headlines specific to your product instead of generic copy. Its screenshot check now flags low-contrast text, tap targets under 44 pt, clipped or overlapping elements, off-grid spacing, more than one primary button on a screen, and filler copy.\n- **Plugins.** Browse and search Claude's plugin directory in the MCP tab. Filter by reviewed, by Anthropic, MCP servers, skills and commands. Each plugin shows what it adds and how much of Claude's context it uses, and you can install, turn on, turn off and uninstall it there.\n- **Split views that size themselves.** The simulator opens exactly as wide as its device and keeps that width when you resize the window, and Vibex remembers your pane sizes for each project. Double-click a divider to reset it. ⇧⌘↩ maximizes a pane, ⌃⌘← and ⌃⌘→ move the divider, and ⌥⌘0 resets all pane sizes.\n- **Your branch, front and centre.** The Git tab shows the current branch at the top, with how far you are ahead of or behind the remote. Click it to search, switch or create branches. A rebase or merge in progress gets Continue and Abort buttons. The ✨ button (⌥⌘G) writes a commit message from your changes, in the style of your recent commits. You review it before committing.",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.0/Vibex-2.12.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.12.0/Vibex-2.12.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.11.0",
@@ -53,7 +65,8 @@
   "date": "2026-12-09T10:12:54Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.11.0",
   "body": "## What's new\n\n- **A rebuilt MCP tab.** It now shows the servers Claude Code really uses: servers set for a project opened from a subfolder or a worktree, and `.mcp.json` files in parent folders. Each server has a status dot, with **Sign In** or **Approve** buttons when it needs you. Removing one can be undone for 12 seconds. The marketplace is a single list with project and global install buttons. Opening the tab no longer restarts every server, and a broken config no longer looks like \"nothing installed\".\n- **Files shows what changed.** Changed files get git colours and letters (M, A, U, D, R, C), and folders with changes inside get a dot. A header button shows only changed files, **⌥⌘↓ / ⌥⌘↑** step through them, and **Open Changes** opens the diff.\n- **Alerts, confirms and prompts in the browser.** Pages can now show `alert()`, `confirm()` and `prompt()`. Pop-ups open as tabs, file-upload buttons open a file picker, and sites ask before using the camera or microphone. Claude gets a `browser_dialog` tool, and its browser tools no longer hang on a page with a dialog open.\n- **QA is now a beta feature.** It's off by default. Turn it on in Settings › General › Beta Features to bring back the QA tab, ⌘5 and Claude's `qa_*` tools.",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.11.0/Vibex-2.11.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.11.0/Vibex-2.11.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.10.0",
@@ -61,7 +74,8 @@
   "date": "2026-12-09T09:38:43Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.10.0",
   "body": "## What's new\n\n- **Your keyboard works in the simulator.** Click the device and it has your keyboard, with a ring around it, until you click somewhere else. Capitals and symbols type now (Shift, Option, Control and Caps Lock reach the device), and **⌘V pastes your Mac's clipboard** into the app, in any language, emoji included.\n- **Trackpad gestures.** Scroll with two fingers and the content follows, then flings when you lift. Pinch and rotate around the pointer, double-tap with two fingers to zoom, or ⌥-drag to pinch with a mouse.\n- **A real iPhone around the screen.** All-screen iPhones sit in the frame from vibex.cc: titanium edge, buttons and the Dynamic Island. Click the side button to lock the device.\n- **Set Up Everything shows it's working.** In Settings › Get Started, a light runs around the card while Vibex sets things up for you.",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.10.0/Vibex-2.10.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.10.0/Vibex-2.10.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.9.1",
@@ -69,7 +83,8 @@
   "date": "2026-12-09T07:56:11Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.9.1",
   "body": "## Fixed\n\n- **No more crash right after launch.** Vibex 2.9.0 could quit a few seconds after opening, while it checked whether Keep Awake's lid-closed mode was on. That check now runs in the background, so launch can't trip over it.",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.9.1/Vibex-2.9.1.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.9.1/Vibex-2.9.1.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.9.0",
@@ -77,7 +92,8 @@
   "date": "2026-12-04T11:00:12Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.9.0",
   "body": "## What's new\n\n- **Vibex speaks your language.** Russian, Uzbek (Latin), Spanish and Simplified Chinese join English, across menus, Settings, every pane, alerts and notifications.\n- **Follows your Mac by default.** Vibex uses the first of your Mac's languages it has, and English when none of them is in the list. To pick one for Vibex alone, go to Settings › General › Language and choose Relaunch Now. Your projects, terminal folders and browser tabs come back. The same choice is in System Settings › General › Language & Region › Applications.\n\nClaude Code answers in whatever language you write to it.\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.9.0/Vibex-2.9.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.9.0/Vibex-2.9.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.8.0",
@@ -85,7 +101,8 @@
   "date": "2026-11-23T13:01:39Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.8.0",
   "body": "## What's new\n\n- **Light and Dark.** Choose Light, Dark or System in Settings › General. Every surface and the terminal switch live.\n- **Settings replaces Setup** (⌘,). **Get Started** checks every permission and tool and has one **Set Up Everything** button, so a fresh download is ready in a minute. The other sections are General (appearance, open at login, updates), Terminal (font size, start projects with Claude Code), Devices, Keep Awake, and Claude Code & MCP.\n- **Keep Awake.** Keeps the Mac up for 15m–8h, until a time, indefinitely, or only while Claude Code is working in any Vibex terminal. You can let the display sleep or keep going with the lid closed. Use it from Settings or the menu bar, where a cup shows while it's on.\n- **Terminal.** Tabs now have padding. Double-click the Terminal button for a new tab.\n- **Activity bar** regrouped: Terminal, Simulator, Browser · Design, QA, then Files, Git · Skills, MCP, Servers, with Usage and Settings at the bottom.\n- **Usage** redesigned in the new design language, in both appearances.\n\n## Removed\n\n- Claude chat tabs and parallel agents. Claude Code runs in the terminal, and Design's Build This opens it in a new tab.\n\nAndroid emulator support comes in the next release.\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.8.0/Vibex-2.8.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.8.0/Vibex-2.8.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.7.1",
@@ -93,7 +110,8 @@
   "date": "2026-11-23T12:29:32Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.7.1",
   "body": "**Better**\n- **The terminal is on paper too.** It now matches the rest of the window: a light background, ink text and terminal colours tuned to stay readable. In Claude Code, run `/theme` and choose Light so its own colours suit it.\n- **You can see where you are.** The activity bar shows a solid icon for the section you're in and line icons for the rest.\n- **Squarer corners** across cards, menus, the command palette and toasts, to match vibex.cc.\n- **Links are blue again** in chat and on MCP servers.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.7.1/Vibex-2.7.1.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.7.1/Vibex-2.7.1.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.7.0",
@@ -101,7 +119,8 @@
   "date": "2026-11-23T12:03:28Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.7.0",
   "body": "**New**\n- **A new look.** Vibex now matches vibex.cc: warm paper sidebars, a light sheet for your work, thin rules and black buttons. Colour is kept for meaning: green passes, red fails, orange waits. The terminal stays dark, so Claude Code reads as it should.\n- **Drop files onto the terminal.** Files and folders arrive as their paths, the way Terminal.app does it, so Claude Code attaches a dropped screenshot or reads a dropped file. An image dragged from a browser is saved to a temporary file first.\n- **Codex gets Vibex too.** Vibex adds its MCP server to `~/.codex/config.toml` and its skill to `~/.agents/skills`, so Codex can drive the simulator, browser and terminal like Claude does.\n\n**Site**\n- vibex.cc is redesigned: one window, with a phone that shows Claude finding and fixing a bug as you scroll.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.7.0/Vibex-2.7.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.7.0/Vibex-2.7.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.6.2",
@@ -109,7 +128,8 @@
   "date": "2026-11-05T16:18:04Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.6.2",
   "body": "**Fixed**\n- **The browser stays put.** Opening Design, QA or anything else on the right no longer brings the browser forward or reopens a browser tab you closed. It comes forward when you click it, or choose the Watch layout yourself.\n- **QA reads a busy simulator correctly.** When a simulator is too slow to report its screen, QA waits instead of reporting the button as missing, and says what happened if it still can't read it.\n\n**Better**\n- **QA shows how a run is going and how it ended.** A progress bar while it runs, then a summary with Ask Claude to Fix for the failures.\n- **Problems sit next to their cause.** A run that can't start says why beside the devices or the flows, and the message goes as soon as it's fixed.\n- **A broken flow has a way out.** Fix with Claude on its row, and clicking a flow's name opens it.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.6.2/Vibex-2.6.2.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.6.2/Vibex-2.6.2.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.6.1",
@@ -117,7 +137,8 @@
   "date": "2026-11-05T15:20:58Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.6.1",
   "body": "**Fixed**\n- **QA says what comes first.** With no test flows yet, the toolbar offers Write Tests instead of a Run All that had nothing to run.\n- **The QA agent sets up its own devices.** It can add simulators to the Devices grid itself, instead of stopping to ask you to.\n- **The QA agent knows what it can test.** In a project without an iOS app, such as a Mac app or a website, it says so first instead of setting up simulators for nothing.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.6.1/Vibex-2.6.1.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.6.1/Vibex-2.6.1.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.6.0",
@@ -125,7 +146,8 @@
   "date": "2026-11-05T14:58:27Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.6.0",
   "body": "**New**\n- **QA.** A new tab (⌘5) where Claude tests your app the way a user would. It writes test flows in Maestro's YAML format, runs them on every simulator in the Devices grid at once, and shows each device live as it goes.\n- **Results you can read.** Flows down the side, devices across. Open one to see every step, the screen after it, and why it failed, then ask Claude why.\n- **Exploratory testing.** Claude can tap through the app on several screen sizes looking for crashes, dead ends and broken layouts, and write up what it finds.\n- **Fixes, with your approval.** When the app is wrong, Claude can fix the code, asking before each edit, and run the tests again.\n- **Standard devices.** An empty Devices grid gets a small iPhone, a large one and an iPad in one click, creating any this Mac doesn't have.\n\n**Fixed**\n- Opening a project while a simulator is already running no longer brings the Simulator tab forward over the tab you had open.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.6.0/Vibex-2.6.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.6.0/Vibex-2.6.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.5.0",
@@ -133,7 +155,8 @@
   "date": "2026-10-30T20:58:10Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.5.0",
   "body": "**New**\n- **UI kit first.** Designing from scratch, Claude now builds the project's kit before any page: colors, type, corner and spacing tokens, and components with variants. Screens are built from it, so changing the kit restyles the whole product.\n- **Click to edit.** Click any element on the canvas to change its text, icon, image, color, type, spacing or corners. Text and images stay on that one use. Style reaches every use, unless you pick Only here.\n- **Layers.** Select, reorder, duplicate, hide and delete elements, with undo.\n- **Style panel.** Change colors, font, type scale, corners and spacing in one place, and every screen follows.\n- **UI Kit board.** Your foundations and every component, with its variants and how many times it's used, above your screens.\n- **Make UI Kit.** Designs made before this can get a kit too, and only when you press the button.\n\n**Better**\n- Claude knows which element you've selected, so you can ask about just that one.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.5.0/Vibex-2.5.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.5.0/Vibex-2.5.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.4.2",
@@ -141,7 +164,8 @@
   "date": "2026-10-30T20:17:41Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.4.2",
   "body": "**New**\n- **Browser tabs sleep.** A tab you haven't used for 15 minutes frees its memory and shows a moon. Click it and the page comes back with its history. Tabs playing audio or video, using your camera or mic, or holding text you typed stay awake.\n- **Faster reopening.** Restored browser tabs wait asleep until you open them.\n- **Double-click for another.** Double-click a saved server for a second session on it. Double-click a tab for another like it: the same server, the same folder or the same page.\n\n**Better**\n- One click on a saved server now goes to its open tab instead of opening a new connection.\n\n**Fixed**\n- Projects reopen on the browser tab you had selected, not always the first one.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.4.2/Vibex-2.4.2.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.4.2/Vibex-2.4.2.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.4.1",
@@ -149,7 +173,8 @@
   "date": "2026-10-30T19:32:46Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.4.1",
   "body": "**Fixed**\n- **Updates finish on their own.** Restart to Update could sit on \"Updating…\" forever because Vibex never restarted. Now it quits when the installer is ready, the new version replaces it, and it reopens with your windows. If something goes wrong, the window says what happened and lets you try again.\n\n**Better**\n- **Server tabs show what's running.** Claude's title on a server now appears in the tab. At a plain shell prompt the tab goes back to the server's name.\n- **Server tabs have a server icon,** so they don't look like local terminals.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.4.1/Vibex-2.4.1.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.4.1/Vibex-2.4.1.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.4.0",
@@ -157,7 +182,8 @@
   "date": "2026-10-30T19:03:06Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.4.0",
   "body": "**New**\n- **Servers.** Save your SSH servers and connect in a terminal tab with one click. Find it right under MCP in the activity bar, or press ⌃⇧S.\n- **Credentials stay locked.** Passwords and key passphrases live in the Keychain, and each use needs Touch ID or your login password. Hosts and usernames are the only thing written to disk, and Claude has no tool to read any of it.\n- **A saved secret that stops working is removed.** If a server rejects it, Vibex deletes it and asks you to type it instead.\n\n**Better**\n- Claude's tool cards say what it acted on.\n\n**Fixed**\n- Vibex Design: images stay inside their parent, fixed-width buttons keep their width, and small iPhones no longer show a home bar.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.4.0/Vibex-2.4.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.4.0/Vibex-2.4.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.3.1",
@@ -165,7 +191,8 @@
   "date": "2026-10-30T12:23:34Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.3.1",
   "body": "**Better**\n- **Vibex Design runs on Auto.** Claude keeps designing without stopping to ask, and the mode shows in the composer if you want to change it.\n- **A quieter Design chat.** Each turn folds into one line, such as \"Drew 3 screens\", followed by Claude's final message. Click the line to see the steps. While it works, the chat and the canvas show what's happening, such as \"Drawing Today…\".\n\n**Fixed**\n- Claude chats no longer stay at the top or look empty until you scroll. They follow the newest content, stay put when you scroll up to read, and offer a button back down.\n- The Design tab comes back when you reopen a project.\n- Reloaded Design chats no longer show the note about the selected screen in your messages.\n- Design shows a badge on its activity bar button when it needs an approval.\n- Design's starter buttons no longer cut off their text.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.3.1/Vibex-2.3.1.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.3.1/Vibex-2.3.1.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.3.0",
@@ -173,7 +200,8 @@
   "date": "2026-10-30T11:42:31Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.3.0",
   "body": "**New**\n- **Vibex Design** (⌘4). Describe an app or a site and Claude draws it on a canvas, screen by screen, in real iPhone, iPad, Android and browser frames, before anyone builds it. Designs are plain JSON in `vibex-design/` in your project, so they can be reviewed and committed. Click a screen to talk about just that one, then use **Build This** to hand the design to Claude, in a chat or as an agent.\n- **Plan and Auto modes.** Plan proposes before changing anything; Auto works on its own and stops only for risky actions. ⇧⇥ steps through the modes, and a plan can be approved straight into Auto.\n- **Every command in the Claude chat.** Type `/` for every command and skill with what it does, before you've sent anything. `/model`, `/effort` and `/resume` open their own menus, `/clear` and `/compact` work, and a command that only exists in Claude Code's terminal view offers to open there. `@` adds a file, and ↑ brings back what you sent.\n- **Models with their versions.** Opus 5.5, Sonnet 5.5 and so on, listed by Claude Code itself, with older versions and effort in the same menu.\n\n**Better**\n- **Agents live inside Claude.** The Agent button by the composer or ⌘Return starts a message as its own agent, on its own branch. A strip above the chat shows each agent, with Review and Merge right there. The separate Agents panel is gone.\n- **MCP servers show their site's favicon**, found from the server's root domain, in the sidebar and the marketplace.\n- Long Claude turns show how long they've been running, a full conversation offers to compact itself, and an empty chat lists recent conversations to pick up.\n\n**Fixed**\n- The browser's address bar shows the page's route, not just its domain, including on single-page apps.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.3.0/Vibex-2.3.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.3.0/Vibex-2.3.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.2.0",
@@ -181,7 +209,8 @@
   "date": "2026-10-30T10:48:48Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.2.0",
   "body": "**New**\n- **Claude as a native tab.** Chat with Claude Code in a real Vibex tab instead of a terminal: streaming replies, tool cards, approvals, plan review, questions, a mode and model menu, and chats that come back when you reopen a project. New projects start with a chat when Claude Code is installed. ⌃⇧C opens a new one.\n- **Attachments in chats.** Add images and files with the **+** button, by dropping them on the chat, or by pasting a screenshot.\n- **Parallel agents in chats.** Each agent now runs as a chat in its own worktree, and the sidebar shows whether it's working or waiting. Agents accept file edits without asking, because nothing reaches your project until you merge. Commands still ask.\n- **Alerts when Claude needs you.** A waiting chat shows a dot on its tab, a count on the Claude button, an entry in the menu bar list and a system notification.\n- **Quick open.** Find project files from the command palette.\n- **An update window.** Updates now show what's new and the install's progress in their own window. Your first update to 2.2.0 still uses the old alert, because the version doing the updating is the one you have now.\n\n**Better**\n- Every section in the activity bar has a name under its icon, and the icons say more clearly what each one is.\n- Tab strips have a list of open tabs and close commands.\n- The Vibex skill teaches Claude a run-and-verify loop and the fastest tool for each job.\n\n**Fixed**\n- Browser and Simulator tabs ignored clicks in the middle of the window when the pane was expanded.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.2.0/Vibex-2.2.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.2.0/Vibex-2.2.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.1.0",
@@ -189,7 +218,8 @@
   "date": "2026-10-30T07:44:16Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.1.0",
   "body": "**New**\n- **Code explorer.** A new Explorer sidebar (⇧⌘E) shows the project as a file tree, like VS Code. A click opens a file in a preview tab, a double click keeps it open. Code is read-only, with line numbers, syntax highlighting and find. Markdown opens as a readable page with a Source switch, images show as a preview, git-ignored files are dimmed, and everything updates live as Claude changes files.\n- **Read a skill.** Click an installed skill to read its `SKILL.md` as a formatted page, with the skill's other files one click away. In the skills marketplace, the eye button previews a skill from GitHub before you install it.\n- **MCP server status.** The sidebar shows whether each server is connected, needs sign-in, is waiting for approval or failed, with a button to open Claude Code and fix it. Servers from plugins and claude.ai are listed too.\n\n**Better**\n- The skills and MCP marketplaces have two buttons side by side: **Project install** and **Global install**.\n\n**Fixed**\n- MCP servers that need an API key or header failed to install with \"Invalid environment variable format\".\n- MCP servers installed for one project stayed on \"Pending approval\" and never loaded. Project install now uses Claude Code's local scope, so they load right away. Servers already in a `.mcp.json` still need approving once in Claude Code.\n\nInstall or update: `curl -fsSL https://vibex.cc/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.1.0/Vibex-2.1.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.1.0/Vibex-2.1.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v2.0.0",
@@ -197,7 +227,8 @@
   "date": "2026-10-23T12:44:27Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v2.0.0",
   "body": "**New**\n- **Approval inbox.** When a Claude Code session needs your approval or asks a question, its terminal tab gets an orange dot, the menu bar lists it under Waiting for You, and a notification jumps you straight to it. Vibex adds async hooks to `~/.claude/settings.json` (backed up first); turn them off in Setup & Permissions.\n- **Budget alerts.** Set a limit per Claude session in AI Usage, or let Vibex learn one from your past sessions. You get a notification at 80% and at 100%.\n- **Parallel agents.** Start several Claude attempts, each in its own git worktree and `vibex/<name>` branch. Review an agent's diff in Source Control, then merge it or throw it away.\n- **Before and after.** Every run saves a simulator screenshot, and so does the camera in the simulator header. The Compare tab shows any two with a draggable divider or side by side, and copies the pair for a PR. Claude can take one with `simulator_snapshot`.\n- **Devices.** Several simulators side by side in one tab, each live and touchable. Add a small phone, a large phone and an iPad in one click. Run on All installs the last app Claude built on every device, and `simulator_screenshot_all` gives Claude all of them in one image.\n- **MCP servers.** A new sidebar lists the MCP servers Claude Code uses, for every project and for this one. The marketplace tab shows featured servers (Playwright, GitHub, Sentry, Linear, Notion, Supabase…) and searches the official MCP registry. Installs go through `claude mcp add`, asking for any API key first.\n\n**Better**\n- A dark design throughout, matching the website, with Untitled UI icons and real tool logos (from devicon and svglogos).\n- AI Agents is now called AI Usage.\n\nInstall or update: `curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.0.0/Vibex-2.0.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v2.0.0/Vibex-2.0.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v1.2.4",
@@ -205,7 +236,8 @@
   "date": "2026-10-23T11:27:51Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v1.2.4",
   "body": "**New**\n- **Vibex skill for Claude Code.** Vibex installs a `vibex` skill in `~/.claude/skills` and keeps it current, so Claude Code in every project knows how to use the simulator, browser and terminal tools. Remove it in the Skills sidebar to opt out; Setup & Permissions can put it back.\n- **New-tab page.** New tabs list the dev servers running on your Mac (refreshed every few seconds), plus shortcuts, instead of a blank page.\n\n**Better**\n- Terminals start your own login shell (zsh, bash or fish), so `npm`, `nvm` and Homebrew tools work as in your regular terminal.\n- The menu bar icon opens its menu on any click. AI Agents is an item in it.\n- Run is gone from the window. Claude runs projects with `vibex_run`, and you can stop a run from the menu bar.\n- Tab titles and the address bar stay in sync for every tab, including ones opened later.\n- `localhost`, LAN and `.test` addresses open over http.\n\n**Fixed**\n- `npm run …` failed with \"fish: Unknown command: npm\" when your shell isn't fish.\n- Pages could open a dialog by redirecting to an app link; links now open other apps only when you click them.\n\nInstall or update: `curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.2.4/Vibex-1.2.4.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.2.4/Vibex-1.2.4.dmg",
+  "contributors": []
  },
  {
   "tag": "v1.2.1",
@@ -213,7 +245,8 @@
   "date": "2026-10-23T10:54:40Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v1.2.1",
   "body": "**Better**\n- Closing the last browser or terminal tab closes that column. Its activity bar button brings it back, and the choice survives a relaunch. With both closed, the window shows **Nothing open** with New Terminal, Simulator and Browser.\n- The activity bar is grouped: Terminal, Simulator and Browser (⌘1–⌘3), then Source Control and Skills, with AI Agents and Setup at the bottom.\n- Run moved to a labeled title-bar button that names what it runs (\"Run Habits\") and turns into Stop.\n- Updates found at launch or by Check for Updates now show a prompt with the release notes and Restart to Update.\n- ⌘T opens a terminal tab even when focus is in the sidebar.\n- Terminal tabs show the folder name instead of an abbreviated path (\"claude · vibex\").\n\n**Fixed**\n- The \"update available\" message at launch never appeared.\n\nInstall or update: `curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.2.1/Vibex-1.2.1.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.2.1/Vibex-1.2.1.dmg",
+  "contributors": []
  },
  {
   "tag": "v1.2.0",
@@ -221,7 +254,8 @@
   "date": "2026-10-23T10:22:53Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v1.2.0",
   "body": "**New**\n- **AI Agents dashboard** in the menu bar and as an editor tab (⌃⇧A): Claude session and plan limits, spending at API value, trend, models, projects, 13-week activity and Codex limits. Read from local logs only.\n- **Skills** sidebar (⌃⇧K): manage global and project skills, and browse and install from skills.sh.\n- **VS Code layout**: activity bar, Source Control sidebar, terminal, and one tabbed editor area. The Simulator tab appears when a device boots.\n- **Syntax highlighting** in diffs, for about 20 languages.\n- New lightning bolt icon.\n\n**Better**\n- Discards are undoable: edits are saved first and untracked files go to the Trash.\n- After a commit, Push or Publish Branch is one click; git errors come with a plain explanation and a fix.\n- The diff has a Stage button that moves on to the next file, plus Next/Previous Change (⌥⌘↓/↑).\n- Create an iPhone simulator from the empty state when none exist.\n- Larger click targets for row and tab buttons.\n\n**Fixed**\n- Side-by-side diffs showed every section after the first as blank.\n\nVibex is now MIT licensed.\n\nInstall or update: `curl -fsSL https://uwussimo.github.io/vibex/install.sh | sh`\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.2.0/Vibex-1.2.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.2.0/Vibex-1.2.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v1.1.0",
@@ -229,7 +263,8 @@
   "date": "2026-10-23T07:49:06Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v1.1.0",
   "body": "Source Control sidebar, menu bar extra, setup window, Google Sans, universal build, vibex command, auto-update",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.1.0/Vibex-1.1.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.1.0/Vibex-1.1.0.dmg",
+  "contributors": []
  },
  {
   "tag": "v1.0.0",
@@ -237,6 +272,7 @@
   "date": "2026-10-12T11:05:26Z",
   "url": "https://github.com/uwussimo/vibex/releases/tag/v1.0.0",
   "body": "The first release of Vibex: a native macOS workstation with a terminal, the iOS Simulator embedded in the window, and a side browser, driven by Claude Code over MCP.\r\n\r\n## Highlights\r\n\r\n- **Terminal**: SwiftTerm tabs with a Metal renderer, fish by default, starting in your project folder.\r\n- **Embedded simulator**: rendered from CoreSimulator's framebuffer with touch, keyboard and hardware buttons; slim boots through simslim.\r\n- **Browser**: tabbed WebKit browser with console and network capture.\r\n- **Projects**: one window per folder, like VS Code, with tabs, device and layout remembered per project.\r\n- **Run (⇧⌘R)**: build and launch iOS apps on the window's simulator, open Mac apps, start dev servers with a preview tab, or run any command. Configure with `.vibex.json`.\r\n- **Command palette (⇧⌘P)** for commands, projects, tabs and devices.\r\n- **Built-in MCP server**: Claude Code can screenshot and tap the simulator, read its accessibility tree, drive browser tabs by element ref, and run the project. Calls from a project's terminal act on that project's window.\r\n\r\n## Install\r\n\r\n1. Download `Vibex-1.0.0.dmg`, open it, drag Vibex to Applications.\r\n2. This build is not notarized. After the first launch is blocked, open **System Settings → Privacy & Security** and click **Open Anyway**.\r\n\r\nBundled: simslim and XcodeGen (MIT). You need Xcode 26 with an iOS simulator runtime and, for MCP, Claude Code. Apple Silicon and macOS 26 only.\r\n",
-  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.0.0/Vibex-1.0.0.dmg"
+  "dmg": "https://github.com/uwussimo/vibex/releases/download/v1.0.0/Vibex-1.0.0.dmg",
+  "contributors": []
  }
 ]
